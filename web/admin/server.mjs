@@ -181,6 +181,57 @@ const change = (name, fn) => {
 };
 
 const clean = (v, label, max) => { const s = String(v ?? "").trim(); if (!s || s.length > max) throw fail(`${label} is required.`); return s; };
+const STATUSES = ["New", "Confirmed", "In production", "Dispatched", "Delivered", "Cancelled"];
+
+// Prices and totals come from the product list, never from the browser.
+async function placeOrder(b) {
+  const products = await store.list();
+  if (!Array.isArray(b.items) || !b.items.length || b.items.length > 30) throw fail("Your cart is empty.");
+  const items = b.items.map((i) => {
+    const p = products.find((x) => x.sku === i.sku);
+    if (!p) throw fail("A chair in your cart is no longer available. Please update the cart.");
+    const colour = p.finishes.find((f) => f.name === i.colour)?.name ?? "";
+    if (p.finishes.length && !colour) throw fail(`Choose a colour for ${p.name}.`);
+    if (!Number.isInteger(i.qty) || i.qty < 1 || i.qty > 99) throw fail("Quantity must be between 1 and 99.");
+    return { sku: p.sku, name: p.name, colour, qty: i.qty, price: p.price };
+  });
+  const phone = String(b.phone ?? "").replace(/[\s()-]/g, "");
+  if (!/^(\+92|0092|92|0)3\d{9}$/.test(phone)) throw fail("Enter a Pakistani mobile number, for example 0300 1234567.");
+  const order = {
+    number: `CF-${new Date().toISOString().slice(2, 10).replace(/-/g, "")}-${randomBytes(2).toString("hex").toUpperCase()}`,
+    date: new Date().toISOString(), status: "New", items,
+    total: items.reduce((s, i) => s + i.qty * i.price, 0),
+    delivery: 0, paid: false, note: "", history: [{ status: "New", date: new Date().toISOString() }],
+    name: clean(b.name, "Name", 80), phone, address: clean(b.address, "Address", 300), city: clean(b.city, "City", 60),
+    notes: String(b.notes ?? "").trim().slice(0, 300),
+    payment: b.payment === "Bank transfer" ? "Bank transfer" : "Cash on delivery",
+  };
+  await change("orders.json", (list) => [order, ...list]);
+  return { number: order.number, total: order.total };
+}
+
+// Processing steps done in the admin.
+async function updateOrder(b) {
+  await change("orders.json", (list) => {
+    const old = list.find((o) => o.number === b.number);
+    if (!old) throw fail("That order no longer exists.");
+    const next = { ...old };
+    if (b.status !== undefined) {
+      if (!STATUSES.includes(b.status)) throw fail("Unknown status.");
+      if (b.status !== old.status) next.history = [...(old.history ?? []), { status: b.status, date: new Date().toISOString() }];
+      next.status = b.status;
+    }
+    if (b.delivery !== undefined) {
+      const n = Number(b.delivery);
+      if (!Number.isInteger(n) || n < 0 || n > 1_000_000) throw fail("Delivery charge must be a whole number.");
+      next.delivery = n;
+    }
+    if (b.paid !== undefined) next.paid = Boolean(b.paid);
+    if (b.note !== undefined) next.note = String(b.note).trim().slice(0, 500);
+    return list.map((o) => (o === old ? next : o));
+  });
+}
+
 async function submitReview(b) {
   if (!(await store.list()).some((p) => p.sku === b.sku)) throw fail("Choose a chair.");
   const rating = number(b.rating, "Rating", 5);
@@ -226,7 +277,7 @@ async function readBody(req, max) {
 }
 const sameOrigin = (req) => req.headers.origin === `http://${req.headers.host}` && req.headers["content-type"]?.startsWith("application/json");
 
-// The website itself, plus the reviews visitors send.
+// The website itself, plus the orders and reviews visitors send.
 const SHOP_PORT = Number(process.env.SHOP_PORT || 4173);
 const TYPES = { html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css", json: "application/json", webp: "image/webp", png: "image/png", jpg: "image/jpeg", svg: "image/svg+xml", woff2: "font/woff2", txt: "text/plain; charset=utf-8", xml: "application/xml", ico: "image/x-icon" };
 createServer(async (req, res) => {
@@ -235,6 +286,7 @@ createServer(async (req, res) => {
     const url = new URL(req.url, "http://local");
     if (req.method === "POST") {
       if (!sameOrigin(req)) return send(res, 403, { error: "Forbidden" });
+      if (url.pathname === "/api/orders") return send(res, 200, await placeOrder(await readBody(req, 20_000)));
       if (url.pathname === "/api/reviews") { await submitReview(await readBody(req, 4_000_000)); return send(res, 200, { ok: true }); }
       return send(res, 404, { error: "Not found" });
     }
@@ -264,9 +316,11 @@ createServer(async (req, res) => {
     const url = new URL(req.url, "http://local");
     if (req.method === "GET") {
       if (url.pathname === "/") return send(res, 200, await readFile(path.join(root, "admin/index.html")), "text/html; charset=utf-8");
+      if (url.pathname === "/font.woff2") return send(res, 200, await readFile(path.join(root, "admin/font.woff2")), "font/woff2");
       if (url.pathname === "/api/products") return send(res, 200, await store.list());
       if (url.pathname === "/api/reviews") return send(res, 200, await reviews());
       if (url.pathname === "/api/categories") return send(res, 200, await categories());
+      if (url.pathname === "/api/orders") return send(res, 200, await readPrivate("orders.json"));
       if (url.pathname === "/api/pending-reviews") return send(res, 200, await readPrivate("pending-reviews.json"));
       const shot = /^\/review-photo\/(r-[a-f0-9]+\.(webp|jpg))$/.exec(url.pathname);
       if (shot && existsSync(path.join(privateDir, "photos", shot[1]))) return send(res, 200, await readFile(path.join(privateDir, "photos", shot[1])), shot[2] === "jpg" ? "image/jpeg" : "image/webp");
@@ -283,6 +337,7 @@ createServer(async (req, res) => {
     else if (url.pathname === "/api/review-delete") await deleteReview(body.id);
     else if (url.pathname === "/api/category-save") await saveCategory(body);
     else if (url.pathname === "/api/category-delete") await deleteCategory(body.id);
+    else if (url.pathname === "/api/order-update") await updateOrder(body);
     else if (url.pathname === "/api/review-approve") await approveReview(body.id);
     else if (url.pathname === "/api/review-reject") await rejectReview(body.id);
     else if (url.pathname === "/api/publish") await publish();

@@ -7,5 +7,5 @@ export const SITE = {
   phone: "0300 000 0000",
   email: "sales@comfura.example",
   tagline: "Comfort inspires performance",
-  description: "Office and study chairs made to order in Pakistan. See prices and sizes, and order on WhatsApp.",
+  description: "Office and study chairs made to order in Pakistan. See prices and sizes, and order online or on WhatsApp.",
 };

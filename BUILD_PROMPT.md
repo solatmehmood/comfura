@@ -6,7 +6,7 @@
 
 **Data:** use dummy products, prices, contacts and locally stored placeholder images for now. Mark them as samples and keep them easy to replace.
 
-**Business:** 10–15 chairs, made to order, no stock. Orders on WhatsApp; no cart or payment for now. Prices like `Rs. 25,000`. Categories: Ergonomic/Mesh, Executive, Staff, Visitor.
+**Business:** 10–15 chairs, made to order, no stock. Cart and checkout (cash on delivery or bank transfer, no online payment), plus WhatsApp ordering. Orders are processed in the admin. Prices like `Rs. 25,000`. Categories: Ergonomic/Mesh, Executive, Staff, Visitor.
 
 **Tech:** Next.js App Router, strict TypeScript, Tailwind, static export (Cloudflare Pages now, DigitalOcean later). No database: products, categories and reviews are JSON in `src/data`, edited with a local admin (`npm run admin`) and read through `lib/products.ts`; one config file for contacts and site URL.
 

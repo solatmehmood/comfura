@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
+import { useCart } from "@/lib/cart";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Mail, Menu, Phone, Search, X } from "lucide-react";
+import { ArrowRight, Mail, Menu, Phone, Search, ShoppingBag, X } from "lucide-react";
 import { CATEGORIES, PRODUCTS, byCategory, categoryName, imageOf } from "@/lib/products";
 import { rs, waLink } from "@/lib/format";
 import { SITE } from "@/lib/config";
@@ -30,6 +31,7 @@ export function Header() {
     return () => { document.body.style.overflow = ""; removeEventListener("keydown", key); clearTimeout(focus); };
   }, [menu, search]);
 
+  const count = useCart().reduce((s, i) => s + i.qty, 0);
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const hits = words.length ? PRODUCTS.filter((p) => { const h = `${p.name} ${p.sku} ${p.material} ${categoryName(p.category)}`.toLowerCase(); return words.every((w) => h.includes(w)); }) : [];
 
@@ -49,9 +51,13 @@ export function Header() {
           <Link href="/" className="font-serif text-[30px] leading-none sm:text-[36px]">{SITE.name}</Link>
           <div className="flex items-center justify-end gap-5 text-sm">
             <div className="hidden text-right leading-tight lg:block"><div className="text-xs text-muted">Sales (sample)</div><div className="font-medium tabular-nums">{SITE.phone}</div></div>
-            <a href={waLink("Assalam o Alaikum, I'd like to ask about Comfura chairs.")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us" className="btn btn-wa w-11 !px-0 sm:w-auto sm:!px-4">
-              <WaIcon /><span className="hidden sm:inline">WhatsApp us</span>
+            <a href={waLink("Assalam o Alaikum, I'd like to ask about Comfura chairs.")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us" className="btn btn-wa hidden sm:inline-flex sm:!px-4">
+              <WaIcon /><span>WhatsApp us</span>
             </a>
+            <Link href="/cart/" aria-label={`Cart, ${count} items`} className="relative -mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center">
+              <ShoppingBag size={22} strokeWidth={1.5} />
+              {count > 0 && <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-semibold text-white">{count}</span>}
+            </Link>
           </div>
         </div>
         <nav aria-label="Main" className="hidden border-t border-line md:block">

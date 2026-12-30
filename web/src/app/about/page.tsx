@@ -2,7 +2,7 @@ import Link from "next/link";
 import { WaButton } from "@/components/WaButton";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta("About Comfura", "Comfura is a Pakistani chair brand. Chairs are made to order. Order on WhatsApp.", "/about/");
+export const metadata = pageMeta("About Comfura", "Comfura is a Pakistani chair brand. Chairs are made to order. Order online or on WhatsApp.", "/about/");
 
 const HOW = [["Made to order", "Your chair is made after you choose it."], ["Clear prices", "Each chair shows its price before you message us."], ["Full details", "Size, weight limit and material are listed for every model."], ["WhatsApp ordering", "You confirm colour, delivery time and payment with us directly."]];
 

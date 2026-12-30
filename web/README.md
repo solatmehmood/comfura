@@ -10,7 +10,7 @@ All products, prices, contacts and pictures are **samples**.
 
 ## Run the shop
     npm run build && npm start   # website http://localhost:4173, admin http://localhost:4180
-Waiting reviews are saved in `.data/` (private, not published). Online hosting needs a hosted version of this backend.
+Orders and waiting reviews are saved in `.data/` (private, not published). Online hosting needs a hosted version of this backend.
 
 ## Add or change a chair
     npm run admin     # http://localhost:4180
