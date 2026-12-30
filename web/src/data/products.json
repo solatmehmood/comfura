@@ -1,0 +1,379 @@
+[
+  {
+    "sku": "CF-EG-01",
+    "slug": "aero-ergonomic-mesh-chair",
+    "name": "Aero Ergonomic Mesh Chair",
+    "category": "ergonomic",
+    "price": 24500,
+    "material": "Mesh",
+    "size": "W 62 × D 60 × H 108–118 cm",
+    "maxWeightKg": 120,
+    "hours": 8,
+    "lead": "2–3 weeks, made to order",
+    "features": [
+      "Lumbar support",
+      "Adjustable headrest",
+      "Height adjustment"
+    ],
+    "finishes": [
+      {
+        "name": "Charcoal",
+        "hex": "#2b2e31"
+      },
+      {
+        "name": "Black",
+        "hex": "#202224"
+      }
+    ],
+    "images": [
+      "chair-20.webp",
+      "chair-11.webp"
+    ],
+    "sample": true,
+    "description": ""
+  },
+  {
+    "sku": "CF-EG-02",
+    "slug": "breeze-mesh-study-chair",
+    "name": "Breeze Mesh Study Chair",
+    "category": "ergonomic",
+    "price": 18500,
+    "material": "Mesh",
+    "size": "W 60 × D 58 × H 96–106 cm",
+    "maxWeightKg": 110,
+    "hours": 6,
+    "lead": "2–3 weeks, made to order",
+    "features": [
+      "Curved mesh back",
+      "Height adjustment"
+    ],
+    "finishes": [
+      {
+        "name": "Slate grey",
+        "hex": "#56616b"
+      },
+      {
+        "name": "Black",
+        "hex": "#202224"
+      }
+    ],
+    "images": [
+      "chair-16.webp",
+      "chair-11.webp"
+    ],
+    "sample": true
+  },
+  {
+    "sku": "CF-EG-03",
+    "slug": "posture-pro-mesh-chair",
+    "name": "Posture Pro Mesh Chair",
+    "category": "ergonomic",
+    "price": 34500,
+    "material": "Mesh",
+    "size": "W 66 × D 64 × H 112–124 cm",
+    "maxWeightKg": 130,
+    "hours": 10,
+    "lead": "2–3 weeks, made to order",
+    "features": [
+      "Adjustable lumbar",
+      "Adjustable arms",
+      "Tilt lock",
+      "Headrest"
+    ],
+    "finishes": [
+      {
+        "name": "Dark green",
+        "hex": "#1f3a2e"
+      },
+      {
+        "name": "Black",
+        "hex": "#202224"
+      }
+    ],
+    "images": [
+      "chair-11.webp",
+      "chair-20.webp"
+    ],
+    "sample": true
+  },
+  {
+    "sku": "CF-EG-04",
+    "slug": "flow-mid-back-mesh-chair",
+    "name": "Flow Mid-Back Mesh Chair",
+    "category": "ergonomic",
+    "price": 21500,
+    "material": "Mesh",
+    "size": "W 61 × D 59 × H 98–108 cm",
+    "maxWeightKg": 110,
+    "hours": 6,
+    "lead": "2–3 weeks, made to order",
+    "features": [
+      "Lumbar support",
+      "Tilt"
+    ],
+    "finishes": [
+      {
+        "name": "Graphite",
+        "hex": "#3d3f44"
+      },
+      {
+        "name": "Black",
+        "hex": "#202224"
+      }
+    ],
+    "images": [
+      "chair-20.webp",
+      "chair-16.webp"
+    ],
+    "sample": true
+  },
+  {
+    "sku": "CF-EX-01",
+    "slug": "regent-high-back-executive-chair",
+    "name": "Regent High-Back Executive Chair",
+    "category": "executive",
+    "price": 38500,
+    "material": "Leatherette",
+    "size": "W 68 × D 72 × H 116–126 cm",
+    "maxWeightKg": 130,
+    "hours": 8,
+    "lead": "2–3 weeks, made to order",
+    "features": [
+      "Padded arms",
+      "Tilt tension",
+      "Chrome base"
+    ],
+    "finishes": [
+      {
+        "name": "Brown",
+        "hex": "#5b3a22"
+      },
+      {
+        "name": "Black",
+        "hex": "#202224"
+      }
+    ],
+    "images": [
+      "chair-14.webp",
+      "chair-12.webp"
+    ],
+    "sample": true
+  },
+  {
+    "sku": "CF-EX-02",
+    "slug": "summit-executive-chair",
+    "name": "Summit Executive Chair",
+    "category": "executive",
+    "price": 32000,
+    "material": "Leatherette",
+    "size": "W 66 × D 70 × H 112–122 cm",
+    "maxWeightKg": 120,
+    "hours": 8,
+    "lead": "2–3 weeks, made to order",
+    "features": [
+      "High back",
+      "Padded arms"
+    ],
+    "finishes": [
+      {
+        "name": "Black",
+        "hex": "#202224"
+      },
+      {
+        "name": "Brown",
+        "hex": "#5b3a22"
+      }
+    ],
+    "images": [
+      "chair-19.webp",
+      "chair-12.webp"
+    ],
+    "sample": true
+  },
+  {
+    "sku": "CF-EX-03",
+    "slug": "crest-manager-chair",
+    "name": "Crest Manager Chair",
+    "category": "executive",
+    "price": 27500,
+    "material": "Leatherette",
+    "size": "W 64 × D 66 × H 104–114 cm",
+    "maxWeightKg": 120,
+    "hours": 6,
+    "lead": "2–3 weeks, made to order",
+    "features": [
+      "Mid back",
+      "Tilt"
+    ],
+    "finishes": [
+      {
+        "name": "Tan",
+        "hex": "#7a4a2b"
+      },
+      {
+        "name": "Black",
+        "hex": "#202224"
+      }
+    ],
+    "images": [
+      "chair-12.webp",
+      "chair-14.webp"
+    ],
+    "sample": true
+  },
+  {
+    "sku": "CF-ST-01",
+    "slug": "metro-staff-chair",
+    "name": "Metro Staff Chair",
+    "category": "staff",
+    "price": 12500,
+    "material": "Fabric",
+    "size": "W 58 × D 56 × H 90–102 cm",
+    "maxWeightKg": 100,
+    "hours": 4,
+    "lead": "2–3 weeks, made to order",
+    "features": [
+      "Height adjustment",
+      "Swivel"
+    ],
+    "finishes": [
+      {
+        "name": "Navy",
+        "hex": "#34495e"
+      },
+      {
+        "name": "Black",
+        "hex": "#202224"
+      }
+    ],
+    "images": [
+      "chair-8.webp",
+      "chair-4.webp"
+    ],
+    "sample": true
+  },
+  {
+    "sku": "CF-ST-02",
+    "slug": "scholar-computer-chair",
+    "name": "Scholar Computer Chair",
+    "category": "staff",
+    "price": 14500,
+    "material": "Mesh",
+    "size": "W 58 × D 57 × H 92–104 cm",
+    "maxWeightKg": 100,
+    "hours": 5,
+    "lead": "2–3 weeks, made to order",
+    "features": [
+      "Mesh back",
+      "Fixed arms"
+    ],
+    "finishes": [
+      {
+        "name": "Maroon",
+        "hex": "#8a3b32"
+      },
+      {
+        "name": "Black",
+        "hex": "#202224"
+      }
+    ],
+    "images": [
+      "chair-3.webp",
+      "chair-16.webp"
+    ],
+    "sample": true
+  },
+  {
+    "sku": "CF-ST-03",
+    "slug": "desk-mate-revolving-chair",
+    "name": "Desk Mate Revolving Chair",
+    "category": "staff",
+    "price": 10500,
+    "material": "Fabric",
+    "size": "W 56 × D 54 × H 86–98 cm",
+    "maxWeightKg": 90,
+    "hours": 3,
+    "lead": "2–3 weeks, made to order",
+    "features": [
+      "Swivel",
+      "No arms"
+    ],
+    "finishes": [
+      {
+        "name": "Grey",
+        "hex": "#4a4f55"
+      },
+      {
+        "name": "Black",
+        "hex": "#202224"
+      }
+    ],
+    "images": [
+      "chair-1.webp",
+      "chair-8.webp"
+    ],
+    "sample": true
+  },
+  {
+    "sku": "CF-VS-01",
+    "slug": "welcome-visitor-chair",
+    "name": "Welcome Visitor Chair",
+    "category": "visitor",
+    "price": 9500,
+    "material": "Fabric",
+    "size": "W 55 × D 56 × H 88 cm",
+    "maxWeightKg": 110,
+    "hours": 2,
+    "lead": "2–3 weeks, made to order",
+    "features": [
+      "Steel frame",
+      "Padded seat"
+    ],
+    "finishes": [
+      {
+        "name": "Green",
+        "hex": "#2f4b3f"
+      },
+      {
+        "name": "Black",
+        "hex": "#202224"
+      }
+    ],
+    "images": [
+      "chair-13.webp",
+      "chair-10.webp"
+    ],
+    "sample": true
+  },
+  {
+    "sku": "CF-VS-02",
+    "slug": "lobby-cantilever-chair",
+    "name": "Lobby Cantilever Chair",
+    "category": "visitor",
+    "price": 13500,
+    "material": "Leatherette",
+    "size": "W 58 × D 60 × H 94 cm",
+    "maxWeightKg": 120,
+    "hours": 3,
+    "lead": "2–3 weeks, made to order",
+    "features": [
+      "Cantilever frame",
+      "Padded arms"
+    ],
+    "finishes": [
+      {
+        "name": "Dark brown",
+        "hex": "#3a2d28"
+      },
+      {
+        "name": "Black",
+        "hex": "#202224"
+      }
+    ],
+    "images": [
+      "chair-7.webp",
+      "chair-1.webp"
+    ],
+    "sample": true
+  }
+]

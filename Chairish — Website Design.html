@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comfura — Website Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&family=Jost:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { serif: ['var(--serif)','Georgia','serif'], sans: ['var(--sans)','system-ui','sans-serif'] } } } };
+</script>
+<style>
+/* VOICE: quiet, exact, showroom-grade — a furniture maker's own catalogue, not a template.
+   IDEA: a printed trade catalogue with spec sheets; Concept A is the daylight gallery, Concept B the boardroom at dusk.
+   PICTURE: drawn product plates (inline SVG) in 4:5 frames; gallery crossfades between angles.
+   COLOUR and TYPE: client palettes verbatim via CSS variables; A = Fraunces + Jost (retail showroom revision: full-width collection slider, furniture-retail footer), B = Instrument Serif + Inter Tight.
+   LAYOUT: A = asymmetric split hero + left filter rail; B = full-bleed dark hero + top filter bar + two-column spec tables. */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.ease-arch{transition-timing-function:cubic-bezier(0.22,1,0.36,1)}
+.noscroll::-webkit-scrollbar{display:none}.noscroll{scrollbar-width:none}.noscroll>*{flex-shrink:0}
+input[type=number]::-webkit-inner-spin-button{opacity:.4}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-16deg)}45%{transform:rotate(12deg)}70%{transform:rotate(-6deg)}}
+@keyframes waPulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.6);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"><p style="font:15px/1.5 system-ui;padding:40px;color:#555">Loading the Comfura concepts…</p></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>window.react = window.React;</script>
+<script src="https://unpkg.com/lucide-react@0.460.0/dist/umd/lucide-react.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+{
+const { useState, useMemo, useEffect, useRef } = React;
+const L = window.LucideReact || {};
+const Stub = ({ size = 16, className = '' }) => <span className={className} style={{ display:'inline-block', width:size, height:size }} />;
+const I = new Proxy({}, { get: (_, k) => L[k] || Stub });
+
+const EASE = 'transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]';
+const fmt = n => 'Rs. ' + Number(n).toLocaleString('en-US');
+const waLink = (p, extra = '') => `https://wa.me/${SITE.wa}?text=` + encodeURIComponent(
+  p ? `Assalam o Alaikum, I'd like to inquire about the ${p.name} (${p.sku}) listed at ${fmt(p.price)}.${extra}` : `Assalam o Alaikum, I'd like to inquire about Comfura furniture.${extra}`);
+
+const WaIcon = ({ size = 16, className = '' }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>;
+/* ---------- Themes ---------- */
+const THEMES = {
+  A: { label: 'Concept A: Architectural Showroom Light', short: 'A · Showroom Light',
+    vars: { '--bg':'#F6F5F2','--surface':'#FFFFFF','--line':'#E3E0D8','--ink':'#141619','--muted':'#6A6862','--accent':'#9E6230','--wa':'#1E563A','--wab':'#1DAA61','--wabh':'#168F50','--head':'#FFFFFF','--headInk':'#141619','--headLine':'#E3E0D8','--art':'#ECE9E2','--serif':"'Fraunces'",'--sans':"'Jost'" } },
+};
+
+/* ---------- Data (sample) ---------- */
+const MATERIALS = ['Full-Grain Leather', 'Breathable Mesh', 'Solid Ash/Sheesham Wood', 'Bouclé'];
+const CATEGORIES = [
+  { id:'exec', short:'Executive Chairs', name:'Executive Chairs', count:24, kind:'exec' },
+  { id:'task', short:'Task Chairs', name:'Mesh Task Chairs', count:31, kind:'mesh' },
+  { id:'lounge', short:'Sofas & Lounge', name:'Lounge & Sofas', count:18, kind:'sofa' },
+  { id:'tables', short:'Tables', name:'Conference & Dining Tables', count:22, kind:'conf' },
+  { id:'work', short:'Workstations', name:'Workstations & Desks', count:16, kind:'work' },
+  { id:'storage', short:'Storage', name:'Credenzas & Storage', count:14, kind:'cred' },
+];
+const catName = id => (CATEGORIES.find(c => c.id === id) || {}).name || id;
+const U = q => `https://images.unsplash.com/${q}?w=1200&q=80`; // intended photography slots
+
+const SEED = [
+  { id:1, was:165000, finishes:['#5B3A22','#1E1F21','#8A5A36'], img:'https://images.unsplash.com/photo-1612372606404-0ab33e7187ee?auto=format&fit=crop&w=900&h=1125&q=75', room:'https://images.unsplash.com/photo-1772475385529-92037713a057?auto=format&fit=crop&w=1200&h=900&q=75', sku:'CH-EX-104', name:'Marlow Executive High-Back', cat:'exec', mat:'Full-Grain Leather', price:145000, stock:true, featured:true, kind:'exec', tone:'#5B3A22',
+    dims:'W 68 × D 72 × H 122–130 cm', frame:'Die-cast aluminium base, steel seat plate', finish:'Full-grain cognac leather, hand-stitched', load:'150 kg (BIFMA X5.1 tested)', lead:'In stock · 3–5 working days', warranty:'5 years frame, 2 years mechanism', photo:U('photo-1580480055273-228ff5388ef8') },
+  { id:2, finishes:['#1E1F21','#5B3A22'], img:'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=900&h=1125&q=75', room:'https://images.unsplash.com/photo-1772475385529-92037713a057?auto=format&fit=crop&w=1200&h=900&q=75', sku:'CH-EX-118', name:'Rawal Leather Mid-Back', cat:'exec', mat:'Full-Grain Leather', price:98500, stock:true, featured:true, kind:'exec', tone:'#1E1F21',
+    dims:'W 64 × D 66 × H 104–112 cm', frame:'Polished aluminium base, synchro-tilt', finish:'Full-grain black leather', load:'130 kg', lead:'In stock · 3–5 working days', warranty:'5 years frame, 2 years mechanism', photo:U('photo-1541558869434-2840d308329a') },
+  { id:3, was:48000, finishes:['#2B2E31','#6B7076','#E5E3DE'], img:'https://images.unsplash.com/photo-1594235048794-fae8583a5af5?auto=format&fit=crop&w=900&h=1125&q=75', room:'https://images.unsplash.com/photo-1765371514743-45bd8e6c0a28?auto=format&fit=crop&w=1200&h=900&q=75', sku:'CH-TK-212', name:'Ayr Breathable Mesh Task Chair', cat:'task', mat:'Breathable Mesh', price:42000, stock:true, featured:true, kind:'mesh', tone:'#2B2E31',
+    dims:'W 62 × D 60 × H 98–108 cm', frame:'Glass-filled nylon base', finish:'Elastomeric mesh back, moulded-foam seat', load:'120 kg', lead:'In stock · 2–4 working days', warranty:'3 years', photo:U('photo-1505843490538-5133c6c7d0e1') },
+  { id:4, finishes:['#4A4F55','#2B2E31'], img:'https://images.unsplash.com/photo-1776548759455-310ef8cd49ec?auto=format&fit=crop&w=900&h=1125&q=75', room:'https://images.unsplash.com/photo-1765371514743-45bd8e6c0a28?auto=format&fit=crop&w=1200&h=900&q=75', sku:'CH-TK-230', name:'Kestrel Ergonomic Mesh Pro', cat:'task', mat:'Breathable Mesh', price:68500, stock:false, featured:true, kind:'mesh', tone:'#4A4F55',
+    dims:'W 66 × D 64 × H 112–124 cm', frame:'Aluminium base, 4D armrests, adjustable lumbar', finish:'Graphite performance mesh', load:'140 kg', lead:'Made to order · 3–4 weeks', warranty:'5 years', photo:U('photo-1596079890744-c1a0462d0975') },
+  { id:5, was:295000, finishes:['#E7E0D3','#B9AE9C','#4F5A4C'], img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&h=1125&q=75', room:'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=1200&h=900&q=75', sku:'CH-LG-305', name:'Shalimar Three-Seat Sofa', cat:'lounge', mat:'Bouclé', price:265000, stock:true, featured:true, kind:'sofa', tone:'#E7E0D3',
+    dims:'W 228 × D 92 × H 78 cm', frame:'Kiln-dried sheesham frame, sinuous springs', finish:'Oat bouclé, feather-wrapped cushions', load:'3 seats · 360 kg', lead:'In stock · 7–10 working days', warranty:'10 years frame, 1 year fabric', photo:U('photo-1555041469-a586c61ea9bc') },
+  { id:6, finishes:['#EFEAE0','#C9B79C'], img:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&h=1125&q=75', room:'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=1200&h=900&q=75', sku:'CH-LG-318', name:'Hunza Bouclé Lounge Chair', cat:'lounge', mat:'Bouclé', price:89000, stock:true, featured:true, kind:'lounge', tone:'#EFEAE0',
+    dims:'W 82 × D 78 × H 74 cm', frame:'Solid ash legs, hardwood carcass', finish:'Ivory bouclé', load:'130 kg', lead:'In stock · 5–7 working days', warranty:'5 years frame, 1 year fabric', photo:U('photo-1567538096630-e0c55bd6374c') },
+  { id:7, finishes:['#B98E5E','#6E4428'], img:'https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=900&h=1125&q=75', room:'https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=1200&h=900&q=75', sku:'CH-TB-402', name:'Margalla 12-Seat Conference Table', cat:'tables', mat:'Solid Ash/Sheesham Wood', price:385000, stock:false, featured:true, kind:'conf', tone:'#B98E5E',
+    dims:'L 420 × W 140 × H 75 cm', frame:'Solid ash top, powder-coated steel plinth', finish:'Natural oil, integrated cable trough', load:'Static 400 kg', lead:'Made to order · 4–6 weeks', warranty:'10 years structure', photo:U('photo-1497366811353-6870744d04b2') },
+  { id:8, was:189000, finishes:['#6E4428','#B98E5E'], img:'https://images.unsplash.com/photo-1611269154421-4e27233ac5c7?auto=format&fit=crop&w=900&h=1125&q=75', room:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&h=900&q=75', sku:'CH-TB-415', name:'Sheesham Six-Seat Dining Table', cat:'tables', mat:'Solid Ash/Sheesham Wood', price:172000, stock:true, featured:true, kind:'dining', tone:'#6E4428',
+    dims:'L 180 × W 95 × H 76 cm', frame:'Solid sheesham, mortise-and-tenon joints', finish:'Hand-rubbed walnut oil', load:'Static 250 kg', lead:'In stock · 5–7 working days', warranty:'10 years structure', photo:U('photo-1617806118233-18e1de247200') },
+  { id:9, finishes:['#C9A880','#E8E4DC'], img:'https://images.unsplash.com/photo-1571624436279-b272aff752b5?auto=format&fit=crop&w=900&h=1125&q=75', room:'https://images.unsplash.com/photo-1765371514743-45bd8e6c0a28?auto=format&fit=crop&w=1200&h=900&q=75', sku:'CH-WS-501', name:'Grid Four-Person Workstation', cat:'work', mat:'Solid Ash/Sheesham Wood', price:312000, stock:true, featured:false, kind:'work', tone:'#C9A880',
+    dims:'L 280 × W 140 × H 75 cm (dividers 120 cm)', frame:'Steel bench frame, ash-veneered tops', finish:'Felt dividers, under-desk cable trays', load:'80 kg per seat', lead:'In stock · 7–10 working days', warranty:'5 years', photo:U('photo-1524758631624-e2822e304c36') },
+  { id:10, was:142000, finishes:['#C9A880','#1E1F21','#F1EEE8'], img:'https://images.unsplash.com/photo-1762983870490-63e5ba07105b?auto=format&fit=crop&w=900&h=1125&q=75', room:'https://images.unsplash.com/photo-1772475385529-92037713a057?auto=format&fit=crop&w=1200&h=900&q=75', sku:'CH-WS-514', name:'Linea Height-Adjustable Desk', cat:'work', mat:'Solid Ash/Sheesham Wood', price:128000, stock:true, featured:false, kind:'desk', tone:'#C9A880',
+    dims:'W 160 × D 80 × H 65–130 cm', frame:'Dual-motor steel frame, 3 memory presets', finish:'Solid ash top, matte black legs', load:'120 kg lifting', lead:'In stock · 3–5 working days', warranty:'5 years frame, 3 years motors', photo:U('photo-1518455027359-f3f8164ba6bd') },
+  { id:11, finishes:['#7A4A2B'], img:'https://images.unsplash.com/photo-1767963758785-b9def36c13e3?auto=format&fit=crop&w=900&h=1125&q=75', room:'https://images.unsplash.com/photo-1772475385529-92037713a057?auto=format&fit=crop&w=1200&h=900&q=75', sku:'CH-CR-603', name:'Indus Sheesham Credenza', cat:'storage', mat:'Solid Ash/Sheesham Wood', price:118000, stock:true, featured:false, kind:'cred', tone:'#7A4A2B',
+    dims:'W 180 × D 45 × H 75 cm', frame:'Solid sheesham carcass, brass pulls', finish:'Natural oil, soft-close doors', load:'Shelves 25 kg each', lead:'In stock · 5–7 working days', warranty:'10 years structure', photo:U('photo-1532372320572-cda25653a26d') },
+  { id:12, finishes:['#B9946B','#6E4428'], img:'https://images.unsplash.com/photo-1772475385529-92037713a057?auto=format&fit=crop&w=900&h=1125&q=75', room:'https://images.unsplash.com/photo-1772475385529-92037713a057?auto=format&fit=crop&w=1200&h=900&q=75', sku:'CH-CR-611', name:'Kohsar Executive Credenza', cat:'storage', mat:'Solid Ash/Sheesham Wood', price:96000, stock:false, featured:false, kind:'cred', tone:'#B9946B',
+    dims:'W 160 × D 48 × H 72 cm', frame:'Solid ash, lockable file drawer', finish:'Leather-wrapped handles', load:'Drawer 30 kg', lead:'Made to order · 3–4 weeks', warranty:'10 years structure', photo:U('photo-1595428774223-ef52624120d2') },
+];
+
+/* ---------- Studio product renders (stand-ins for photography) ---------- */
+const shade = (hex, a) => {
+  const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const t = a < 0 ? 0 : 255, p = Math.abs(a);
+  r = Math.round((t - r) * p + r); g = Math.round((t - g) * p + g); b = Math.round((t - b) * p + b);
+  return `rgb(${r},${g},${b})`;
+};
+const CHROME = '#A7ADB2', BLACK = '#202224';
+function Base5({ col = CHROME, y = 392 }) {
+  const legs = [[108, y + 26], [292, y + 26], [146, y + 44], [254, y + 44], [200, y + 50]];
+  return (<g>
+    {legs.map(([x, yy], i) => <path key={i} d={`M196 ${y} L${x - 5} ${yy - 4} L${x + 5} ${yy + 3} L204 ${y + 6} Z`} fill={i > 1 ? shade(col, -.18) : col}/>)}
+    {legs.map(([x, yy], i) => <path key={'h' + i} d={`M198 ${y + 1} L${x - 3} ${yy - 3}`} stroke="#fff" strokeOpacity=".55" strokeWidth="1.2"/>)}
+    <ellipse cx="200" cy={y + 3} rx="16" ry="6" fill={shade(col, -.3)}/>
+    {legs.map(([x, yy], i) => <g key={'c' + i}><rect x={x - 8} y={yy + 2} width="16" height="11" rx="5" fill={BLACK}/><rect x={x - 6} y={yy + 3} width="5" height="3" rx="1.5" fill="#fff" opacity=".18"/></g>)}
+  </g>);
+}
+function Obj({ kind, tone }) {
+  const lit = shade(tone, .14), side = shade(tone, -.28), deep = shade(tone, -.45);
+  switch (kind) {
+    case 'exec': return (<g>
+      <Base5/>
+      <rect x="193" y="330" width="14" height="64" fill={CHROME}/><rect x="193" y="330" width="4" height="64" fill="#fff" opacity=".5"/>
+      <rect x="190" y="322" width="20" height="26" rx="3" fill={BLACK}/>
+      <path d="M132 300 C124 222 126 128 142 88 Q200 58 258 88 C274 128 276 222 268 300 Z" fill={tone}/>
+      <path d="M258 88 C274 128 276 222 268 300 L276 296 C284 220 282 126 266 90 Z" fill={side}/>
+      <path d="M142 88 Q200 58 258 88 C262 98 264 108 265 120 Q200 100 135 120 C136 108 138 98 142 88 Z" fill={lit}/>
+      {[150, 182, 214, 246, 276].map(y => <path key={y} d={`M134 ${y} Q200 ${y - 10} 266 ${y}`} fill="none" stroke={deep} strokeOpacity=".55" strokeWidth="1.6"/>)}
+      {[150, 182, 214, 246, 276].map(y => <path key={'s' + y} d={`M136 ${y + 3} Q200 ${y - 7} 264 ${y + 3}`} fill="none" stroke="#fff" strokeOpacity=".12" strokeWidth="1"/>)}
+      <path d="M132 300 C124 222 126 128 142 88 Q160 80 172 76 C156 120 152 220 158 304 Z" fill="#fff" opacity=".09"/>
+      <path d="M112 318 Q200 300 288 318 L286 340 Q200 356 114 340 Z" fill={side}/>
+      <path d="M112 318 Q200 296 288 318 Q200 332 112 318 Z" fill={lit}/>
+      <path d="M118 286 h30 v52 h-8 v-40 h-22 z M282 286 h-30 v52 h8 v-40 h22 z" fill={CHROME}/>
+      <rect x="98" y="274" width="54" height="14" rx="7" fill={BLACK}/><rect x="248" y="274" width="54" height="14" rx="7" fill={BLACK}/>
+      <rect x="104" y="276" width="40" height="3" rx="1.5" fill="#fff" opacity=".14"/><rect x="254" y="276" width="40" height="3" rx="1.5" fill="#fff" opacity=".14"/>
+    </g>);
+    case 'mesh': return (<g>
+      <Base5 col="#3A3D40"/>
+      <rect x="193" y="334" width="14" height="60" fill={CHROME}/><rect x="190" y="326" width="20" height="24" rx="3" fill={BLACK}/>
+      <path d="M150 92 Q200 76 250 92 L258 150 Q262 220 252 300 Q200 312 148 300 Q138 220 142 150 Z" fill={BLACK}/>
+      <path d="M156 100 Q200 86 244 100 L250 152 Q254 220 246 292 Q200 302 154 292 Q146 220 150 152 Z" fill={tone} opacity=".88"/>
+      <path d="M156 100 Q200 86 244 100 L250 152 Q254 220 246 292 Q200 302 154 292 Q146 220 150 152 Z" fill="url(#mesh)"/>
+      <path d="M156 100 Q200 86 244 100 L246 120 Q200 108 154 122 Z" fill="#fff" opacity=".08"/>
+      <path d="M158 226 Q200 216 242 226 L240 250 Q200 242 160 250 Z" fill={BLACK}/>
+      <path d="M170 60 Q200 50 230 60 L232 84 Q200 78 168 84 Z" fill={tone}/><path d="M170 60 Q200 50 230 60 L232 84 Q200 78 168 84 Z" fill="url(#mesh)"/><rect x="196" y="80" width="8" height="16" fill={BLACK}/>
+      <path d="M118 316 Q200 300 282 316 L280 336 Q200 350 120 336 Z" fill="#2A2C2F"/><path d="M118 316 Q200 298 282 316 Q200 330 118 316 Z" fill="#3B3E42"/>
+      <path d="M128 330 v-46 h12 v46 z M272 330 v-46 h-12 v46 z" fill={BLACK}/>
+      <rect x="112" y="272" width="44" height="13" rx="6" fill="#2E3134"/><rect x="244" y="272" width="44" height="13" rx="6" fill="#2E3134"/>
+    </g>);
+    case 'sofa': return (<g>
+      <path d="M48 360 l-6 30 h10 l6 -30 Z M352 360 l6 30 h-10 l-6 -30 Z M120 362 l-3 24 h8 l3 -24 Z M280 362 l3 24 h-8 l-3 -24 Z" fill="#5A3B25"/>
+      <rect x="40" y="226" width="320" height="136" rx="8" fill={shade(tone, -.1)}/><rect x="40" y="226" width="320" height="136" rx="8" fill="url(#boucle)"/>
+      <path d="M58 170 q0 -12 12 -12 h260 q12 0 12 12 v92 h-284 z" fill={tone}/>
+      {[64, 160, 256].map(x => <g key={x}><rect x={x} y="166" width="92" height="92" rx="12" fill={tone}/><rect x={x} y="166" width="92" height="92" rx="12" fill="url(#cush)"/></g>)}
+      {[64, 160, 256].map(x => <g key={'s' + x}><path d={`M${x} 268 q0 -10 10 -10 h72 q10 0 10 10 v8 h-92 z`} fill={lit}/><rect x={x} y="276" width="92" height="40" rx="6" fill={tone}/><rect x={x} y="276" width="92" height="40" rx="6" fill="url(#cushF)"/><rect x={x} y="166" width="92" height="150" fill="url(#boucle)"/></g>)}
+      <path d="M22 206 q0 -16 18 -16 h22 q18 0 18 16 v154 h-58 z" fill={tone}/><path d="M22 206 q0 -16 18 -16 h22 q18 0 18 16 v6 h-58 z" fill={lit}/>
+      <path d="M320 206 q0 -16 18 -16 h22 q18 0 18 16 v154 h-58 z" fill={tone}/><path d="M320 206 q0 -16 18 -16 h22 q18 0 18 16 v6 h-58 z" fill={lit}/>
+      <rect x="62" y="206" width="16" height="154" fill={shade(tone, -.12)}/><rect x="320" y="206" width="16" height="154" fill={shade(tone, -.12)}/>
+    </g>);
+    case 'lounge': return (<g>
+      <path d="M140 330 l-22 92 h10 l24 -90 Z M260 330 l22 92 h-10 l-24 -90 Z M178 336 l-6 70 h8 l8 -70 Z M222 336 l6 70 h-8 l-8 -70 Z" fill="#A07A52"/>
+      <path d="M104 160 Q110 96 200 92 Q290 96 296 160 L300 300 Q300 340 200 342 Q100 340 100 300 Z" fill={tone}/>
+      <path d="M104 160 Q110 96 200 92 Q290 96 296 160 L300 300 Q300 340 200 342 Q100 340 100 300 Z" fill="url(#cush)"/>
+      <path d="M276 130 Q296 150 296 170 L300 300 Q300 330 270 338 Q286 300 284 200 Z" fill={side} opacity=".6"/>
+      <path d="M136 250 Q200 236 264 250 L266 296 Q200 312 134 296 Z" fill={lit}/>
+      <path d="M134 296 Q200 312 266 296 L266 304 Q200 322 134 304 Z" fill={side} opacity=".5"/>
+      <path d="M100 150 Q120 110 170 98 Q130 140 128 300 Q110 300 100 290 Z" fill="#fff" opacity=".12"/>
+      <path d="M104 160 Q110 96 200 92 Q290 96 296 160 L300 300 Q300 340 200 342 Q100 340 100 300 Z" fill="url(#boucle)"/>
+    </g>);
+    case 'conf': return (<g>
+      <path d="M150 268 h100 l22 -16 v94 l-22 16 h-100 z" fill="#2C2F33"/><path d="M150 268 h100 v94 h-100 z" fill="#1D1F22"/><path d="M152 270 h4 v90 h-4 z" fill="#fff" opacity=".1"/>
+      <path d="M20 236 L110 168 L384 168 L294 236 Z" fill={tone}/>
+      <path d="M20 236 L110 168 L384 168 L294 236 Z" fill="url(#grain)"/>
+      <path d="M20 236 L110 168 L384 168 L294 236 Z" fill="url(#topLite)"/>
+      <path d="M20 236 L294 236 L294 248 L20 248 Z" fill={side}/><path d="M294 236 L384 168 L384 180 L294 248 Z" fill={deep}/>
+      <rect x="150" y="200" width="110" height="4" rx="2" fill={BLACK} opacity=".55"/>
+    </g>);
+    case 'dining': return (<g>
+      {[[66, 0], [334, 0], [104, -26], [298, -26]].map(([x, dy], i) => <path key={i} d={`M${x - 8} ${222 + dy} L${x + 8} ${222 + dy} L${x + 4} ${404 + dy * .4} L${x - 4} ${404 + dy * .4} Z`} fill={i > 1 ? deep : side}/>)}
+      <path d="M40 222 L92 188 L360 188 L360 194 L308 228 L40 228 Z" fill={tone}/>
+      <path d="M40 222 L92 188 L360 188 L308 222 Z" fill={lit}/><path d="M40 222 L92 188 L360 188 L308 222 Z" fill="url(#grain)"/><path d="M40 222 L92 188 L360 188 L308 222 Z" fill="url(#topLite)"/>
+      <path d="M40 222 h268 v12 h-268 z" fill={side}/><path d="M308 222 L360 188 v12 L308 234 z" fill={deep}/>
+      <path d="M50 234 h248 v14 h-248 z" fill={deep} opacity=".7"/>
+    </g>);
+    case 'work': return (<g>
+      {[34, 248, 330, 118].map((x, i) => <rect key={i} x={x} y={i > 1 ? 210 : 258} width="8" height={i > 1 ? 150 : 140} fill={i > 1 ? '#2C2F33' : BLACK}/>)}
+      <path d="M14 258 L104 196 L386 196 L296 258 Z" fill={tone}/><path d="M14 258 L104 196 L386 196 L296 258 Z" fill="url(#grain)"/><path d="M14 258 L104 196 L386 196 L296 258 Z" fill="url(#topLite)"/>
+      <path d="M14 258 h282 v9 h-282 z" fill={side}/><path d="M296 258 L386 196 v9 L296 267 z" fill={deep}/>
+      <rect x="250" y="168" width="48" height="26" rx="2" fill={BLACK}/><rect x="270" y="192" width="6" height="12" fill="#3A3D40"/>
+      <rect x="62" y="186" width="276" height="41" fill="#4E5C56"/><rect x="62" y="186" width="276" height="4" fill="#fff" opacity=".18"/><rect x="62" y="186" width="276" height="41" fill="url(#boucle)"/>
+      <rect x="198" y="186" width="3" height="41" fill="#3A4642"/>
+      <rect x="90" y="206" width="62" height="38" rx="2" fill={BLACK}/><rect x="93" y="209" width="56" height="31" fill="#3B4045"/><path d="M93 209 h26 l-18 31 h-8 z" fill="#fff" opacity=".07"/><rect x="117" y="244" width="8" height="6" fill="#3A3D40"/><rect x="106" y="249" width="30" height="3" fill="#3A3D40"/>
+      <rect x="226" y="236" width="70" height="8" rx="1" fill="#2A2C2F" opacity=".85"/>
+    </g>);
+    case 'desk': return (<g>
+      <rect x="92" y="236" width="20" height="134" fill={BLACK}/><rect x="288" y="236" width="20" height="134" fill={BLACK}/>
+      <rect x="95" y="300" width="3" height="70" fill="#fff" opacity=".12"/>
+      <rect x="66" y="368" width="72" height="10" rx="2" fill={BLACK}/><rect x="262" y="368" width="72" height="10" rx="2" fill={BLACK}/>
+      <rect x="112" y="248" width="176" height="12" fill="#2A2C2F"/><rect x="282" y="248" width="20" height="18" rx="2" fill="#3A3D40"/>
+      <path d="M50 222 L74 206 L350 206 L326 222 Z" fill={lit}/><path d="M50 222 L74 206 L350 206 L326 222 Z" fill="url(#grain)"/>
+      <rect x="50" y="222" width="276" height="14" fill={side}/><path d="M326 222 L350 206 v14 L326 236 z" fill={deep}/>
+      <rect x="160" y="128" width="130" height="78" rx="3" fill={BLACK}/><rect x="164" y="132" width="122" height="66" fill="#3B4045"/><path d="M164 132 h60 l-40 66 h-20 z" fill="#fff" opacity=".06"/>
+      <rect x="218" y="198" width="14" height="10" fill="#3A3D40"/><rect x="204" y="206" width="42" height="3" fill="#3A3D40"/>
+    </g>);
+    case 'cred': return (<g>
+      <path d="M66 340 l-6 46 h8 l8 -46 Z M300 340 l4 46 h8 l-2 -46 Z M346 316 l4 50 h6 l-2 -50 Z" fill={BLACK}/>
+      <path d="M40 186 L80 160 L366 160 L326 186 Z" fill={lit}/><path d="M40 186 L80 160 L366 160 L326 186 Z" fill="url(#grain)"/>
+      <rect x="40" y="186" width="286" height="156" fill={tone}/><rect x="40" y="186" width="286" height="156" fill="url(#grainV)"/>
+      <path d="M326 186 L366 160 V316 L326 342 Z" fill={side}/><path d="M326 186 L366 160 V316 L326 342 Z" fill="url(#grainV)"/>
+      {[111, 183, 255].map(x => <rect key={x} x={x - 1} y="190" width="2" height="148" fill={deep} opacity=".8"/>)}
+      {[44, 116, 188, 260].map(x => <rect key={'f' + x} x={x} y="190" width="64" height="148" fill="#fff" opacity=".03"/>)}
+      {[103, 119, 247, 263].map(x => <rect key={'p' + x} x={x - 1.5} y="244" width="3" height="40" rx="1.5" fill="#C9A45F"/>)}
+      <rect x="40" y="186" width="286" height="3" fill="#fff" opacity=".18"/>
+    </g>);
+    default: return null;
+  }
+}
+function ArtDefs() {
+  return (<defs>
+    <linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".55"/><stop offset=".62" stopColor="#fff" stopOpacity="0"/><stop offset="1" stopColor="#000" stopOpacity=".07"/></linearGradient>
+    <radialGradient id="glow" cx=".42" cy=".38" r=".7"><stop offset="0" stopColor="#fff" stopOpacity=".5"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></radialGradient>
+    <linearGradient id="topLite" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity=".22"/><stop offset=".5" stopColor="#fff" stopOpacity="0"/><stop offset="1" stopColor="#000" stopOpacity=".08"/></linearGradient>
+    <linearGradient id="cush" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".16"/><stop offset=".7" stopColor="#000" stopOpacity="0"/><stop offset="1" stopColor="#000" stopOpacity=".14"/></linearGradient>
+    <linearGradient id="cushF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity=".02"/><stop offset="1" stopColor="#000" stopOpacity=".2"/></linearGradient>
+    <pattern id="mesh" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0 L4 4 M4 0 L0 4" stroke="#000" strokeOpacity=".35" strokeWidth=".6"/></pattern>
+    <pattern id="boucle" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#000" fillOpacity=".06"/><circle cx="5" cy="5" r="1" fill="#fff" fillOpacity=".18"/></pattern>
+    <pattern id="grain" width="160" height="10" patternUnits="userSpaceOnUse"><path d="M0 3 Q40 1 80 4 T160 3 M0 8 Q50 6 100 9 T160 7" stroke="#000" strokeOpacity=".07" fill="none"/></pattern>
+    <pattern id="grainV" width="10" height="160" patternUnits="userSpaceOnUse"><path d="M3 0 Q1 40 4 80 T3 160 M8 0 Q6 50 9 100 T7 160" stroke="#000" strokeOpacity=".08" fill="none"/></pattern>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="tight" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  </defs>);
+}
+const SHADOW = { exec: [200, 446, 120], mesh: [200, 446, 115], sofa: [200, 392, 190], lounge: [200, 424, 120], conf: [210, 364, 150], dining: [200, 408, 170], work: [200, 404, 190], desk: [200, 380, 150], cred: [205, 388, 170] };
+function Art({ kind, tone, view = 0 }) {
+  const tf = ['translate(0 10)', 'translate(-250 -230) scale(2.15)', 'translate(70 104) scale(.68)'][view];
+  const [sx, sy, sr] = SHADOW[kind] || [200, 440, 140];
+  return (
+    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" className="w-full h-full block" aria-hidden="true">
+      <ArtDefs/>
+      <rect width="400" height="500" style={{ fill: 'var(--art)' }}/>
+      <rect width="400" height="500" fill="url(#sweep)"/>
+      {view === 2 && <g><rect y="0" width="400" height="378" fill="#fff" opacity=".18"/><rect x="250" y="70" width="104" height="132" fill="#fff" opacity=".35"/><rect x="258" y="78" width="88" height="116" fill="#000" opacity=".05"/><rect y="378" width="400" height="122" fill="#000" opacity=".045"/></g>}
+      <rect width="400" height="500" fill="url(#glow)"/>
+      <g transform={tf}>
+        <ellipse cx={sx} cy={sy} rx={sr} ry="16" fill="#000" opacity=".16" filter="url(#soft)"/>
+        <ellipse cx={sx} cy={sy - 2} rx={sr * .72} ry="5" fill="#000" opacity=".22" filter="url(#tight)"/>
+        <Obj kind={kind} tone={tone}/>
+      </g>
+    </svg>);
+}
+
+/* ---------- Shared bits ---------- */
+const Sku = ({ children, className = '' }) => <span className={`text-[11px] tracking-[0.14em] uppercase font-sans tabular-nums ${className}`}>{children}</span>;
+const Price = ({ v, className = '' }) => <span className={`font-sans tabular-nums whitespace-nowrap ${className}`}>{fmt(v)}</span>;
+const StockBadge = ({ on }) => on
+  ? <span className="inline-flex items-center gap-2 text-[13px] text-[var(--wa)]"><span className="w-1.5 h-1.5 rounded-full bg-[var(--wa)]"/>In stock</span>
+  : <span className="inline-flex items-center gap-2 text-[13px] text-[var(--muted)]"><span className="w-1.5 h-1.5 rounded-full border border-[var(--muted)]"/>Made to order</span>;
+const WaButton = ({ p, extra, className = '', label = 'Inquire on WhatsApp' }) => (
+  <a href={waLink(p, extra)} target="_blank" rel="noopener noreferrer"
+    className={`group/wa inline-flex items-center justify-center gap-2 h-11 px-5 bg-[var(--wab)] text-white text-sm font-medium font-sans rounded-[2px] ${EASE} hover:bg-[var(--wabh)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-8px_rgba(29,170,97,.6)] active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wab)] ${className}`}>
+    <WaIcon size={16} className="group-hover/wa:animate-[wiggle_.7s_ease-in-out]"/>{label}
+  </a>);
+const VisitButton = ({ onClick, variant = 'ink', label = 'Book a showroom visit', className = '', type = 'button' }) => (
+  <button type={type} onClick={onClick} className={`group/visit relative overflow-hidden inline-flex items-center justify-center gap-2.5 h-11 px-5 text-sm font-medium font-sans transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${variant === 'line' ? 'border border-[var(--ink)] text-[var(--ink)] bg-[var(--surface)] hover:text-white hover:shadow-[0_10px_24px_-10px_rgba(20,22,25,.5)]' : 'bg-[var(--ink)] text-white hover:shadow-[0_10px_24px_-10px_rgba(158,98,48,.7)]'} ${className}`}>
+    <span className={`absolute inset-0 origin-left scale-x-0 group-hover/visit:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${variant === 'line' ? 'bg-[var(--ink)]' : 'bg-[var(--accent)]'}`}/>
+    <I.CalendarCheck size={17} strokeWidth={1.7} className="relative group-hover/visit:animate-[wiggle_.7s_ease-in-out]"/>
+    <span className="relative">{label}</span>
+    <I.ArrowRight size={15} className="relative -ml-1 w-0 opacity-0 group-hover/visit:w-[15px] group-hover/visit:ml-0 group-hover/visit:opacity-100 transition-all duration-500"/>
+  </button>);
+const Btn = ({ children, onClick, variant = 'ink', className = '', type = 'button' }) => {
+  const v = { ink:'bg-[var(--ink)] text-[var(--bg)] hover:bg-[var(--accent)]', line:'border border-[var(--line)] text-[var(--ink)] hover:border-[var(--ink)] bg-[var(--surface)]', accent:'bg-[var(--accent)] text-white hover:brightness-110' }[variant];
+  return <button type={type} onClick={onClick} className={`inline-flex items-center justify-center gap-2 h-11 px-5 text-sm font-medium font-sans rounded-[2px] ${EASE} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${v} ${className}`}>{children}</button>;
+};
+const Field = ({ label, children }) => (<label className="block"><span className="block text-[13px] font-medium text-[#4A4945] mb-2">{label}</span>{children}</label>);
+const inputCls = `w-full h-11 px-3 bg-[var(--surface)] border border-[var(--line)] rounded-[2px] text-[16px] text-[var(--ink)] outline-none ${EASE} focus:border-[var(--ink)]`;
+
+function Modal({ open, onClose, title, children }) {
+  useEffect(() => { const k = e => e.key === 'Escape' && onClose(); if (open) window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [open]);
+  return (
+    <div className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 ${EASE} ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`} aria-hidden={!open}>
+      <div className="absolute inset-0 bg-[#141619]/50" onClick={onClose}/>
+      <div role="dialog" aria-modal="true" aria-label={title} className={`relative w-full sm:max-w-lg max-h-[92vh] overflow-auto bg-[var(--surface)] border border-[var(--line)] rounded-[2px] ${EASE} ${open ? 'translate-y-0' : 'translate-y-6'}`}>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--line)]">
+          <h3 className="font-serif text-2xl leading-tight">{title}</h3>
+          <button onClick={onClose} aria-label="Close" className={`w-10 h-10 inline-flex items-center justify-center border border-transparent hover:border-[var(--line)] ${EASE}`}><I.X size={18}/></button>
+        </div>
+        <div className="p-6">{children}</div>
+      </div>
+    </div>);
+}
+
+/* ---------- Preview chrome ---------- */
+const PAGES = [['home','Home'],['catalog','Catalog'],['detail','Product Detail'],['about','About'],['contact','Contact'],['admin','Admin Preview']];
+function PreviewBar({ concept, setConcept, page, go }) {
+  const [min, setMin] = useState(false);
+  return (
+    <div className={`fixed z-[60] ${page === 'detail' || page === 'admin' ? 'bottom-[84px] lg:bottom-3' : 'bottom-3'} left-3 right-3 sm:right-auto font-[system-ui] text-[13px] pointer-events-none [&>*]:pointer-events-auto`}>
+      {min ? (
+        <button onClick={() => setMin(false)} className="h-10 px-4 bg-[#0D0E0F] text-[#E8E6E1] shadow-[0_6px_24px_rgba(0,0,0,.18)] inline-flex items-center gap-2"><I.SlidersHorizontal size={15}/>Design preview</button>
+      ) : (
+      <div className="flex items-center gap-1 sm:gap-2 p-1.5 bg-[#0D0E0F] text-[#E8E6E1] shadow-[0_6px_24px_rgba(0,0,0,.18)]">
+        
+        <label className="flex items-center gap-2 h-9 pl-2 sm:pl-3 flex-1 sm:flex-none">
+          <span className="text-[#9A978F] hidden sm:inline">Page</span>
+          <select value={page} onChange={e => go(e.target.value)} className="h-8 w-full bg-[#1B1D1F] text-white px-2 outline-none text-[16px] sm:text-[14px]">
+            {PAGES.map(([id, l]) => <option key={id} value={id}>{l}</option>)}
+          </select>
+        </label>
+        <button onClick={() => setMin(true)} aria-label="Minimise preview controls" className="w-9 h-9 inline-flex items-center justify-center text-[#9A978F] hover:text-white"><I.Minus size={16}/></button>
+      </div>)}
+    </div>);
+}
+
+/* ---------- Site header & footer ---------- */
+function Header({ page, go, q, setQ, pickCat, cat, products, open }) {
+  return <HeaderA page={page} go={go} q={q} setQ={setQ} pickCat={pickCat} cat={cat} products={products} open={open}/>;
+}
+function Footer({ go, pickCat }) {
+  return <FooterA go={go} pickCat={pickCat}/>;
+}
+
+function Card({ p, open }) {
+  return <CardA p={p} open={open}/>;
+}
+
+function Home({ go, open, products, pickCat }) {
+  return <HomeA go={go} open={open} products={products} pickCat={pickCat}/>;
+}
+
+/* ---------- Catalog ---------- */
+const CAT_INTRO = {
+  all: 'Every piece in the Comfura collection — seating, tables and storage for offices and homes, each priced and ready to ask about on WhatsApp.',
+  exec: 'High-back and mid-back chairs in full-grain leather, on polished aluminium bases with synchro-tilt mechanisms.',
+  task: 'Breathable mesh chairs with adjustable lumbar support and 4D arms, built for long working days.',
+  lounge: 'Sofas and lounge chairs in bouclé and soft upholstery, on kiln-dried sheesham frames.',
+  tables: 'Conference and dining tables in solid ash and sheesham, made to size for your room.',
+  work: 'Bench workstations and height-adjustable desks for teams of two to forty.',
+  storage: 'Credenzas and sideboards in solid wood, with soft-close doors and brass hardware.',
+};
+const PRICE_BANDS = [['Under Rs. 50,000', 0, 50000], ['Rs. 50,000 – 100,000', 50000, 100000], ['Rs. 100,000 – 200,000', 100000, 200000], ['Above Rs. 200,000', 200000, 0]];
+function Catalog({ products, open, q, setQ, cat, setCat }) {
+  const [band, setBand] = useState(null); const [mats, setMats] = useState([]); const [inStock, setInStock] = useState(false); const [onSale, setOnSale] = useState(false);
+  const [sort, setSort] = useState('featured'); const [drawer, setDrawer] = useState(false); const [cols, setCols] = useState(4);
+  const filt = (ps, opts = {}) => {
+    const t = q.trim().toLowerCase(); const b = opts.band !== undefined ? opts.band : band; const [lo, hi] = b != null ? PRICE_BANDS[b].slice(1) : [0, 0];
+    return ps.filter(p => (!t || (p.name + ' ' + p.sku + ' ' + p.mat + ' ' + catName(p.cat)).toLowerCase().includes(t))
+      && (opts.ignoreCat || cat === 'all' || p.cat === cat) && (!lo || p.price >= lo) && (!hi || p.price < hi)
+      && (!mats.length || mats.includes(p.mat)) && (!inStock || p.stock) && (!onSale || p.was));
+  };
+  const list = useMemo(() => {
+    let r = filt(products);
+    if (sort === 'asc') r = [...r].sort((a, b) => a.price - b.price);
+    else if (sort === 'desc') r = [...r].sort((a, b) => b.price - a.price);
+    else if (sort === 'new') r = [...r].sort((a, b) => b.id - a.id);
+    else r = [...r].sort((a, b) => (b.featured - a.featured) || a.id - b.id);
+    return r;
+  }, [products, q, cat, band, mats, inStock, onSale, sort]);
+  const catCount = id => filt(products, { ignoreCat: true }).filter(p => id === 'all' || p.cat === id).length;
+  const pills = [
+    ...(q ? [[`“${q}”`, () => setQ('')]] : []),
+    ...(band != null ? [[PRICE_BANDS[band][0], () => setBand(null)]] : []),
+    ...mats.map(m => [m, () => setMats(s => s.filter(x => x !== m))]),
+    ...(inStock ? [['In stock', () => setInStock(false)]] : []),
+    ...(onSale ? [['On sale', () => setOnSale(false)]] : []),
+  ];
+  const clear = () => { setQ(''); setBand(null); setMats([]); setInStock(false); setOnSale(false); };
+  const nF = pills.length - (q ? 1 : 0);
+  const title = cat === 'all' ? 'All furniture' : catName(cat);
+  const Chip = ({ on, onClick, children }) => <button onClick={onClick} aria-pressed={on} className={`h-10 px-4 text-[14px] border transition-colors ${on ? 'bg-[var(--ink)] text-white border-[var(--ink)]' : 'bg-[var(--surface)] border-[var(--line)] hover:border-[var(--ink)]'}`}>{children}</button>;
+  return (<>
+    <section className="max-w-[1320px] mx-auto px-5 lg:px-8 pt-10 lg:pt-14 pb-8">
+      <div className="text-[13px] text-[#8A877F] flex gap-2"><span>Home</span><span>/</span><button onClick={() => setCat('all')} className="hover:text-[var(--ink)]">Shop</button>{cat !== 'all' && <><span>/</span><span className="text-[var(--ink)]">{title}</span></>}</div>
+      <div className="mt-5 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] gap-x-16 gap-y-4 items-end">
+        <h1 className="font-serif text-[clamp(40px,5.4vw,68px)] leading-[1.02] tracking-[-0.025em]">{title}</h1>
+        <p className="text-[16px] leading-relaxed text-[#5F5D57] lg:pb-2">{CAT_INTRO[cat] || CAT_INTRO.all}</p>
+      </div>
+    </section>
+    <div className="border-b border-[var(--line)]">
+      <div className="max-w-[1320px] mx-auto px-5 lg:px-8 flex gap-8 overflow-x-auto noscroll" role="tablist" aria-label="Categories">
+        {[['all', 'All'], ...CATEGORIES.map(c => [c.id, c.short || c.name])].map(([id, l]) => (
+          <button key={id} role="tab" aria-selected={cat === id} onClick={() => setCat(id)} className={`relative h-12 whitespace-nowrap text-[14px] transition-colors ${cat === id ? 'text-[var(--ink)] font-medium' : 'text-[#7A776F] hover:text-[var(--ink)]'}`}>
+            {l}<sup className="ml-1 text-[10.5px] text-[#9A978F] tabular-nums font-normal">{catCount(id)}</sup>
+            <span className={`absolute left-0 right-0 bottom-[-1px] h-px bg-[var(--ink)] transition-transform duration-500 origin-left ${cat === id ? 'scale-x-100' : 'scale-x-0'}`}/>
+          </button>))}
+      </div>
+    </div>
+    <div className="sticky top-[72px] md:top-[44px] z-30 bg-[var(--bg)] border-b border-[var(--line)]">
+      <div className="max-w-[1320px] mx-auto px-5 lg:px-8 h-14 flex items-center gap-4">
+        <button onClick={() => setDrawer(true)} className="h-9 inline-flex items-center gap-2 text-[14px] font-medium hover:text-[var(--accent)] transition-colors shrink-0">
+          <I.SlidersHorizontal size={16} strokeWidth={1.6}/>Filter{nF > 0 && <span className="min-w-[20px] h-5 px-1.5 bg-[var(--ink)] text-white text-[11px] inline-flex items-center justify-center tabular-nums">{nF}</span>}
+        </button>
+        <div className="hidden md:flex items-center gap-2 overflow-x-auto noscroll min-w-0">
+          {pills.map(([l, rm]) => <button key={l} onClick={rm} className="h-8 pl-3 pr-2 inline-flex items-center gap-1.5 bg-[var(--surface)] border border-[var(--line)] text-[13px] whitespace-nowrap hover:border-[var(--ink)] transition-colors">{l}<I.X size={13} className="text-[#8A877F]"/></button>)}
+          {pills.length > 1 && <button onClick={clear} className="h-8 px-2 text-[13px] text-[#7A776F] hover:text-[var(--ink)] whitespace-nowrap">Clear all</button>}
+        </div>
+        <div className="ml-auto flex items-center gap-5 shrink-0">
+          <span className="hidden sm:inline text-[13px] text-[#7A776F] tabular-nums">{list.length} {list.length === 1 ? 'piece' : 'pieces'}</span>
+          <label className="relative inline-flex items-center gap-1.5 text-[14px] cursor-pointer">
+            <span className="text-[#7A776F] hidden sm:inline">Sort</span>
+            <select value={sort} onChange={e => setSort(e.target.value)} style={{ fieldSizing: 'content' }} className="appearance-none bg-transparent pr-5 font-medium outline-none cursor-pointer text-[16px] sm:text-[14px]">
+              <option value="featured">Featured</option><option value="new">Newest</option><option value="asc">Price, low to high</option><option value="desc">Price, high to low</option>
+            </select><I.ChevronDown size={14} className="absolute right-0 pointer-events-none"/>
+          </label>
+          <div className="hidden lg:flex items-center gap-1 border-l border-[var(--line)] pl-4">
+            {[3, 4].map(n => <button key={n} onClick={() => setCols(n)} aria-label={`${n} per row`} aria-pressed={cols === n} className={`w-8 h-8 inline-flex items-center justify-center transition-colors ${cols === n ? 'text-[var(--ink)]' : 'text-[#B5B0A6] hover:text-[var(--ink)]'}`}>{n === 3 ? <I.Grid3x3 size={16} strokeWidth={1.6}/> : <I.LayoutGrid size={16} strokeWidth={1.6}/>}</button>)}
+          </div>
+        </div>
+      </div>
+    </div>
+    <section className="max-w-[1320px] mx-auto px-5 lg:px-8 pt-10 pb-20">
+      {list.length ? (
+        <div className={`grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-12 ${cols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3 lg:gap-x-8'}`}>{list.map(p => <Card key={p.id} p={p} open={open}/>)}</div>
+      ) : (
+        <div className="py-24 text-center max-w-md mx-auto">
+          <h2 className="font-serif text-[30px] leading-tight">Nothing matches just yet</h2>
+          <p className="text-[15px] text-[#6A6862] mt-3">Try removing a filter. Most pieces can also be made to order — tell us what you need on WhatsApp.</p>
+          <div className="mt-7 flex justify-center gap-3 flex-wrap"><Btn variant="line" onClick={clear}>Clear filters</Btn><WaButton p={null} label="Ask on WhatsApp"/></div>
+        </div>)}
+      {list.length > 0 && <div className="mt-16 pt-8 border-t border-[var(--line)] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="text-[14px] text-[#7A776F]">Showing {list.length} of {list.length} sample pieces · full catalog of 125 in the live store</p>
+        <WaButton p={null} extra={cat !== 'all' ? ` I'm looking for ${title.toLowerCase()}.` : ''} label="Can't find it? Ask us"/>
+      </div>}
+    </section>
+    <div className={`fixed inset-0 z-[70] ${drawer ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!drawer}>
+      <div onClick={() => setDrawer(false)} className={`absolute inset-0 bg-[#141619]/35 transition-opacity duration-500 ${drawer ? 'opacity-100' : 'opacity-0'}`}/>
+      <aside role="dialog" aria-modal="true" aria-label="Filters" className={`absolute left-0 top-0 h-full w-full max-w-[420px] bg-[var(--bg)] flex flex-col ${EASE} ${drawer ? 'translate-x-0' : '-translate-x-full'}`}>
+        <div className="flex items-center justify-between px-6 h-16 border-b border-[var(--line)] shrink-0"><h2 className="font-serif text-[26px]">Filter</h2><button onClick={() => setDrawer(false)} aria-label="Close filters" className="w-10 h-10 inline-flex items-center justify-center hover:bg-[var(--surface)]"><I.X size={18}/></button></div>
+        <div className="flex-1 overflow-y-auto px-6 py-7 space-y-9">
+          <div><h3 className="text-[14px] font-medium mb-4">Price</h3><div className="flex flex-wrap gap-2">{PRICE_BANDS.map(([l], i) => <Chip key={l} on={band === i} onClick={() => setBand(band === i ? null : i)}>{l}</Chip>)}</div></div>
+          <div><h3 className="text-[14px] font-medium mb-4">Material</h3><div className="flex flex-wrap gap-2">{MATERIALS.map(m => <Chip key={m} on={mats.includes(m)} onClick={() => setMats(s => s.includes(m) ? s.filter(x => x !== m) : [...s, m])}>{m.replace('Solid Ash/Sheesham Wood', 'Solid wood')}</Chip>)}</div></div>
+          <div className="space-y-4"><h3 className="text-[14px] font-medium">Availability</h3>
+            <Switch on={inStock} onChange={setInStock} label="In stock, ready to deliver"/>
+            <div><Switch on={onSale} onChange={setOnSale} label="On sale"/></div></div>
+        </div>
+        <div className="px-6 py-4 border-t border-[var(--line)] flex gap-3 shrink-0">
+          <button onClick={clear} className="h-12 px-5 text-[14px] border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--ink)] transition-colors">Clear all</button>
+          <button onClick={() => setDrawer(false)} className="flex-1 h-12 bg-[var(--ink)] text-white text-[14px] font-medium hover:bg-[var(--accent)] transition-colors">Show {list.length} {list.length === 1 ? 'piece' : 'pieces'}</button>
+        </div>
+      </aside>
+    </div>
+  </>);
+}
+
+/* ---------- Product detail ---------- */
+function Detail({ c, p, products, open, go, addInquiry }) {
+  const [img, setImg] = useState(0); const [quote, setQuote] = useState(false); const [sent, setSent] = useState(false);
+  const [qf, setQf] = useState({ name: '', company: '', qty: 10, city: 'Lahore', notes: '' });
+  useEffect(() => { setImg(0); setSent(false); }, [p.id]);
+  const B = c === 'B';
+  const specs = [['Dimensions', p.dims], ['Primary Frame/Wood', p.frame], ['Upholstery/Finish', p.finish], ['Load Rating', p.load], ['Delivery Lead Time', p.lead], ['Warranty', p.warranty]];
+  const related = products.filter(x => x.cat === p.cat && x.id !== p.id).concat(products.filter(x => x.cat !== p.cat)).slice(0, 4);
+  const views = ['Front', 'Detail', 'In room'];
+  const quoteExtra = `\n\nCustom / bulk quote request:\nName: ${qf.name}\nCompany: ${qf.company}\nQuantity: ${qf.qty}\nCity: ${qf.city}\nNotes: ${qf.notes}`;
+  return (<>
+    <div className="max-w-[1320px] mx-auto px-5 lg:px-8 pt-6 text-[13px] text-[var(--muted)] flex flex-wrap gap-2">
+      <button onClick={() => go('catalog')} className="hover:text-[var(--ink)]">Shop</button><span>/</span><span>{catName(p.cat)}</span><span>/</span><span className="text-[var(--ink)]">{p.name}</span></div>
+    <section className="max-w-[1320px] mx-auto px-0 sm:px-5 lg:px-8 pt-4 sm:pt-8 pb-10 grid lg:grid-cols-12 gap-6 lg:gap-14">
+      <div className="lg:col-span-7 lg:grid lg:grid-cols-[72px_minmax(0,1fr)] lg:gap-4">
+        <div className="hidden lg:flex flex-col gap-3">{views.map((v, i) => <button key={v} onClick={() => setImg(i)} aria-label={v} className={`aspect-[4/5] overflow-hidden border ${EASE} ${img === i ? 'border-[var(--ink)]' : 'border-transparent opacity-60 hover:opacity-100'}`}><Pic p={p} view={i}/></button>)}</div>
+        <div>
+          <div className="relative aspect-[4/5] overflow-hidden bg-[var(--art)]">
+            {views.map((v, i) => <div key={v} className={`absolute inset-0 ${EASE} duration-700 ${img === i ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.02]'}`}><Pic p={p} view={i}/></div>)}
+            {p.was && <span className="absolute left-0 top-4 bg-[var(--accent)] text-white text-[12px] font-medium px-2.5 py-1">Sale</span>}
+            <button onClick={() => setImg((img + 2) % 3)} aria-label="Previous image" className="lg:hidden absolute left-0 inset-y-0 w-1/3"/>
+            <button onClick={() => setImg((img + 1) % 3)} aria-label="Next image" className="lg:hidden absolute right-0 inset-y-0 w-1/3"/>
+          </div>
+          <div className="lg:hidden flex justify-center gap-2 py-4">{views.map((v, i) => <button key={v} onClick={() => setImg(i)} aria-label={v} className="w-7 h-6 inline-flex items-center justify-center"><span className={`block h-[2px] transition-all duration-500 ${img === i ? 'w-6 bg-[var(--ink)]' : 'w-3 bg-[#CFCAC0]'}`}/></button>)}</div>
+        </div>
+      </div>
+      <div className="lg:col-span-5 px-5 sm:px-0 lg:pt-2">
+        <div className="flex items-center justify-between gap-3"><span className="text-[12px] tracking-[0.12em] text-[#8A877F] tabular-nums">{p.sku}</span><StockBadge on={p.stock}/></div>
+        <h1 className="font-serif mt-3 text-[clamp(32px,3.8vw,48px)] leading-[1.06] tracking-[-0.02em] [text-wrap:balance]">{p.name}</h1>
+        <div className="mt-2 text-[15px] text-[var(--muted)]">{p.mat}</div>
+        <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1"><Price v={p.price} className={`text-[28px] font-semibold tracking-tight ${p.was ? 'text-[var(--accent)]' : ''}`}/>{p.was && <Price v={p.was} className="text-[16px] text-[#9A978F] line-through"/>}</div>
+        {p.was && <div className="mt-1 text-[14px] text-[#55534E]">You save {fmt(p.was - p.price)}</div>}
+        {p.finishes && p.finishes.length > 1 && <div className="mt-6"><div className="text-[13px] text-[#6A6862] mb-2.5">{p.finishes.length} finishes available</div><div className="flex gap-2.5">{p.finishes.map(c => <span key={c} className="w-7 h-7 rounded-full ring-1 ring-offset-2 ring-[#D9D5CC]" style={{ background: c }}/>)}</div></div>}
+        <div className="mt-7 grid gap-3"><WaButton p={p} className="w-full h-12 text-[15px]"/><Btn variant="line" className="w-full h-12" onClick={() => { setSent(false); setQuote(true); }}>Request a custom or bulk quote</Btn></div>
+        <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 text-[13.5px] text-[#4A4945]">
+          <li className="flex gap-2"><I.Truck size={17} strokeWidth={1.5} className="text-[var(--accent)] shrink-0"/>Delivery in {(p.lead.split('·')[1] || p.lead).trim()}</li>
+          <li className="flex gap-2"><I.ShieldCheck size={17} strokeWidth={1.5} className="text-[var(--accent)] shrink-0"/>{(p.warranty.match(/^\d+\s*years?/) || [p.warranty.split(',')[0]])[0]} warranty</li>
+        </ul>
+        <div className="mt-10 border-t border-[var(--line)]">
+          <h2 className="font-serif text-[22px] pt-6 pb-3">Specification</h2>
+          <dl>{specs.map(([k, v]) => (
+            <div key={k} className="grid grid-cols-1 sm:grid-cols-[150px_minmax(0,1fr)] gap-x-6 gap-y-0.5 py-3.5 border-b border-[var(--line)]"><dt className="text-[13px] text-[#8A877F]">{k}</dt><dd className="text-[15px] tabular-nums">{v}</dd></div>))}</dl>
+        </div>
+      </div>
+    </section>
+    <section className="max-w-[1320px] mx-auto px-5 lg:px-8 pt-6 pb-24 lg:pb-20">
+      <div className="flex items-end justify-between gap-4 mb-7"><h2 className="font-serif text-[30px] sm:text-[36px] leading-none tracking-[-0.015em]">You may also like</h2><button onClick={() => go('catalog')} className="text-[14px] inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors whitespace-nowrap">Shop all <I.ArrowRight size={14}/></button></div>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-10">{related.map(x => <Card key={x.id} p={x} open={open}/>)}</div>
+    </section>
+    <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-[var(--surface)] border-t border-[var(--line)] px-4 py-3 flex items-center gap-3 shadow-[0_-8px_24px_rgba(20,22,25,.06)]">
+      <div className="min-w-0 flex-1"><div className="text-[13px] text-[#6A6862] truncate">{p.name}</div><Price v={p.price} className="text-[17px] font-semibold"/></div>
+      <WaButton p={p} label="Inquire" className="h-11 px-5"/>
+    </div>
+    <Modal open={quote} onClose={() => setQuote(false)} title="Custom / bulk quote">
+      {sent ? (<div>
+        <div className="flex items-center gap-2 text-[var(--wa)]"><I.Check size={18}/><span className="font-medium">Request prepared</span></div>
+        <p className="text-sm text-[var(--muted)] mt-2">Send it on WhatsApp to reach the sales desk — your details are already in the message.</p>
+        <div className="mt-6 flex gap-3"><WaButton p={p} extra={quoteExtra} label="Send on WhatsApp"/><Btn variant="line" onClick={() => setQuote(false)}>Close</Btn></div>
+      </div>) : (
+      <form className="space-y-4" onSubmit={e => { e.preventDefault(); setSent(true); addInquiry && addInquiry({ type: 'Bulk quote', name: qf.name, company: qf.company, phone: qf.phone || '', sku: p.sku, qty: +qf.qty || 1, city: qf.city, note: qf.notes }); }}>
+        <div className="flex items-center gap-3 p-3 border border-[var(--line)] bg-[var(--bg)]"><div className="w-12 h-14 overflow-hidden shrink-0"><Pic p={p}/></div><div className="text-sm"><div className="font-medium">{p.name}</div><Sku className="text-[var(--muted)]">{p.sku} · {fmt(p.price)}</Sku></div></div>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <Field label="Your name"><input required value={qf.name} onChange={e => setQf({ ...qf, name: e.target.value })} className={inputCls}/></Field>
+          <Field label="Company"><input value={qf.company} onChange={e => setQf({ ...qf, company: e.target.value })} className={inputCls}/></Field>
+          <Field label="WhatsApp number"><input required type="tel" value={qf.phone || ''} onChange={e => setQf({ ...qf, phone: e.target.value })} placeholder="03xx xxxxxxx" className={`${inputCls} tabular-nums`}/></Field>
+          <Field label="Quantity"><input type="number" min="1" value={qf.qty} onChange={e => setQf({ ...qf, qty: e.target.value })} className={`${inputCls} tabular-nums`}/></Field>
+          <Field label="Delivery city"><select value={qf.city} onChange={e => setQf({ ...qf, city: e.target.value })} className={inputCls}>{['Lahore', 'Karachi', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Other'].map(x => <option key={x}>{x}</option>)}</select></Field>
+        </div>
+        <Field label="Customisation (size, finish, fabric)"><textarea rows="3" value={qf.notes} onChange={e => setQf({ ...qf, notes: e.target.value })} className={`${inputCls} h-auto py-2`} placeholder="e.g. 14-seat version, walnut finish, cable ports for 12 seats"/></Field>
+        <div className="flex justify-between items-center text-sm pt-1"><span className="text-[var(--muted)]">Indicative at list price</span><Price v={p.price * (+qf.qty || 0)} className="font-semibold"/></div>
+        <Btn type="submit" className="w-full">Prepare quote request</Btn>
+      </form>)}
+    </Modal>
+  </>);
+}
+
+/* ---------- About ---------- */
+function About({ go, products }) {
+  const standards = [['Kiln-dried timber', 'Ash and sheesham dried to 8–10% moisture before cutting, so tops stay flat through a Lahore summer.'], ['Joinery before hardware', 'Mortise-and-tenon and dowelled frames; screws only where parts must come apart for delivery.'], ['Tested seating', 'Every executive and task chair model is load- and cycle-tested before it enters the catalog.'], ['Printed prices', 'The figure on the page is the figure on the invoice. Bulk pricing is quoted in writing.']];
+  const room = products.find(p => p.cat === 'lounge') || products[0]; const piece = products.find(p => p.cat === 'storage') || products[1];
+  return (<>
+    <section className="max-w-[1320px] mx-auto px-5 lg:px-8 pt-10 lg:pt-16 pb-12 lg:pb-20 grid lg:grid-cols-12 gap-10 lg:gap-16 items-end">
+      <div className="lg:col-span-6">
+        <div className="text-[13px] text-[var(--accent)]">About Comfura</div>
+        <h1 className="font-serif mt-4 text-[clamp(38px,5vw,64px)] leading-[1.03] tracking-[-0.025em] [text-wrap:balance]">A workshop that answers its own phone.</h1>
+        <p className="mt-6 text-[17px] leading-relaxed text-[#5F5D57] max-w-[50ch]">Comfura designs and builds seating, tables and storage for offices, clinics, schools and homes. We keep the catalog to about 125 pieces so each one can be specified properly, stocked where it matters and repaired when it needs to be.</p>
+      </div>
+      <div className="lg:col-span-6 grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-3 sm:gap-4 items-end">
+        <div className="aspect-[4/5] overflow-hidden bg-[var(--art)]"><Pic p={room} view={2}/></div>
+        <div className="aspect-[4/5] overflow-hidden bg-[var(--art)]"><Pic p={piece}/></div>
+      </div>
+    </section>
+    <section className="bg-[var(--surface)] border-y border-[var(--line)]">
+      <div className="max-w-[1320px] mx-auto px-5 lg:px-8 py-14 lg:py-20">
+        <h2 className="font-serif text-[30px] sm:text-[40px] leading-none tracking-[-0.015em]">How we build</h2>
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10">
+          {standards.map(([t, d]) => <div key={t} className="py-6 border-t border-[var(--line)]"><h3 className="font-serif text-[21px] leading-snug">{t}</h3><p className="mt-2.5 text-[15px] text-[#6A6862] leading-relaxed">{d}</p></div>)}
+        </div>
+      </div>
+    </section>
+    <section className="max-w-[1320px] mx-auto px-5 lg:px-8 py-14 lg:py-20 grid md:grid-cols-[minmax(0,1fr)_auto] gap-6 items-center">
+      <div><h2 className="font-serif text-[30px] sm:text-[36px] leading-tight tracking-[-0.015em]">See the pieces in person</h2><p className="text-[16px] text-[#6A6862] mt-2">Sit in the chairs, check the finishes, bring your floor plan.</p></div>
+      <div className="flex flex-wrap gap-3"><VisitButton onClick={() => go('contact')}/><WaButton p={null} label="WhatsApp us"/></div>
+    </section>
+  </>);
+}
+
+/* ---------- Contact ---------- */
+function Contact({ addInquiry }) {
+  const today = new Date(); const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const [f, setF] = useState({ name: '', phone: '', date: '', time: '11:00', purpose: 'Office fit-out', party: '2' });
+  const [done, setDone] = useState(false);
+  const hours = [['Mon – Thu', '10:00 – 19:00'], ['Friday', '10:00 – 12:30\n14:30 – 19:00'], ['Saturday', '11:00 – 18:00'], ['Sunday', 'By appointment']];
+  return (
+    <section className="max-w-[1320px] mx-auto px-5 lg:px-8 pt-10 lg:pt-16 pb-20 grid lg:grid-cols-12 gap-12 lg:gap-16">
+      <div className="lg:col-span-5">
+        <div className="text-[13px] text-[var(--accent)]">Contact</div>
+        <h1 className="font-serif mt-4 text-[clamp(38px,5vw,60px)] leading-[1.03] tracking-[-0.025em]">Visit the showroom</h1>
+        <p className="mt-5 text-[16px] leading-relaxed text-[#5F5D57] max-w-[42ch]">Sit in the chairs, compare finishes and bring your floor plan. Walk in during opening hours, or book a time below.</p>
+        <dl className="mt-10 divide-y divide-[var(--line)] border-y border-[var(--line)] text-[15px]">
+          <div className="py-5 grid grid-cols-[110px_minmax(0,1fr)] gap-4"><dt className="text-[#8A877F] text-[13px] pt-0.5">Address</dt><dd>{SITE.address}</dd></div>
+          <div className="py-5 grid grid-cols-[110px_minmax(0,1fr)] gap-4"><dt className="text-[#8A877F] text-[13px] pt-0.5">Phone</dt><dd className="tabular-nums">{SITE.phone} <span className="text-[#8A877F]">(WhatsApp)</span><br/>{SITE.landline}</dd></div>
+          <div className="py-5 grid grid-cols-[110px_minmax(0,1fr)] gap-4"><dt className="text-[#8A877F] text-[13px] pt-0.5">Email</dt><dd>{SITE.email}</dd></div>
+          <div className="py-5 grid grid-cols-[110px_minmax(0,1fr)] gap-4"><dt className="text-[#8A877F] text-[13px] pt-0.5">Hours</dt>
+            <dd className="space-y-1.5">{hours.map(([d, h]) => <div key={d} className="flex justify-between gap-3"><span>{d}</span><span className="tabular-nums text-right text-[#4A4945] whitespace-pre-line">{h}</span></div>)}</dd></div>
+        </dl>
+        <div className="mt-6"><WaButton p={null} label="Chat on WhatsApp" className="w-full sm:w-auto"/></div>
+        <p className="text-[12.5px] mt-5 text-[#8A877F]">Sample address and numbers for design review.</p>
+      </div>
+      <div className="lg:col-span-7">
+        <div className="sm:bg-[var(--surface)] sm:border border-[var(--line)] sm:p-8 lg:p-10 pt-10 border-t sm:border-t">
+          <h2 className="font-serif text-[28px] leading-tight">Book a showroom visit</h2>
+          <p className="text-[15px] text-[#6A6862] mt-2">A consultant will hold the time for you and confirm on WhatsApp.</p>
+          {done ? (
+            <div className="mt-8 bg-[#F1F6F3] p-6">
+              <div className="flex items-center gap-2 text-[var(--wa)] font-medium"><I.Check size={18}/>Visit requested</div>
+              <p className="text-[15px] mt-2 tabular-nums">{f.name} · {f.date} at {f.time} · {f.purpose} · {f.party} {f.party === '1' ? 'visitor' : 'visitors'}</p>
+              <div className="mt-5 flex flex-wrap gap-3"><WaButton p={null} extra={`\n\nShowroom visit request: ${f.name}, ${f.phone}, ${f.date} ${f.time}, ${f.purpose}, party of ${f.party}.`} label="Confirm on WhatsApp"/><Btn variant="line" onClick={() => setDone(false)}>Edit details</Btn></div>
+            </div>
+          ) : (
+          <form className="mt-8 grid sm:grid-cols-2 gap-5" onSubmit={e => { e.preventDefault(); setDone(true); addInquiry && addInquiry({ type: 'Showroom visit', name: f.name, company: '', phone: f.phone, sku: '', qty: 0, city: 'Lahore', date: f.date, note: `${f.time} · ${f.purpose} · party of ${f.party}` }); }}>
+            <Field label="Full name"><input required value={f.name} onChange={e => setF({ ...f, name: e.target.value })} className={inputCls}/></Field>
+            <Field label="WhatsApp number"><input required type="tel" value={f.phone} onChange={e => setF({ ...f, phone: e.target.value })} placeholder="03xx xxxxxxx" className={`${inputCls} tabular-nums`}/></Field>
+            <Field label="Preferred date"><input required type="date" min={iso(today)} value={f.date} onChange={e => setF({ ...f, date: e.target.value })} className={inputCls}/></Field>
+            <Field label="Visitors"><select value={f.party} onChange={e => setF({ ...f, party: e.target.value })} className={inputCls}>{['1', '2', '3', '4', '5+'].map(x => <option key={x}>{x}</option>)}</select></Field>
+            <div className="sm:col-span-2"><Field label="Time">
+              <div className="grid grid-cols-4 gap-2">{['11:00', '13:00', '15:30', '17:30'].map(t => <button type="button" key={t} onClick={() => setF({ ...f, time: t })} className={`h-11 text-[14px] tabular-nums border ${EASE} ${f.time === t ? 'bg-[var(--ink)] text-white border-[var(--ink)]' : 'border-[var(--line)] hover:border-[var(--ink)]'}`}>{t}</button>)}</div></Field></div>
+            <div className="sm:col-span-2"><Field label="What are you furnishing?"><div className="flex flex-wrap gap-2">{['Office fit-out', 'Home', 'Executive cabin', 'Conference room', 'Bulk order'].map(x => <button type="button" key={x} onClick={() => setF({ ...f, purpose: x })} className={`h-10 px-4 text-[14px] border ${EASE} ${f.purpose === x ? 'bg-[var(--ink)] text-white border-[var(--ink)]' : 'border-[var(--line)] hover:border-[var(--ink)]'}`}>{x}</button>)}</div></Field></div>
+            <div className="sm:col-span-2 pt-2"><VisitButton type="submit" label="Request this visit" className="w-full h-12 text-[15px]"/></div>
+          </form>)}
+        </div>
+      </div>
+    </section>);
+}
+
+/* ---------- Admin ---------- */
+/* ================= Concept A — retail showroom revision ================= */
+const SOCIALS = [['Instagram', 'Instagram'], ['Facebook', 'Facebook'], ['Youtube', 'YouTube']];
+const navA = () => CATEGORIES.map(c => [c.id, c.short || c.name]);
+
+const NAV_CATS = ['exec', 'lounge', 'tables'];
+function SearchPanel({ open, onClose, products, openProduct, seeAll, pickCat }) {
+  const [t, setT] = useState(''); const ref = useRef(null);
+  useEffect(() => { if (open) { setT(''); setTimeout(() => ref.current && ref.current.focus(), 80); } }, [open]);
+  useEffect(() => { if (!open) return; const k = e => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); document.body.style.overflow = 'hidden'; return () => { window.removeEventListener('keydown', k); document.body.style.overflow = ''; }; }, [open]);
+  const words = t.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = words.length ? products.filter(p => { const h = (p.name + ' ' + p.sku + ' ' + p.mat + ' ' + catName(p.cat)).toLowerCase(); return words.every(w => h.includes(w)); }) : [];
+  const popular = ['Leather chair', 'Mesh', 'Sofa', 'Sheesham', 'Conference table', 'Credenza'];
+  return ReactDOM.createPortal(
+    <div className={`fixed inset-0 z-[90] ${open ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!open}>
+      <div onClick={onClose} className={`absolute inset-0 bg-[#141619]/35 transition-opacity duration-500 ${open ? 'opacity-100' : 'opacity-0'}`}/>
+      <div role="dialog" aria-modal="true" aria-label="Search" className={`absolute inset-x-0 top-0 max-h-[100dvh] md:max-h-[86vh] h-[100dvh] md:h-auto bg-[var(--bg)] flex flex-col ${EASE} ${open ? 'translate-y-0' : '-translate-y-full'}`}>
+        <form onSubmit={e => { e.preventDefault(); if (t.trim()) seeAll(t.trim()); }} className="border-b border-[var(--line)] bg-[var(--surface)] shrink-0">
+          <div className="max-w-[1320px] mx-auto px-5 lg:px-8 h-[72px] md:h-24 flex items-center gap-3 md:gap-5">
+            <I.Search size={22} strokeWidth={1.4} className="text-[#8A877F] shrink-0"/>
+            <input ref={ref} value={t} onChange={e => setT(e.target.value)} placeholder="Search furniture" aria-label="Search furniture" className="flex-1 min-w-0 bg-transparent outline-none font-serif text-[24px] md:text-[34px] tracking-[-0.01em] placeholder:text-[#B5B0A6]"/>
+            {t && <button type="button" onClick={() => { setT(''); ref.current && ref.current.focus(); }} className="text-[13px] text-[#8A877F] hover:text-[var(--ink)] hidden sm:inline">Clear</button>}
+            <button type="button" onClick={onClose} aria-label="Close search" className="w-10 h-10 -mr-2 inline-flex items-center justify-center"><I.X size={22} strokeWidth={1.5}/></button>
+          </div>
+        </form>
+        <div className="flex-1 overflow-y-auto">
+          <div className="max-w-[1320px] mx-auto px-5 lg:px-8 py-7 md:py-10">
+            {!words.length ? (
+              <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-10">
+                <div><div className="text-[13px] text-[#8A877F] mb-4">Popular searches</div>
+                  <div className="flex flex-wrap gap-2">{popular.map(w => <button key={w} onClick={() => setT(w)} className="h-10 px-4 border border-[var(--line)] bg-[var(--surface)] text-[14px] hover:border-[var(--ink)] transition-colors">{w}</button>)}</div></div>
+                <div><div className="text-[13px] text-[#8A877F] mb-4">Browse categories</div>
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">{CATEGORIES.map(c => { const cp = products.find(x => x.cat === c.id); return (
+                    <button key={c.id} onClick={() => { onClose(); pickCat(c.id); }} className="text-left group"><span className="block aspect-square overflow-hidden bg-[var(--art)]">{cp && <Pic p={cp}/>}</span><span className="block mt-2 text-[13px] leading-snug group-hover:text-[var(--accent)] transition-colors">{c.short || c.name}</span></button>); })}</div></div>
+              </div>
+            ) : hits.length ? (<>
+              <div className="flex items-baseline justify-between mb-5"><div className="text-[13px] text-[#8A877F]">{hits.length} {hits.length === 1 ? 'result' : 'results'} for “{t.trim()}”</div>
+                <button onClick={() => seeAll(t.trim())} className="text-[14px] inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors">See all in shop <I.ArrowRight size={14}/></button></div>
+              <ul className="grid md:grid-cols-2 gap-x-10">{hits.slice(0, 8).map(p => (
+                <li key={p.id}><button onClick={() => openProduct(p.id)} className="w-full flex items-center gap-4 py-3 border-b border-[var(--line)] text-left group">
+                  <span className="w-14 h-[70px] shrink-0 overflow-hidden bg-[var(--art)]"><Pic p={p}/></span>
+                  <span className="flex-1 min-w-0"><span className="block text-[15px] group-hover:text-[var(--accent)] transition-colors truncate">{p.name}</span><span className="block text-[12.5px] text-[#8A877F] tabular-nums">{p.sku} · {catName(p.cat)}</span></span>
+                  <Price v={p.price} className="text-[14px] font-medium"/>
+                </button></li>))}</ul>
+            </>) : (
+              <div className="py-10 text-center max-w-sm mx-auto"><div className="font-serif text-[26px]">No matches for “{t.trim()}”</div><p className="text-[14px] text-[#6A6862] mt-2">Try a material or a category, or ask us — most pieces can be made to order.</p><div className="mt-6 flex justify-center"><WaButton p={null} extra={` I'm looking for: ${t.trim()}.`} label="Ask on WhatsApp"/></div></div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>, document.body);
+}
+function HeaderA({ page, go, q, setQ, pickCat, cat, products, open }) {
+  const [menu, setMenu] = useState(false); const [search, setSearch] = useState(false);
+  useEffect(() => { setMenu(false); }, [page, cat]);
+  useEffect(() => { document.body.style.overflow = menu ? 'hidden' : ''; const k = e => e.key === 'Escape' && setMenu(false); window.addEventListener('keydown', k); return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', k); }; }, [menu]);
+  return (
+    <header className="bg-[var(--surface)] border-b border-[var(--line)]">
+      <div className="max-w-[1320px] mx-auto px-5 lg:px-8 h-[72px] grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+        <button onClick={() => setSearch(true)} className={`hidden md:flex items-center gap-2 h-10 w-[240px] border-b border-[var(--line)] hover:border-[var(--ink)] text-left ${EASE}`}>
+          <I.Search size={16} strokeWidth={1.6} className="text-[var(--muted)] shrink-0"/><span className="text-[15px] text-[#9A978F]">Search chairs, tables, SKU…</span>
+        </button>
+        <div className="md:hidden flex items-center -ml-2"><button onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu} className="w-10 h-10 inline-flex items-center justify-center"><I.Menu size={22} strokeWidth={1.5}/></button><button onClick={() => setSearch(true)} aria-label="Search" className="w-10 h-10 inline-flex items-center justify-center"><I.Search size={20} strokeWidth={1.5}/></button></div>
+        <button onClick={() => go('home')} className="font-serif text-[32px] sm:text-[36px] leading-none tracking-[-0.02em] text-[var(--ink)]">Comfura</button>
+        <div className="flex items-center justify-end gap-5">
+          <div className="hidden lg:block text-right leading-tight">
+            <div className="text-[12px] text-[var(--muted)]">Sales & showroom</div>
+            <div className="text-[14px] font-medium tabular-nums">{SITE.phone}</div>
+          </div>
+          <a href={waLink(null)} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us" className={`group/wa inline-flex items-center justify-center gap-2 h-10 w-10 sm:w-auto sm:px-4 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-8px_rgba(29,170,97,.6)] bg-[var(--wab)] text-white text-[14px] font-medium ${EASE} hover:bg-[var(--wabh)]`}>
+            <WaIcon size={16} className="group-hover/wa:animate-[wiggle_.7s_ease-in-out]"/><span className="hidden sm:inline">WhatsApp us</span>
+          </a>
+        </div>
+      </div>
+      <nav className="hidden md:block border-t border-[var(--line)]" aria-label="Main">
+        <div className="max-w-[1320px] mx-auto px-5 lg:px-8 overflow-x-auto noscroll text-[14px]"><div className="flex gap-8 w-max mx-auto">
+          {[['home', 'Home', () => go('home'), page === 'home'],
+            ...NAV_CATS.map(id => [id, (CATEGORIES.find(c => c.id === id) || {}).short || catName(id), () => pickCat(id), page === 'catalog' && cat === id]),
+            ['all', 'Shop all', () => pickCat('all'), page === 'catalog' && cat === 'all'],
+            ['about', 'About', () => go('about'), page === 'about'],
+            ['contact', 'Contact', () => go('contact'), page === 'contact']].map(([id, l, fn, on]) => (
+            <button key={id} onClick={fn} aria-current={on ? 'page' : undefined} className={`group/nav relative h-11 whitespace-nowrap transition-colors duration-300 ${on ? 'font-medium text-[var(--accent)]' : 'text-[#4A4945] hover:text-[var(--ink)]'}`}>{l}
+              <span className={`absolute left-0 right-0 bottom-[7px] h-[1.5px] bg-[var(--accent)] origin-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${on ? 'scale-x-100' : 'scale-x-0 group-hover/nav:scale-x-100'}`}/>
+            </button>))}
+        </div></div>
+      </nav>
+      <SearchPanel open={search} onClose={() => setSearch(false)} products={products || []} openProduct={id => { setSearch(false); open(id); }} seeAll={term => { setSearch(false); setQ(term); pickCat('all'); }} pickCat={pickCat}/>
+      {ReactDOM.createPortal(
+      <div className={`md:hidden fixed inset-0 z-[80] ${menu ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!menu}>
+        <div onClick={() => setMenu(false)} className={`absolute inset-0 bg-[#141619]/40 transition-opacity duration-500 ${menu ? 'opacity-100' : 'opacity-0'}`}/>
+        <div role="dialog" aria-modal="true" aria-label="Menu" className={`absolute inset-y-0 left-0 w-[88%] max-w-[380px] bg-[var(--bg)] flex flex-col ${EASE} duration-700 ${menu ? 'translate-x-0' : '-translate-x-full'}`}>
+          <div className="h-[72px] px-6 flex items-center justify-between shrink-0">
+            <span className="font-serif text-[28px] leading-none tracking-[-0.02em]">Comfura</span>
+            <button onClick={() => setMenu(false)} aria-label="Close menu" className="w-10 h-10 -mr-2 inline-flex items-center justify-center text-[#4A4945] hover:text-[var(--ink)]"><I.X size={22} strokeWidth={1.3}/></button>
+          </div>
+          <div className="flex-1 overflow-y-auto px-6 pb-8">
+            <nav className="pt-4" aria-label="Mobile">
+              {[['Home', () => go('home'), page === 'home'], ['Shop all', () => pickCat('all'), page === 'catalog' && cat === 'all'], ['About', () => go('about'), page === 'about'], ['Contact', () => go('contact'), page === 'contact']].map(([l, fn, on], i) => (
+                <button key={l} onClick={fn} style={{ transitionDelay: menu ? `${150 + i * 60}ms` : '0ms' }}
+                  className={`relative block w-full py-2 text-left font-serif text-[36px] leading-[1.15] tracking-[-0.02em] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${menu ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'} ${on ? 'text-[var(--accent)]' : 'text-[var(--ink)] active:text-[var(--accent)]'}`}>
+                  {l}{on && <span className="absolute left-[-24px] top-1/2 -translate-y-1/2 w-[3px] h-7 bg-[var(--accent)]"/>}
+                </button>))}
+            </nav>
+            <div className={`mt-10 pt-7 border-t border-[var(--line)] transition-all duration-700 ${menu ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`} style={{ transitionDelay: menu ? '420ms' : '0ms' }}>
+              <div className="text-[13px] text-[#8A877F] mb-4">Collections</div>
+              <ul className="grid grid-cols-2 gap-x-6 gap-y-3.5">
+                {CATEGORIES.map(c => (
+                  <li key={c.id}><button onClick={() => pickCat(c.id)} className={`text-left text-[15px] leading-snug transition-colors ${page === 'catalog' && cat === c.id ? 'text-[var(--accent)]' : 'text-[#3E3D3A] active:text-[var(--accent)]'}`}>{c.short || c.name}</button></li>))}
+              </ul>
+            </div>
+            <div className={`mt-10 pt-7 border-t border-[var(--line)] text-[14px] text-[#6A6862] space-y-4 transition-all duration-700 ${menu ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`} style={{ transitionDelay: menu ? '500ms' : '0ms' }}>
+              <div className="flex gap-3"><I.MapPin size={16} strokeWidth={1.5} className="text-[var(--accent)] shrink-0 mt-0.5"/><span>{SITE.address}<br/>{SITE.hours}</span></div>
+              <div className="flex gap-3"><I.Phone size={16} strokeWidth={1.5} className="text-[var(--accent)] shrink-0 mt-0.5"/><span className="tabular-nums text-[var(--ink)]">{SITE.phone}</span></div>
+              <div className="flex gap-2 pt-1">{SOCIALS.map(([k, l]) => { const Ic = I[k]; return <a key={k} href="#" onClick={e => e.preventDefault()} aria-label={l} className="w-10 h-10 border border-[var(--line)] inline-flex items-center justify-center text-[var(--ink)]"><Ic size={16} strokeWidth={1.6}/></a>; })}</div>
+            </div>
+          </div>
+          <div className="px-6 pt-4 pb-6 shrink-0 border-t border-[var(--line)]">
+            <a href={waLink(null)} target="_blank" rel="noopener noreferrer" className="group/wa flex items-center justify-center gap-2.5 h-12 bg-[var(--wab)] text-white text-[15px] font-medium transition-colors hover:bg-[var(--wabh)]"><WaIcon size={18} className="group-hover/wa:animate-[wiggle_.7s_ease-in-out]"/>Chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>, document.body)}
+    </header>);
+}
+
+function AnnouncementA() {
+  return (
+    <div className="bg-[#EFEBE4] text-[#55534E] text-[12.5px]">
+      <div className="max-w-[1320px] mx-auto px-5 lg:px-8 h-9 flex items-center justify-center sm:justify-between gap-4">
+        <span className="hidden sm:inline">Showroom open Monday to Saturday · Gulberg III, Lahore</span>
+        <span>Free delivery & installation on orders above Rs. 150,000</span>
+        <span className="hidden sm:flex items-center gap-3">{SOCIALS.map(([k, l]) => { const Ic = I[k]; return <a key={k} href="#" onClick={e => e.preventDefault()} aria-label={l} className="opacity-70 hover:opacity-100"><Ic size={14} strokeWidth={1.6}/></a>; })}</span>
+      </div>
+    </div>);
+}
+
+/* Room scenes for the hero slider (stand-ins for the client's 2400px banner photography) */
+function Place({ x, s = 1, floor, kind, tone, flip }) {
+  return <g transform={`translate(${x} ${floor - 440 * s}) scale(${flip ? -s : s} ${s})${flip ? ' translate(-400 0)' : ''}`}><Obj kind={kind} tone={tone}/></g>;
+}
+function Scene({ sl }) {
+  if (sl.img) return <Photo src={sl.img} fallback={<SceneArt sl={sl}/>}/>;
+  return <SceneArt sl={sl}/>;
+}
+function SceneArt({ sl }) {
+  const F = 600;
+  return (
+    <svg viewBox="0 0 1600 720" preserveAspectRatio="xMaxYMid slice" className="w-full h-full block" aria-hidden="true">
+      <ArtDefs/>
+      <rect width="1600" height="720" fill={sl.wall}/>
+      <rect x="0" y="0" width="1600" height="720" fill="url(#hl)"/>
+      <defs>
+        <linearGradient id="hl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#000" stopOpacity=".06"/><stop offset=".55" stopColor="#fff" stopOpacity=".07"/><stop offset="1" stopColor="#000" stopOpacity=".1"/></linearGradient>
+        <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".55"/><stop offset="1" stopColor="#fff" stopOpacity=".15"/></linearGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".18"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></linearGradient>
+      </defs>
+      {sl.window && <g><path d={`M${sl.window} 90 h230 v${F - 140} h-230 z`} fill="url(#win)"/><path d={`M${sl.window + 115} 90 v${F - 140} M${sl.window} 290 h230`} stroke={sl.wall} strokeWidth="8"/>
+        <path d={`M${sl.window} ${F - 50} h230 L${sl.window + 420} 720 H${sl.window - 60} Z`} fill="url(#beam)"/></g>}
+      {sl.art && <g><rect x={sl.art} y="150" width="190" height="240" fill="#F4F1EA"/><rect x={sl.art + 18} y="168" width="154" height="204" fill={sl.artFill}/><path d={`M${sl.art + 18} 330 q40 -70 80 -20 t74 -40 v102 h-154z`} fill="#000" opacity=".12"/></g>}
+      {sl.pendant && <g><line x1={sl.pendant} x2={sl.pendant} y1="0" y2="170" stroke="#1B1D1F" strokeWidth="2"/><path d={`M${sl.pendant - 60} 220 Q${sl.pendant} 140 ${sl.pendant + 60} 220 Z`} fill="#1B1D1F"/><ellipse cx={sl.pendant} cy="222" rx="60" ry="6" fill="#FFE7B8" opacity=".8"/></g>}
+      <rect y={F} width="1600" height={720 - F} fill={sl.floor}/>
+      <rect y={F} width="1600" height="10" fill="#000" opacity=".08"/>
+      {Array.from({ length: 9 }).map((_, i) => <line key={i} x1={i * 200 - 100} x2={i * 260 - 400} y1={F} y2="720" stroke="#000" strokeOpacity=".05"/>)}
+      {sl.rug && <ellipse cx={sl.rug} cy={F + 52} rx="420" ry="46" fill={sl.rugFill}/>}
+      {sl.items.map((it, i) => <Place key={i} floor={F + (it.dy || 0)} {...it}/>)}
+      {sl.plant && <g transform={`translate(${sl.plant} 0)`}><path d={`M-34 ${F - 2} l8 -84 h52 l8 84 z`} fill="#E9E3D8"/>{[[-40, 440, -30], [10, 410, 15], [40, 455, 35], [-10, 390, -8], [-55, 480, -45], [55, 485, 50]].map(([dx, y, r], i) => <ellipse key={i} cx={dx} cy={y} rx="16" ry="58" transform={`rotate(${r} ${dx} ${y + 50})`} fill="#3E5A3C" opacity={.75 + i * .04}/>)}</g>}
+    </svg>);
+}
+
+const SLIDES = [
+  { id: 'exec', img: 'https://images.unsplash.com/photo-1772475385529-92037713a057?auto=format&fit=crop&w=2000&h=880&q=75', cat: 'exec', label: 'Executive Offices', title: 'Executive office furniture', sub: 'Leather high-backs, sheesham credenzas and desks sized to your room.', wall: '#E9E5DD', floor: '#CDBBA5', window: 600, plant: 1500,
+    items: [{ x: 1060, s: .78, kind: 'cred', tone: '#7A4A2B', dy: -40 }, { x: 760, s: 1.15, kind: 'desk', tone: '#B98E5E' }, { x: 860, s: .95, kind: 'exec', tone: '#5B3A22', dy: 30 }] },
+  { id: 'conf', img: 'https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=2000&h=880&q=75', cat: 'tables', label: 'Conference Rooms', title: 'Conference tables, made to size', sub: 'Solid ash tops on steel plinths, with cable troughs routed for every seat.', wall: '#E2DDD3', floor: '#C9B8A2', art: 1250, artFill: '#9E6230', window: 560,
+    items: [{ x: 780, s: .75, kind: 'mesh', tone: '#2B2E31', dy: -30 }, { x: 760, s: 1.75, kind: 'conf', tone: '#B98E5E', dy: 60 }, { x: 1300, s: .8, kind: 'exec', tone: '#1E1F21', dy: 40, flip: true }] },
+  { id: 'living', img: 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=2000&h=880&q=75', cat: 'lounge', label: 'Living Rooms', title: 'Sofas and lounge chairs', sub: 'Bouclé and sheesham, with kiln-dried frames and a ten-year guarantee.', wall: '#EAE2D6', floor: '#C4AC90', art: 900, artFill: '#2F4A3B', rug: 1050, rugFill: '#E7DDCC', plant: 620,
+    items: [{ x: 760, s: 1.3, kind: 'sofa', tone: '#EDE6DA', dy: 10 }, { x: 1250, s: .95, kind: 'lounge', tone: '#F2EDE3', dy: 40 }] },
+  { id: 'dining', img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2000&h=880&q=75', cat: 'tables', label: 'Dining', title: 'Solid sheesham dining', sub: 'Mortise-and-tenon tables that leave the workshop flat and stay that way.', wall: '#EEEAE3', floor: '#BFA486', pendant: 1050, window: 1360,
+    items: [{ x: 760, s: 1.4, kind: 'dining', tone: '#6E4428', dy: 30 }] },
+  { id: 'work', img: 'https://images.unsplash.com/photo-1765371514743-45bd8e6c0a28?auto=format&fit=crop&w=2000&h=880&q=75', cat: 'work', label: 'Workstations', title: 'Workstations for growing teams', sub: 'Bench systems with dividers and cable trays, delivered and installed.', wall: '#E4E5E0', floor: '#C8BBA8', window: 560, plant: 1480,
+    items: [{ x: 780, s: 1.55, kind: 'work', tone: '#C9A880', dy: 40 }, { x: 900, s: .8, kind: 'mesh', tone: '#4A4F55', dy: 60 }] },
+];
+
+function HeroSlider({ pickCat }) {
+  const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [i, setI] = useState(0); const [paused, setPaused] = useState(reduce);
+  const list = SLIDES.filter(s => s.active !== false); const n = list.length; const nav = d => setI(v => (v + d + n) % n);
+  useEffect(() => { if (paused) return; const t = setTimeout(() => nav(1), 6000); return () => clearTimeout(t); }, [i, paused]);
+  if (!n) return null;
+  const sl = list[i % n];
+  return (
+    <section className="group/hero relative" aria-roledescription="carousel" aria-label="Collections" tabIndex={0}
+      onKeyDown={e => { if (e.key === 'ArrowRight') nav(1); if (e.key === 'ArrowLeft') nav(-1); }}>
+      <div className="relative aspect-[4/3] sm:aspect-[16/7] lg:aspect-auto lg:h-[min(600px,68vh)] overflow-hidden bg-[#EEEAE3]">
+        {list.map((s, k) => (
+          <button key={s.id} onClick={() => pickCat(s.cat)} tabIndex={k === i ? 0 : -1} aria-hidden={k !== i} aria-label={`${s.title} — shop now`}
+            className={`absolute inset-0 transition-opacity duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${k === i ? 'opacity-100 z-[1]' : 'opacity-0'}`}>
+            <Scene sl={s}/>
+          </button>))}
+        <div className="hidden sm:flex absolute inset-0 z-[2] items-center pointer-events-none">
+          <div className="max-w-[1320px] w-full mx-auto px-6 lg:px-10">
+            <div key={sl.id} className="max-w-[300px] md:max-w-[380px] lg:max-w-[440px] bg-[#F6F5F2]/92 px-6 py-5 lg:px-8 lg:py-7 animate-[rise_.9s_cubic-bezier(0.22,1,0.36,1)]">
+              <div className="text-[13px] text-[#6A6862]">{sl.label}</div>
+              <h1 className="font-serif text-[clamp(28px,3.8vw,52px)] leading-[1.05] tracking-[-0.02em] mt-2 text-[#141619] [text-wrap:balance]">{sl.title}</h1>
+              <button onClick={() => pickCat(sl.cat)} className="pointer-events-auto mt-6 inline-flex items-center gap-2 h-11 px-6 bg-[#141619] text-white text-[14px] hover:bg-[var(--accent)] transition-colors">Shop now <I.ArrowRight size={15}/></button>
+            </div>
+          </div>
+        </div>
+        <button onClick={() => nav(-1)} aria-label="Previous slide" className="hidden sm:flex absolute z-[3] left-3 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center text-[#141619] opacity-0 group-hover/hero:opacity-60 hover:!opacity-100 transition-opacity"><I.ChevronLeft size={26} strokeWidth={1.25}/></button>
+        <button onClick={() => nav(1)} aria-label="Next slide" className="hidden sm:flex absolute z-[3] right-3 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center text-[#141619] opacity-0 group-hover/hero:opacity-60 hover:!opacity-100 transition-opacity"><I.ChevronRight size={26} strokeWidth={1.25}/></button>
+        <div className="absolute z-[3] bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-3">
+          {list.map((s, k) => <button key={s.id} onClick={() => setI(k)} aria-label={`Slide ${k + 1}: ${s.label}`} aria-current={k === i} className="w-6 h-6 inline-flex items-center justify-center"><span className={`block rounded-full transition-all duration-500 ${k === i ? 'w-2 h-2 bg-[#141619]' : 'w-1.5 h-1.5 bg-[#141619]/30'}`}/></button>)}
+          <button onClick={() => setPaused(v => !v)} aria-label={paused ? 'Play slideshow' : 'Pause slideshow'} className="w-6 h-6 ml-1 inline-flex items-center justify-center text-[#141619]/60 hover:text-[#141619]">{paused ? <I.Play size={12} fill="currentColor"/> : <I.Pause size={12} fill="currentColor"/>}</button>
+        </div>
+      </div>
+      <div className="sm:hidden px-5 pt-5 pb-6 text-center">
+        <div className="text-[13px] text-[#6A6862]">{sl.label}</div>
+        <h1 className="font-serif text-[28px] leading-[1.1] mt-1">{sl.title}</h1>
+        <button onClick={() => pickCat(sl.cat)} className="mt-4 h-11 px-6 bg-[#141619] text-white text-[14px]">Shop now</button>
+      </div>
+    </section>);
+}
+
+function PromoStrip() {
+  const msgs = PROMOS;
+  const [k, setK] = useState(0);
+  useEffect(() => { const t = setInterval(() => setK(v => (v + 1) % msgs.length), 4000); return () => clearInterval(t); }, []);
+  if (!msgs.length) return null;
+  return (
+    <div className="bg-[#EFE9DF] border-b border-[var(--line)] text-[14px]">
+      <div className="max-w-[1320px] mx-auto px-5 lg:px-8 hidden md:grid divide-x divide-[#DED6C8]" style={{ gridTemplateColumns: `repeat(${msgs.length}, minmax(0, 1fr))` }}>
+        {msgs.map(m => <div key={m} className="h-12 flex items-center justify-center gap-2 px-4 text-center"><span className="w-1 h-1 bg-[var(--accent)] shrink-0"/>{m}</div>)}
+      </div>
+      <div className="md:hidden h-12 flex items-center justify-center px-5 text-center"><span key={k} className="animate-[rise_.6s_ease]">{msgs[k % msgs.length]}</span></div>
+    </div>);
+}
+
+function CardA({ p, open }) {
+  const save = p.was ? p.was - p.price : 0;
+  return (
+    <div className="group flex flex-col h-full">
+      <div className="relative">
+        <button onClick={() => open(p.id)} aria-label={p.name} className="block w-full relative aspect-[4/5] overflow-hidden bg-[var(--art)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:group-hover:-translate-y-1.5 sm:group-hover:shadow-[0_22px_40px_-20px_rgba(20,22,25,.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
+          <div className={`absolute inset-0 ${EASE} duration-700 group-hover:scale-[1.06]`}><Pic p={p}/></div>
+          <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 group-hover:scale-[1.03] ${EASE} duration-700`}><Pic p={p} view={2}/></div>
+        </button>
+        <div className="absolute left-0 top-3 flex flex-col items-start gap-1 pointer-events-none">
+          {save > 0 && <span className="bg-[var(--accent)] text-white text-[12px] font-medium px-2.5 py-1">Sale</span>}
+          {!p.stock && <span className="bg-[var(--surface)] text-[#3E3D3A] text-[12px] px-2.5 py-1">Made to order</span>}
+        </div>
+        <div className={`hidden sm:flex absolute inset-x-3 bottom-3 gap-2 sm:opacity-0 sm:translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 ${EASE}`}>
+          <button onClick={() => open(p.id)} className="hidden sm:inline-flex flex-1 h-10 items-center justify-center bg-[var(--surface)] text-[13px] font-medium text-[var(--ink)] hover:bg-[var(--ink)] hover:text-white transition-colors">Quick view</button>
+          <a href={waLink(p)} target="_blank" rel="noopener noreferrer" aria-label={`Inquire about ${p.name} on WhatsApp`} className="group/wa transition-all duration-300 hover:scale-110 w-10 h-10 inline-flex items-center justify-center bg-[var(--wab)] text-white hover:bg-[var(--wabh)]"><WaIcon size={16} className="group-hover/wa:animate-[wiggle_.7s_ease-in-out]"/></a>
+        </div>
+      </div>
+      <div className="pt-3 flex-1 flex flex-col">
+        {p.finishes && <div className="flex items-center gap-1.5 mb-2">{p.finishes.map(c => <span key={c} className="w-3.5 h-3.5 rounded-full ring-1 ring-offset-1 ring-[#D9D5CC]" style={{ background: c }}/>)}{p.finishes.length > 1 && <span className="text-[12px] text-[#8A877F] ml-1">{p.finishes.length} finishes</span>}</div>}
+        <button onClick={() => open(p.id)} className="text-left text-[15px] leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors duration-300">{p.name}</button>
+        <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2">
+          <Price v={p.price} className={`text-[15px] font-semibold ${save ? 'text-[var(--accent)]' : 'text-[var(--ink)]'}`}/>
+          {save > 0 && <Price v={p.was} className="text-[13px] text-[#9A978F] line-through"/>}
+        </div>
+        {save > 0 ? <div className="mt-0.5 mb-3 text-[12.5px] text-[#55534E]">Save <span className="tabular-nums">{fmt(save)}</span></div>
+          : <div className="mt-0.5 mb-3 text-[12.5px] text-[#8A877F]">{p.stock ? 'Ready to deliver' : 'Delivery in ' + (p.lead.split('·')[1] || '').trim()}</div>}
+        <a href={waLink(p)} target="_blank" rel="noopener noreferrer" aria-label={`Inquire about ${p.name} on WhatsApp`}
+          className="sm:hidden mt-auto translate-y-0 h-10 w-full inline-flex items-center justify-center gap-2 border border-[rgba(29,170,97,.4)] text-[var(--wabh)] text-[13.5px] font-medium bg-[var(--surface)] active:bg-[var(--wab)] active:text-white transition-colors">
+          <WaIcon size={15}/>Inquire
+        </a>
+      </div>
+    </div>);
+}
+
+function HomeA({ go, open, products, pickCat }) {
+  const tabs = [['Featured', p => p.featured], ['Seating', p => ['exec', 'task', 'lounge'].includes(p.cat)], ['Tables & desks', p => ['tables', 'work'].includes(p.cat)], ['Storage', p => p.cat === 'storage']];
+  const [t, setT] = useState(0);
+  const shown = products.filter(tabs[t][1]).slice(0, 8);
+  const catTone = { exec: '#5B3A22', mesh: '#2B2E31', sofa: '#E7E0D3', conf: '#B98E5E', work: '#C9A880', cred: '#7A4A2B' };
+  const catBg = ['#E9E4DA', '#E3E5E1', '#EBE3D6', '#E6DED1', '#E4E2DC', '#E8E0D4'];
+  return (<>
+    <HeroSlider pickCat={pickCat}/>
+    <PromoStrip/>
+    <section className="max-w-[1320px] mx-auto px-5 lg:px-8 pt-16 pb-6">
+      <div className="flex items-end justify-between gap-4 mb-7"><h2 className="font-serif text-[30px] sm:text-[40px] leading-none tracking-[-0.015em] whitespace-nowrap">Shop by category</h2>
+        <button onClick={() => pickCat('all')} className="text-[14px] inline-flex items-center gap-1.5 whitespace-nowrap hover:text-[var(--accent)] transition-colors"><span className="hidden sm:inline">View all 125 pieces</span><span className="sm:hidden">View all</span><I.ArrowRight size={14}/></button></div>
+      <div className="grid grid-cols-2 lg:grid-cols-6 gap-3 lg:gap-4">
+        {CATEGORIES.map((cat, k) => (
+          <button key={cat.id} onClick={() => pickCat(cat.id)} className="group text-left">
+            <div className="relative aspect-square overflow-hidden bg-[var(--art)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:group-hover:-translate-y-1.5 sm:group-hover:shadow-[0_22px_40px_-20px_rgba(20,22,25,.45)]" style={{ ['--art']: catBg[k] }}><span className="absolute inset-0 z-[1] bg-[#141619]/0 group-hover:bg-[#141619]/[.06] transition-colors duration-500"/><div className={`w-full h-full ${EASE} duration-700 group-hover:scale-[1.08]`}>{(cp => cp ? <Pic p={cp}/> : <Art kind={cat.kind} tone={catTone[cat.kind] || '#B98E5E'}/>)(products.find(p => p.cat === cat.id))}</div></div>
+            <div className="mt-3 text-[15px] leading-snug flex items-center gap-1.5 group-hover:text-[var(--accent)] transition-colors duration-300">{cat.name}<I.ArrowRight size={14} className="shrink-0 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500"/></div>
+            <div className="text-[13px] text-[#7A776F] tabular-nums">{cat.count} items</div>
+          </button>))}
+      </div>
+    </section>
+    <section className="max-w-[1320px] mx-auto px-5 lg:px-8 py-14">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
+        <h2 className="font-serif text-[30px] sm:text-[40px] leading-none tracking-[-0.015em]">New in the showroom</h2>
+        <div className="flex gap-6 overflow-x-auto noscroll" role="tablist">{tabs.map(([l], k) => <button key={l} role="tab" aria-selected={t === k} onClick={() => setT(k)} className={`h-10 whitespace-nowrap text-[14px] ${EASE} ${t === k ? 'font-medium text-[var(--ink)]' : 'text-[#8A877F] hover:text-[var(--ink)]'}`}>{l}</button>)}</div>
+      </div>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 lg:gap-x-6 gap-y-10">{shown.map(p => <CardA key={p.id} p={p} open={open}/>)}</div>
+      <div className="mt-12 text-center"><button onClick={() => pickCat('all')} className={`h-11 px-8 border border-[var(--ink)] text-[14px] font-medium ${EASE} hover:bg-[var(--ink)] hover:text-white`}>View the full catalog</button></div>
+    </section>
+    <section className="bg-[var(--surface)] border-y border-[var(--line)]">
+      <div className="max-w-[1320px] mx-auto grid lg:grid-cols-2">
+        <div className="aspect-[16/10] lg:aspect-auto lg:min-h-[440px] overflow-hidden"><Scene sl={SLIDES[1]}/></div>
+        <div className="px-5 lg:px-14 py-12 lg:py-16 flex flex-col justify-center">
+          <div className="text-[13px] text-[var(--accent)]">Corporate & bulk orders</div>
+          <h2 className="font-serif text-[34px] sm:text-[42px] leading-[1.06] tracking-[-0.015em] mt-3 max-w-[16ch]">Fitting out an office? Send us the floor plan.</h2>
+          <p className="mt-5 text-[16px] leading-relaxed text-[#55534E] max-w-[48ch]">We quote seating, workstations and meeting rooms as one order, with a single delivery date and installation by our own team. Orders of ten units or more are priced individually.</p>
+          <ul className="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[14px]">{['Free space-planning visit in Lahore', 'Written quote within 48 hours', 'Custom sizes and finishes', 'Staged delivery for large fit-outs'].map(x => <li key={x} className="flex gap-2"><I.Check size={16} className="text-[var(--wa)] shrink-0 mt-0.5"/>{x}</li>)}</ul>
+          <div className="mt-8 flex flex-wrap gap-3"><WaButton p={null} extra=" I'd like a quote for an office fit-out." label="Get a bulk quote"/><VisitButton variant="line" onClick={() => go('contact')}/></div>
+        </div>
+      </div>
+    </section>
+  </>);
+}
+
+function FCol({ h, children }) {
+  return (<>
+    <details className="md:hidden group border-b border-[var(--line)]">
+      <summary className="flex items-center justify-between h-14 list-none cursor-pointer text-[15px] text-[var(--ink)] [&::-webkit-details-marker]:hidden">{h}<I.Plus size={16} strokeWidth={1.5} className="transition-transform duration-300 group-open:rotate-45"/></summary>
+      <div className="pb-5">{children}</div>
+    </details>
+    <div className="hidden md:block"><h3 className="text-[var(--ink)] text-[14px] font-medium mb-4">{h}</h3>{children}</div>
+  </>);
+}
+function FooterA({ go, pickCat }) {
+  const link = (l, fn) => <li key={l}><button onClick={fn} className="text-left transition-colors duration-300 hover:text-[var(--ink)]">{l}</button></li>;
+  return (
+    <footer className="bg-[var(--surface)] text-[#5F5D57] border-t border-[var(--line)]">
+      <div className="max-w-[1320px] mx-auto px-5 lg:px-8 pt-14 pb-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div>
+          <div className="font-serif text-[30px] text-[var(--ink)] leading-none tracking-[-0.02em]">Comfura</div>
+          <p className="mt-4 text-[14px] leading-relaxed max-w-[34ch]">Seating, tables and storage for offices and homes, made and delivered in Pakistan.</p>
+          <div className="flex gap-2 mt-6">{SOCIALS.map(([k, l]) => { const Ic = I[k]; return <a key={k} href="#" onClick={e => e.preventDefault()} aria-label={l} className="w-10 h-10 border border-[var(--line)] inline-flex items-center justify-center text-[var(--ink)] transition-all duration-300 hover:bg-[var(--ink)] hover:text-white hover:border-[var(--ink)] hover:-translate-y-0.5"><Ic size={16} strokeWidth={1.6}/></a>; })}</div>
+        </div>
+        <div><h3 className="text-[var(--ink)] text-[14px] font-medium mb-4">Shop</h3>
+          <ul className="space-y-2.5 text-[14px]">{[...navA().map(([id, l]) => link(l, () => pickCat(id))), link('Shop all', () => pickCat('all'))]}</ul></div>
+        <div><h3 className="text-[var(--ink)] text-[14px] font-medium mb-4">Company</h3>
+          <ul className="space-y-2.5 text-[14px]">{[link('About', () => go('about')), link('Contact', () => go('contact')), link('Book a showroom visit', () => go('contact'))]}</ul></div>
+        <div><h3 className="text-[var(--ink)] text-[14px] font-medium mb-4">Showroom</h3>
+          <p className="text-[14px] leading-relaxed">{SITE.address}<br/>{SITE.hours}</p>
+          <p className="text-[14px] mt-3 tabular-nums text-[var(--ink)]">{SITE.phone}</p>
+        </div>
+      </div>
+      <div className="border-t border-[var(--line)]">
+        <div className="max-w-[1320px] mx-auto px-5 lg:px-8 py-5 text-[12.5px] flex flex-col sm:flex-row gap-x-6 gap-y-1 justify-between text-[#8A877F]">
+          <span>© 2026 Comfura Furniture · Prices in PKR</span>
+          <span>Sample address and numbers for design review</span>
+        </div>
+      </div>
+    </footer>);
+}
+
+/* ---------- App ---------- */
+/* ================= Admin panel ================= */
+const STATUS = ['New', 'Contacted', 'Quoted', 'Won', 'Lost'];
+const STATUS_TONE = { New: 'bg-[#9E6230] text-white', Contacted: 'bg-[#EFE9DF] text-[#55534E]', Quoted: 'bg-[#E4ECE7] text-[#1E563A]', Won: 'bg-[#1E563A] text-white', Lost: 'bg-[#EDEBE7] text-[#8A877F]' };
+const SEED_INQ = [
+  { id: 101, type: 'Bulk quote', name: 'Hamza Qureshi', company: 'Northgate Logistics', phone: '0321 0000000', sku: 'CH-TK-212', qty: 40, city: 'Lahore', date: '2026-12-04', status: 'New', note: '40 task chairs for new floor, need by January.' },
+  { id: 102, type: 'Showroom visit', name: 'Sana Malik', company: '', phone: '0300 0000000', sku: '', qty: 0, city: 'Lahore', date: '2026-12-06', status: 'Contacted', note: 'Saturday 13:00 · Home furnishing · party of 2' },
+  { id: 103, type: 'WhatsApp', name: 'Bilal Ahmed', company: 'Ahmed & Co. Advocates', phone: '0333 0000000', sku: 'CH-TB-402', qty: 1, city: 'Islamabad', date: '2026-12-03', status: 'Quoted', note: 'Asked for 14-seat version, walnut finish.' },
+  { id: 104, type: 'Bulk quote', name: 'Ayesha Khan', company: 'Brightpath School', phone: '0345 0000000', sku: 'CH-WS-501', qty: 6, city: 'Karachi', date: '2026-12-02', status: 'Won', note: 'Staff room fit-out, delivery 15 Dec.' },
+  { id: 105, type: 'WhatsApp', name: 'Usman Tariq', company: '', phone: '0312 0000000', sku: 'CH-LG-305', qty: 1, city: 'Lahore', date: '2026-12-01', status: 'Lost', note: 'Went with a smaller sofa elsewhere.' },
+  { id: 106, type: 'Showroom visit', name: 'Fatima Noor', company: 'Noor Dental Clinic', phone: '0301 0000000', sku: '', qty: 0, city: 'Lahore', date: '2026-12-08', status: 'New', note: 'Monday 11:00 · Office fit-out · party of 3' },
+];
+const SITE = { wa: '923000000000', phone: '0300 000 0000', landline: '042 0000 0000', email: 'sales@comfura.example', address: 'Plot 21, Main Boulevard, Gulberg III, Lahore', hours: 'Mon–Sat, 10:00–19:00', freeDelivery: 150000 };
+const fileToUrl = (file, cb) => { if (file && file.type.startsWith('image/')) cb(URL.createObjectURL(file)); };
+
+function Photo({ src, fallback, style, pos }) {
+  const [ok, setOk] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => { setOk(false); const im = ref.current; if (im && im.complete && im.naturalWidth > 0) setOk(true); }, [src]);
+  return (
+    <span className="relative block w-full h-full overflow-hidden">
+      {!ok && fallback}
+      {src && <img ref={ref} src={src} alt="" aria-hidden="true" onLoad={e => e.currentTarget.naturalWidth > 0 && setOk(true)} onError={() => setOk(false)}
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${ok ? 'opacity-100' : 'opacity-0'}`} style={{ ...style, objectPosition: pos }}/>}
+    </span>);
+}
+function Pic({ p, view = 0 }) {
+  const src = view === 2 && p.room ? p.room : p.img;
+  return <Photo src={src} fallback={<Art kind={p.kind} tone={p.tone} view={view}/>} style={view === 1 ? { transform: 'scale(1.7)' } : undefined}/>;
+}
+
+const aInput = 'w-full h-10 px-3 bg-[var(--surface)] border border-[var(--line)] text-[16px] sm:text-[14px] text-[var(--ink)] outline-none focus:border-[var(--ink)] transition-colors';
+const AField = ({ label, children, hint, className = '' }) => (<label className={`block ${className}`}><span className="block text-[12.5px] font-medium text-[#55534E] mb-1.5">{label}</span>{children}{hint && <span className="block text-[12px] text-[#8A877F] mt-1">{hint}</span>}</label>);
+const ABtn = ({ children, onClick, kind = 'ink', className = '', type = 'button', disabled }) => {
+  const k = { ink: 'bg-[var(--ink)] text-white hover:bg-[var(--accent)]', line: 'border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--ink)]', ghost: 'hover:bg-[var(--bg)]', danger: 'border border-[#E6C9C3] text-[#A23B2A] bg-[var(--surface)] hover:bg-[#A23B2A] hover:text-white hover:border-[#A23B2A]' }[kind];
+  return <button type={type} disabled={disabled} onClick={onClick} className={`inline-flex items-center justify-center gap-2 h-10 px-4 text-[14px] font-medium transition-colors disabled:opacity-40 disabled:pointer-events-none ${k} ${className}`}>{children}</button>;
+};
+const Panel = ({ title, action, children, className = '' }) => (
+  <section className={`bg-[var(--surface)] border border-[var(--line)] ${className}`}>
+    {title && <div className="flex items-center justify-between gap-3 px-5 h-14 border-b border-[var(--line)]"><h2 className="text-[15px] font-semibold">{title}</h2>{action}</div>}
+    {children}
+  </section>);
+const Switch = ({ on, onChange, label }) => (
+  <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} className="inline-flex items-center gap-2.5 text-[14px]">
+    <span className={`relative w-9 h-5 transition-colors ${on ? 'bg-[var(--wa)]' : 'bg-[#D9D5CC]'}`}><span className={`absolute top-[3px] w-3.5 h-3.5 bg-white transition-all ${on ? 'left-[19px]' : 'left-[3px]'}`}/></span>{label && <span>{label}</span>}
+  </button>);
+const Drawer = ({ open, onClose, title, children, footer }) => (
+  <div className={`fixed inset-0 z-[70] ${open ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!open}>
+    <div onClick={onClose} className={`absolute inset-0 bg-[#141619]/40 transition-opacity duration-500 ${open ? 'opacity-100' : 'opacity-0'}`}/>
+    <aside role="dialog" aria-modal="true" aria-label={title} className={`absolute right-0 top-0 h-full w-full max-w-[560px] bg-[var(--surface)] flex flex-col ${EASE} ${open ? 'translate-x-0' : 'translate-x-full'}`}>
+      <div className="flex items-center justify-between px-6 h-16 border-b border-[var(--line)] shrink-0"><h3 className="text-[17px] font-semibold">{title}</h3><button onClick={onClose} aria-label="Close" className="w-10 h-10 inline-flex items-center justify-center hover:bg-[var(--bg)]"><I.X size={18}/></button></div>
+      <div className="flex-1 overflow-y-auto px-6 py-6">{children}</div>
+      {footer && <div className="px-6 py-4 border-t border-[var(--line)] flex flex-wrap gap-3 shrink-0">{footer}</div>}
+    </aside>
+  </div>);
+function PhotoInput({ value, onChange, aspect = 'aspect-[4/5]', fallback }) {
+  const [over, setOver] = useState(false);
+  return (
+    <div onDragOver={e => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
+      onDrop={e => { e.preventDefault(); setOver(false); fileToUrl(e.dataTransfer.files[0], onChange); }}
+      className={`relative ${aspect} border ${over ? 'border-[var(--ink)] border-solid' : 'border-dashed border-[#CFCAC0]'} overflow-hidden bg-[var(--bg)]`}>
+      <span className="absolute inset-0">{value ? <Photo src={value} fallback={fallback}/> : fallback}</span>
+      <div className="absolute inset-x-0 bottom-0 p-3 flex gap-2 bg-gradient-to-t from-white/95 to-white/0 pt-8">
+        <label className="flex-1 h-9 inline-flex items-center justify-center gap-2 bg-[var(--ink)] text-white text-[13px] cursor-pointer hover:bg-[var(--accent)] transition-colors">
+          <I.Upload size={14}/>{value ? 'Replace photo' : 'Upload photo'}
+          <input type="file" accept="image/*" className="sr-only" onChange={e => fileToUrl(e.target.files[0], onChange)}/>
+        </label>
+        {value && <button type="button" onClick={() => onChange('')} className="h-9 px-3 bg-white border border-[var(--line)] text-[13px]">Remove</button>}
+      </div>
+    </div>);
+}
+
+/* ---- Dashboard ---- */
+function ADashboard({ products, inquiries, setTab, editProduct }) {
+  const open = inquiries.filter(q => q.status === 'New' || q.status === 'Contacted');
+  const won = inquiries.filter(q => q.status === 'Won');
+  const pipeline = inquiries.filter(q => q.status === 'Quoted' || q.status === 'Contacted').reduce((s, q) => { const p = products.find(x => x.sku === q.sku); return s + (p ? p.price * (q.qty || 1) : 0); }, 0);
+  const noPhoto = products.filter(p => !p.img).length;
+  const stats = [['Products listed', products.length, `${products.filter(p => p.stock).length} in stock`], ['Open inquiries', open.length, `${inquiries.filter(q => q.status === 'New').length} new, need a reply`], ['Quotes in progress', fmt(pipeline), 'Contacted + quoted, at list price'], ['Won this month', won.length, `${inquiries.length ? Math.round(won.length / inquiries.length * 100) : 0}% of all inquiries`]];
+  return (<div className="space-y-6">
+    <div className="grid grid-cols-2 xl:grid-cols-4 gap-px bg-[var(--line)] border border-[var(--line)]">
+      {stats.map(([k, v, d]) => <div key={k} className="bg-[var(--surface)] p-5"><div className="text-[13px] text-[#6A6862]">{k}</div><div className="text-[clamp(20px,5.2vw,28px)] font-semibold tabular-nums mt-1 leading-tight whitespace-nowrap">{v}</div><div className="text-[12.5px] text-[#8A877F] mt-1">{d}</div></div>)}
+    </div>
+    <div className="grid xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-6">
+      <Panel title="Latest inquiries" action={<button onClick={() => setTab('inquiries')} className="text-[13px] text-[var(--accent)]">View all</button>}>
+        <ul>{inquiries.slice(0, 5).map(q => (
+          <li key={q.id} className="px-5 py-3.5 border-b border-[var(--line)] last:border-0 flex items-center gap-4">
+            <div className="min-w-0 flex-1"><div className="text-[14px] font-medium truncate">{q.name}{q.company && <span className="text-[#8A877F] font-normal"> · {q.company}</span>}</div><div className="text-[12.5px] text-[#8A877F] truncate">{q.type}{q.sku && ` · ${q.sku}`}{q.qty > 1 && ` × ${q.qty}`} · {q.city}</div></div>
+            <span className={`text-[12px] px-2 py-0.5 shrink-0 ${STATUS_TONE[q.status]}`}>{q.status}</span>
+          </li>))}</ul>
+      </Panel>
+      <Panel title="Needs attention">
+        <ul className="text-[14px]">
+          {products.filter(p => !p.stock).map(p => <li key={p.id} className="px-5 py-3 border-b border-[var(--line)] flex items-center justify-between gap-3"><span className="truncate">{p.name}</span><button onClick={() => editProduct(p.id)} className="text-[13px] text-[#8A877F] hover:text-[var(--ink)] shrink-0">Made to order · Edit</button></li>)}
+          <li className="px-5 py-3 flex items-center justify-between gap-3"><span>{noPhoto} products still use placeholder images</span><button onClick={() => setTab('products')} className="text-[13px] text-[var(--accent)] shrink-0">Add photos</button></li>
+        </ul>
+      </Panel>
+    </div>
+  </div>);
+}
+
+/* ---- Products ---- */
+const BLANK_P = { name: '', sku: '', cat: 'exec', mat: MATERIALS[0], price: '', was: '', stock: true, featured: false, finishes: [], dims: '', frame: '', finish: '', load: '', lead: 'In stock · 3–5 working days', warranty: '5 years', img: '' };
+function AProducts({ products, setProducts, editing, setEditing, open }) {
+  const [q, setQ] = useState(''); const [cat, setCat] = useState('all'); const [stock, setStock] = useState('all');
+  const [sel, setSel] = useState([]); const [pct, setPct] = useState(''); const [editId, setEditId] = useState(null); const [val, setVal] = useState(''); const [flash, setFlash] = useState(null);
+  const [form, setForm] = useState(BLANK_P); const [confirmDel, setConfirmDel] = useState(false); const [err, setErr] = useState('');
+  useEffect(() => { if (editing == null) return; const p = editing === 'new' ? BLANK_P : products.find(x => x.id === editing); setForm({ ...BLANK_P, ...p, was: p.was || '', price: p.price ?? '' }); setConfirmDel(false); setErr(''); }, [editing]);
+  const rows = products.filter(p => (p.sku + ' ' + p.name).toLowerCase().includes(q.trim().toLowerCase()) && (cat === 'all' || p.cat === cat) && (stock === 'all' || (stock === 'in') === p.stock));
+  const allSel = rows.length > 0 && rows.every(p => sel.includes(p.id));
+  const ping = id => { setFlash(id); setTimeout(() => setFlash(null), 1500); };
+  const patch = (id, ch) => setProducts(ps => ps.map(p => p.id === id ? { ...p, ...ch } : p));
+  const savePrice = id => { const n = parseInt(String(val).replace(/[^\d]/g, ''), 10); if (!n) return; patch(id, { price: n }); setEditId(null); ping(id); };
+  const bulk = fn => { setProducts(ps => ps.map(p => sel.includes(p.id) ? fn(p) : p)); };
+  const applyPct = () => { const k = parseFloat(pct); if (!k) return; bulk(p => ({ ...p, price: Math.round(p.price * (1 + k / 100) / 500) * 500 })); setPct(''); };
+  const f = (k, v) => setForm(s => ({ ...s, [k]: v }));
+  const kindFor = { exec: 'exec', task: 'mesh', lounge: 'lounge', tables: 'dining', work: 'desk', storage: 'cred' };
+  const toneFor = { 'Full-Grain Leather': '#5B3A22', 'Breathable Mesh': '#2B2E31', 'Solid Ash/Sheesham Wood': '#B98E5E', 'Bouclé': '#EAE4D8' };
+  const save = () => {
+    if (!form.name.trim() || !form.sku.trim() || !(+form.price > 0)) { setErr('Name, SKU and a price are required.'); return; }
+    if (products.some(p => p.sku === form.sku.trim() && p.id !== form.id)) { setErr(`SKU ${form.sku} is already used.`); return; }
+    const clean = { ...form, sku: form.sku.trim().toUpperCase(), price: +form.price, was: +form.was > +form.price ? +form.was : undefined };
+    if (editing === 'new') { const id = Math.max(0, ...products.map(p => p.id)) + 1; setProducts(ps => [{ ...clean, id, kind: kindFor[clean.cat], tone: toneFor[clean.mat], finishes: clean.finishes.length ? clean.finishes : [toneFor[clean.mat]], photo: '' }, ...ps]); ping(id); }
+    else { patch(form.id, clean); ping(form.id); }
+    setEditing(null);
+  };
+  const del = () => { setProducts(ps => ps.filter(p => p.id !== form.id)); setSel(s => s.filter(x => x !== form.id)); setEditing(null); };
+  return (<>
+    <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-3 items-center mb-4">
+      <label className="col-span-2 flex items-center gap-2 h-11 sm:h-10 px-3 sm:flex-1 sm:min-w-[220px] sm:max-w-sm bg-[var(--surface)] border border-[var(--line)] focus-within:border-[var(--ink)]"><I.Search size={15} className="text-[#8A877F]"/><input value={q} onChange={e => setQ(e.target.value)} placeholder="Search by name or SKU" className="w-full bg-transparent outline-none text-[16px] sm:text-[14px]"/></label>
+      <select value={cat} onChange={e => setCat(e.target.value)} className={`${aInput.replace('w-full ', '')} w-full sm:w-auto`}><option value="all">All categories</option>{CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+      <select value={stock} onChange={e => setStock(e.target.value)} className={`${aInput.replace('w-full ', '')} w-full sm:w-auto`}><option value="all">Any stock</option><option value="in">In stock</option><option value="out">Made to order</option></select>
+      <ABtn className="col-span-2 sm:ml-auto h-11 sm:h-10" onClick={() => setEditing('new')}><I.Plus size={16}/>Add product</ABtn>
+    </div>
+    {sel.length > 0 && (
+      <div className="fixed md:static inset-x-0 bottom-[60px] z-30 md:z-auto md:mb-3 flex flex-wrap items-center gap-2 px-4 py-2.5 bg-[var(--ink)] text-white text-[14px]">
+        <span className="mr-2">{sel.length} selected</span>
+        <span className="flex items-center gap-1"><input value={pct} onChange={e => setPct(e.target.value)} placeholder="+5" inputMode="decimal" aria-label="Price change in percent" className="w-16 h-8 px-2 bg-white/10 border border-white/20 text-[16px] sm:text-[14px] outline-none"/>%<button onClick={applyPct} className="h-8 px-3 bg-white text-[var(--ink)] ml-1">Adjust prices</button></span>
+        <button onClick={() => bulk(p => ({ ...p, stock: true }))} className="h-8 px-3 border border-white/25 hover:bg-white/10">Mark in stock</button>
+        <button onClick={() => bulk(p => ({ ...p, stock: false }))} className="h-8 px-3 border border-white/25 hover:bg-white/10">Mark made to order</button>
+        <button onClick={() => bulk(p => ({ ...p, featured: true }))} className="h-8 px-3 border border-white/25 hover:bg-white/10">Feature on home</button>
+        <button onClick={() => setSel([])} className="h-8 px-3 ml-auto text-white/70 hover:text-white">Clear</button>
+      </div>)}
+    <ul className="md:hidden space-y-2">{rows.map(p => (
+      <li key={p.id} className={`bg-[var(--surface)] border p-3 flex gap-3 transition-colors ${flash === p.id ? 'border-[var(--wa)] bg-[#F1F6F3]' : sel.includes(p.id) ? 'border-[var(--ink)]' : 'border-[var(--line)]'}`}>
+        <button onClick={() => setEditing(p.id)} className="relative w-[72px] h-[90px] shrink-0 overflow-hidden bg-[var(--art)]" aria-label={`Edit ${p.name}`}><Pic p={p}/></button>
+        <div className="flex-1 min-w-0 flex flex-col">
+          <div className="flex items-start gap-2">
+            <button onClick={() => setEditing(p.id)} className="flex-1 min-w-0 text-left"><div className="text-[14.5px] font-medium leading-snug">{p.name}</div><div className="text-[12px] text-[#8A877F] tabular-nums mt-0.5">{p.sku} · {CATEGORIES.find(c => c.id === p.cat)?.short || catName(p.cat)}</div></button>
+            <input type="checkbox" checked={sel.includes(p.id)} onChange={() => setSel(s => s.includes(p.id) ? s.filter(x => x !== p.id) : [...s, p.id])} aria-label={`Select ${p.name}`} className="w-5 h-5 mt-0.5 accent-[#141619] shrink-0"/>
+          </div>
+          <div className="mt-auto pt-2 flex items-center justify-between gap-2">
+            {editId === p.id ? (
+              <form onSubmit={e => { e.preventDefault(); savePrice(p.id); }} className="flex items-center gap-1.5 flex-1">
+                <input autoFocus value={val} onChange={e => setVal(e.target.value)} inputMode="numeric" aria-label="New price" className="w-full min-w-0 h-9 px-2 border border-[var(--ink)] tabular-nums text-[16px] outline-none"/>
+                <button type="submit" aria-label="Save price" className="w-9 h-9 shrink-0 inline-flex items-center justify-center bg-[var(--wa)] text-white"><I.Check size={15}/></button>
+                <button type="button" onClick={() => setEditId(null)} aria-label="Cancel" className="w-9 h-9 shrink-0 inline-flex items-center justify-center border border-[var(--line)]"><I.X size={15}/></button>
+              </form>) : (<>
+              <button onClick={() => { setEditId(p.id); setVal(String(p.price)); }} className="inline-flex items-center gap-1.5 h-9 -ml-1 px-1"><Price v={p.price} className="text-[15px] font-semibold"/><I.Pencil size={12} className="text-[#8A877F]"/></button>
+              <div className="flex items-center gap-1">
+                <button onClick={() => patch(p.id, { featured: !p.featured })} aria-label="Toggle featured" className={`w-9 h-9 inline-flex items-center justify-center ${p.featured ? 'text-[var(--accent)]' : 'text-[#C9C4BA]'}`}><I.Star size={17} fill={p.featured ? 'currentColor' : 'none'}/></button>
+                <Switch on={p.stock} onChange={v => patch(p.id, { stock: v })} label=""/>
+              </div></>)}
+          </div>
+          {editId !== p.id && <div className={`text-[12px] ${p.stock ? 'text-[var(--wa)]' : 'text-[#8A877F]'}`}>{p.stock ? 'In stock' : 'Made to order'}{p.was ? ` · was ${fmt(p.was)}` : ''}</div>}
+        </div>
+      </li>))}
+      {!rows.length && <li className="py-14 text-center text-[#8A877F] bg-[var(--surface)] border border-[var(--line)]">No products match these filters.</li>}
+    </ul>
+    <div className="hidden md:block overflow-x-auto bg-[var(--surface)] border border-[var(--line)]">
+      <table className="w-full text-[14px] min-w-[880px]">
+        <thead><tr className="border-b border-[var(--line)] bg-[#FAF9F7] text-[12.5px] text-[#6A6862]">
+          <th className="w-10 pl-4"><input type="checkbox" checked={allSel} onChange={() => setSel(allSel ? [] : rows.map(p => p.id))} aria-label="Select all" className="w-4 h-4 accent-[#141619]"/></th>
+          {['Product', 'Category', 'Stock', 'Home', 'Price (PKR)', ''].map((h, i) => <th key={i} className={`px-3 py-3 font-medium ${i === 4 ? 'text-right' : 'text-left'}`}>{h}</th>)}</tr></thead>
+        <tbody>{rows.map(p => (
+          <tr key={p.id} className={`border-b border-[var(--line)] last:border-0 transition-colors ${flash === p.id ? 'bg-[#E9F1EC]' : sel.includes(p.id) ? 'bg-[#FAF7F2]' : 'hover:bg-[#FAF9F7]'}`}>
+            <td className="pl-4"><input type="checkbox" checked={sel.includes(p.id)} onChange={() => setSel(s => s.includes(p.id) ? s.filter(x => x !== p.id) : [...s, p.id])} aria-label={`Select ${p.name}`} className="w-4 h-4 accent-[#141619]"/></td>
+            <td className="px-3 py-2.5"><div className="flex items-center gap-3">
+              <div className="w-11 h-14 shrink-0 overflow-hidden bg-[var(--art)] relative"><Pic p={p}/>{!p.img && <span className="absolute inset-x-0 bottom-0 h-1 bg-[#E8C9A4]" title="Placeholder image"/>}</div>
+              <div className="min-w-0"><button onClick={() => setEditing(p.id)} className="font-medium hover:text-[var(--accent)] text-left">{p.name}</button><div className="text-[12px] text-[#8A877F] tracking-[0.08em] tabular-nums">{p.sku}</div></div></div></td>
+            <td className="px-3 py-2.5 text-[#55534E]">{catName(p.cat)}</td>
+            <td className="px-3 py-2.5"><Switch on={p.stock} onChange={v => patch(p.id, { stock: v })} label={p.stock ? 'In stock' : 'To order'}/></td>
+            <td className="px-3 py-2.5"><button onClick={() => patch(p.id, { featured: !p.featured })} aria-label="Toggle featured" className={`w-9 h-9 inline-flex items-center justify-center ${p.featured ? 'text-[var(--accent)]' : 'text-[#C9C4BA] hover:text-[#8A877F]'}`}><I.Star size={17} fill={p.featured ? 'currentColor' : 'none'}/></button></td>
+            <td className="px-3 py-2 text-right">{editId === p.id ? (
+              <form onSubmit={e => { e.preventDefault(); savePrice(p.id); }} className="inline-flex items-center gap-1.5">
+                <span className="text-[#8A877F]">Rs.</span><input autoFocus value={val} onChange={e => setVal(e.target.value)} onKeyDown={e => e.key === 'Escape' && setEditId(null)} inputMode="numeric" className="w-28 h-9 px-2 border border-[var(--ink)] text-right tabular-nums text-[16px] sm:text-[14px] outline-none"/>
+                <button type="submit" aria-label="Save price" className="w-9 h-9 inline-flex items-center justify-center bg-[var(--wa)] text-white"><I.Check size={15}/></button>
+                <button type="button" onClick={() => setEditId(null)} aria-label="Cancel" className="w-9 h-9 inline-flex items-center justify-center border border-[var(--line)]"><I.X size={15}/></button>
+              </form>) : (
+              <button onClick={() => { setEditId(p.id); setVal(String(p.price)); }} title="Quick price update" className="group inline-flex items-center gap-2 h-9 px-2 border border-transparent hover:border-[var(--line)]">
+                <span className="text-right"><Price v={p.price} className="font-semibold"/>{p.was && <span className="block text-[12px] text-[#8A877F] line-through tabular-nums">{fmt(p.was)}</span>}</span><I.Pencil size={13} className="text-[#8A877F] opacity-40 group-hover:opacity-100"/></button>)}</td>
+            <td className="px-3 py-2.5 text-right whitespace-nowrap"><button onClick={() => open(p.id)} aria-label="View on site" className="w-9 h-9 inline-flex items-center justify-center text-[#8A877F] hover:text-[var(--ink)]"><I.ExternalLink size={15}/></button><button onClick={() => setEditing(p.id)} aria-label="Edit" className="w-9 h-9 inline-flex items-center justify-center text-[#8A877F] hover:text-[var(--ink)]"><I.Pencil size={15}/></button></td>
+          </tr>))}
+          {!rows.length && <tr><td colSpan="7" className="px-4 py-14 text-center text-[#8A877F]">No products match these filters.</td></tr>}
+        </tbody>
+      </table>
+    </div>
+    <p className="text-[12.5px] text-[#8A877F] mt-3">Showing {rows.length} of {products.length}. Tap a price for a quick update, or a product to edit everything.</p>
+    <Drawer open={editing != null} onClose={() => setEditing(null)} title={editing === 'new' ? 'Add product' : 'Edit product'}
+      footer={<>{err && <p className="w-full text-[13px] text-[#A23B2A]">{err}</p>}<ABtn onClick={save}>{editing === 'new' ? 'Add to catalog' : 'Save changes'}</ABtn><ABtn kind="line" onClick={() => setEditing(null)}>Cancel</ABtn>
+        {editing !== 'new' && editing != null && (confirmDel ? <ABtn kind="danger" className="ml-auto" onClick={del}>Confirm delete</ABtn> : <ABtn kind="ghost" className="ml-auto text-[#A23B2A]" onClick={() => setConfirmDel(true)}><I.Trash2 size={15}/>Delete</ABtn>)}</>}>
+      <div className="grid sm:grid-cols-[160px_minmax(0,1fr)] gap-5">
+        <PhotoInput value={form.img} onChange={v => f('img', v)} fallback={form.kind ? <Art kind={form.kind} tone={form.tone}/> : <div className="absolute inset-0 flex items-center justify-center text-[12px] text-[#8A877F] p-4 text-center">Drop a photo here (4:5)</div>}/>
+        <div className="space-y-4">
+          <AField label="Product name"><input value={form.name} onChange={e => f('name', e.target.value)} className={aInput} placeholder="e.g. Ravi Walnut Side Table"/></AField>
+          <div className="grid grid-cols-2 gap-3">
+            <AField label="SKU"><input value={form.sku} onChange={e => f('sku', e.target.value.toUpperCase())} className={`${aInput} tracking-[0.08em]`} placeholder="CH-XX-000"/></AField>
+            <AField label="Category"><select value={form.cat} onChange={e => f('cat', e.target.value)} className={aInput}>{CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></AField>
+          </div>
+          <AField label="Material"><select value={form.mat} onChange={e => f('mat', e.target.value)} className={aInput}>{MATERIALS.map(m => <option key={m}>{m}</option>)}</select></AField>
+        </div>
+      </div>
+      <h4 className="text-[13px] font-semibold mt-7 mb-3">Pricing & availability</h4>
+      <div className="grid grid-cols-2 gap-3">
+        <AField label="Price (PKR)"><input value={form.price} onChange={e => f('price', e.target.value.replace(/[^\d]/g, ''))} inputMode="numeric" className={`${aInput} tabular-nums`}/></AField>
+        <AField label="Compare-at price" hint="Shows a Sale badge if higher"><input value={form.was} onChange={e => f('was', e.target.value.replace(/[^\d]/g, ''))} inputMode="numeric" className={`${aInput} tabular-nums`}/></AField>
+        <AField label="Delivery lead time" className="col-span-2"><input value={form.lead} onChange={e => f('lead', e.target.value)} className={aInput}/></AField>
+      </div>
+      <div className="flex flex-wrap gap-6 mt-4"><Switch on={form.stock} onChange={v => f('stock', v)} label="In stock"/><Switch on={form.featured} onChange={v => f('featured', v)} label="Feature on homepage"/></div>
+      <h4 className="text-[13px] font-semibold mt-7 mb-3">Specification</h4>
+      <div className="grid sm:grid-cols-2 gap-3">
+        {[['dims', 'Dimensions'], ['frame', 'Primary frame / wood'], ['finish', 'Upholstery / finish'], ['load', 'Load rating'], ['warranty', 'Warranty']].map(([k, l]) => <AField key={k} label={l}><input value={form[k] || ''} onChange={e => f(k, e.target.value)} className={aInput}/></AField>)}
+      </div>
+      <h4 className="text-[13px] font-semibold mt-7 mb-3">Finish swatches</h4>
+      <div className="flex flex-wrap items-center gap-2">
+        {(form.finishes || []).map((c, i) => <button key={i} type="button" onClick={() => f('finishes', form.finishes.filter((_, k) => k !== i))} title="Remove" className="group relative w-8 h-8 rounded-full ring-1 ring-offset-2 ring-[#D9D5CC]" style={{ background: c }}><span className="absolute -right-1 -top-1 w-4 h-4 bg-white border border-[var(--line)] rounded-full text-[10px] leading-[14px] opacity-0 group-hover:opacity-100">×</span></button>)}
+        <label className="w-8 h-8 rounded-full border border-dashed border-[#B5B0A6] inline-flex items-center justify-center cursor-pointer relative" title="Add finish colour"><I.Plus size={14}/><input type="color" className="absolute inset-0 opacity-0 cursor-pointer" onChange={e => f('finishes', [...(form.finishes || []), e.target.value])}/></label>
+      </div>
+    </Drawer>
+  </>);
+}
+
+/* ---- Categories ---- */
+function ACategories({ cats, setCats, products }) {
+  const [name, setName] = useState('');
+  const move = (i, d) => { const n = [...cats]; const j = i + d; if (j < 0 || j >= n.length) return; [n[i], n[j]] = [n[j], n[i]]; setCats(n); };
+  return (<div className="grid xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-6 items-start">
+    <Panel title="Categories" action={<span className="text-[13px] text-[#8A877F]">Order shown on the site</span>}>
+      <ul>{cats.map((c, i) => (
+        <li key={c.id} className="flex items-center gap-3 px-5 py-3 border-b border-[var(--line)] last:border-0">
+          <div className="w-12 h-12 shrink-0 overflow-hidden bg-[var(--art)]">{(cp => cp ? <Pic p={cp}/> : <Art kind={c.kind} tone="#B98E5E"/>)(products.find(p => p.cat === c.id))}</div>
+          <input value={c.name} onChange={e => setCats(cats.map(x => x.id === c.id ? { ...x, name: e.target.value, short: e.target.value } : x))} aria-label="Category name" className="flex-1 min-w-0 h-10 px-2 -ml-2 border border-transparent hover:border-[var(--line)] focus:border-[var(--ink)] outline-none text-[16px] sm:text-[14px] font-medium bg-transparent"/>
+          <span className="text-[13px] text-[#8A877F] tabular-nums whitespace-nowrap hidden sm:inline">{products.filter(p => p.cat === c.id).length} listed · {c.count} in catalog</span>
+          <div className="flex"><button onClick={() => move(i, -1)} disabled={!i} aria-label="Move up" className="w-9 h-9 inline-flex items-center justify-center disabled:opacity-25 hover:bg-[var(--bg)]"><I.ChevronUp size={16}/></button><button onClick={() => move(i, 1)} disabled={i === cats.length - 1} aria-label="Move down" className="w-9 h-9 inline-flex items-center justify-center disabled:opacity-25 hover:bg-[var(--bg)]"><I.ChevronDown size={16}/></button></div>
+        </li>))}</ul>
+    </Panel>
+    <Panel title="Add a category">
+      <form className="p-5 space-y-4" onSubmit={e => { e.preventDefault(); if (!name.trim()) return; setCats([...cats, { id: 'c' + Date.now(), name: name.trim(), count: 0, kind: 'cred' }]); setName(''); }}>
+        <AField label="Category name"><input value={name} onChange={e => setName(e.target.value)} className={aInput} placeholder="e.g. Reception & Waiting"/></AField>
+        <ABtn type="submit"><I.Plus size={16}/>Add category</ABtn>
+        <p className="text-[12.5px] text-[#8A877F]">Renaming updates the menu, filters and product pages straight away.</p>
+      </form>
+    </Panel>
+  </div>);
+}
+
+/* ---- Homepage ---- */
+function AHomepage({ slides, setSlides, promos, setPromos, products, setProducts }) {
+  const [sel, setSel] = useState(slides[0]?.id);
+  const s = slides.find(x => x.id === sel) || slides[0];
+  const up = ch => setSlides(slides.map(x => x.id === s.id ? { ...x, ...ch } : x));
+  const move = (i, d) => { const n = [...slides]; const j = i + d; if (j < 0 || j >= n.length) return; [n[i], n[j]] = [n[j], n[i]]; setSlides(n); };
+  return (<div className="space-y-6">
+    <Panel title="Hero slideshow" action={<span className="text-[13px] text-[#8A877F]">{slides.filter(x => x.active).length} of {slides.length} live</span>}>
+      <div className="grid lg:grid-cols-[300px_minmax(0,1fr)]">
+        <ul className="border-b lg:border-b-0 lg:border-r border-[var(--line)]">{slides.map((x, i) => (
+          <li key={x.id} className={`flex items-center gap-3 px-4 py-2.5 border-b border-[var(--line)] last:border-0 cursor-pointer ${x.id === s.id ? 'bg-[#FAF7F2]' : 'hover:bg-[#FAF9F7]'}`} onClick={() => setSel(x.id)}>
+            <div className={`w-16 h-9 shrink-0 overflow-hidden ${x.active ? '' : 'opacity-40'}`}><Scene sl={x}/></div>
+            <div className="flex-1 min-w-0"><div className="text-[14px] font-medium truncate">{x.label}</div><div className="text-[12px] text-[#8A877F]">{x.active ? 'Live' : 'Hidden'}{x.img ? ' · photo' : ' · placeholder'}</div></div>
+            <div className="flex flex-col"><button onClick={e => { e.stopPropagation(); move(i, -1); }} aria-label="Move up" className="w-7 h-5 inline-flex items-center justify-center text-[#8A877F] hover:text-[var(--ink)]"><I.ChevronUp size={14}/></button><button onClick={e => { e.stopPropagation(); move(i, 1); }} aria-label="Move down" className="w-7 h-5 inline-flex items-center justify-center text-[#8A877F] hover:text-[var(--ink)]"><I.ChevronDown size={14}/></button></div>
+          </li>))}</ul>
+        {s && <div className="p-5 grid md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-5">
+          <PhotoInput value={s.img} onChange={v => up({ img: v })} aspect="aspect-[16/7]" fallback={<div className="absolute inset-0"><Scene sl={s}/></div>}/>
+          <div className="space-y-4">
+            <AField label="Small label"><input value={s.label} onChange={e => up({ label: e.target.value })} className={aInput}/></AField>
+            <AField label="Heading"><input value={s.title} onChange={e => up({ title: e.target.value })} className={aInput}/></AField>
+            <AField label="Shop now opens"><select value={s.cat} onChange={e => up({ cat: e.target.value })} className={aInput}>{CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></AField>
+            <Switch on={s.active} onChange={v => up({ active: v })} label="Show on homepage"/>
+            <p className="text-[12.5px] text-[#8A877F]">Best results: a 2400 × 1050 px photo with the furniture on the right half.</p>
+          </div>
+        </div>}
+      </div>
+    </Panel>
+    <div className="grid xl:grid-cols-2 gap-6 items-start">
+      <Panel title="Offer strip under the hero">
+        <div className="p-5 space-y-3">{promos.map((m, i) => (
+          <div key={i} className="flex gap-2"><input value={m} onChange={e => setPromos(promos.map((x, k) => k === i ? e.target.value : x))} aria-label={`Offer ${i + 1}`} className={aInput}/><button onClick={() => setPromos(promos.filter((_, k) => k !== i))} aria-label="Remove offer" className="w-10 h-10 shrink-0 inline-flex items-center justify-center border border-[var(--line)] hover:border-[var(--ink)]"><I.X size={15}/></button></div>))}
+          {promos.length < 3 && <ABtn kind="line" onClick={() => setPromos([...promos, 'New offer'])}><I.Plus size={15}/>Add offer</ABtn>}
+          <p className="text-[12.5px] text-[#8A877F]">Up to three short lines. On phones they rotate one at a time.</p>
+        </div>
+      </Panel>
+      <Panel title="Featured on homepage" action={<span className="text-[13px] text-[#8A877F]">{products.filter(p => p.featured).length} selected · first 8 show</span>}>
+        <ul className="max-h-[340px] overflow-y-auto">{products.map(p => (
+          <li key={p.id} className="flex items-center gap-3 px-5 py-2 border-b border-[var(--line)] last:border-0">
+            <div className="w-8 h-10 shrink-0 overflow-hidden bg-[var(--art)]"><Pic p={p}/></div><span className="flex-1 text-[14px] truncate">{p.name}</span>
+            <Switch on={!!p.featured} onChange={v => setProducts(ps => ps.map(x => x.id === p.id ? { ...x, featured: v } : x))} label=""/>
+          </li>))}</ul>
+      </Panel>
+    </div>
+  </div>);
+}
+
+/* ---- Inquiries ---- */
+function AInquiries({ inquiries, setInquiries, products }) {
+  const [f, setF] = useState('All'); const [q, setQ] = useState(''); const [openId, setOpenId] = useState(null);
+  const rows = inquiries.filter(x => (f === 'All' || x.status === f) && (x.name + x.company + x.sku + x.city).toLowerCase().includes(q.toLowerCase()));
+  const cur = inquiries.find(x => x.id === openId);
+  const setStatus = (id, st) => setInquiries(qs => qs.map(x => x.id === id ? { ...x, status: st } : x));
+  const waTo = x => `https://wa.me/92${x.phone.replace(/\D/g, '').replace(/^0/, '')}?text=` + encodeURIComponent(`Assalam o Alaikum ${x.name.split(' ')[0]}, this is Comfura regarding your ${x.type.toLowerCase()} request${x.sku ? ` for ${x.sku}` : ''}.`);
+  return (<>
+    <div className="flex flex-wrap items-center gap-3 mb-4">
+      <div className="flex overflow-x-auto noscroll border border-[var(--line)] bg-[var(--surface)] w-full sm:w-auto">{['All', ...STATUS].map(s => <button key={s} onClick={() => setF(s)} className={`h-10 px-4 text-[14px] whitespace-nowrap transition-colors ${f === s ? 'bg-[var(--ink)] text-white' : 'hover:bg-[var(--bg)]'}`}>{s} <span className="tabular-nums opacity-60">{s === 'All' ? inquiries.length : inquiries.filter(x => x.status === s).length}</span></button>)}</div>
+      <label className="flex items-center gap-2 h-11 sm:h-10 px-3 w-full sm:w-auto sm:flex-1 sm:min-w-[200px] sm:max-w-xs bg-[var(--surface)] border border-[var(--line)] focus-within:border-[var(--ink)]"><I.Search size={15} className="text-[#8A877F]"/><input value={q} onChange={e => setQ(e.target.value)} placeholder="Name, company, SKU, city" className="w-full bg-transparent outline-none text-[16px] sm:text-[14px]"/></label>
+    </div>
+    <ul className="md:hidden space-y-2">{rows.map(x => { const p = products.find(y => y.sku === x.sku); return (
+      <li key={x.id} className="bg-[var(--surface)] border border-[var(--line)] p-4">
+        <div className="flex items-start justify-between gap-3">
+          <button onClick={() => setOpenId(x.id)} className="text-left min-w-0"><div className="text-[15px] font-medium leading-snug">{x.name}</div><div className="text-[12.5px] text-[#8A877F] truncate">{x.company || x.phone}</div></button>
+          <select value={x.status} onChange={e => setStatus(x.id, e.target.value)} aria-label="Status" className={`h-8 px-2 text-[13px] outline-none shrink-0 ${STATUS_TONE[x.status]}`}>{STATUS.map(s => <option key={s} className="bg-white text-[#141619]">{s}</option>)}</select>
+        </div>
+        <div className="mt-3 text-[13.5px] text-[#4A4945]">{x.type}{p ? <> · {p.name}{x.qty > 1 ? ` × ${x.qty}` : ''}</> : ''}</div>
+        <div className="mt-1 text-[12.5px] text-[#8A877F] tabular-nums">{x.city} · {x.date}</div>
+        <div className="mt-3 pt-3 border-t border-[var(--line)] flex gap-2">
+          <a href={waTo(x)} target="_blank" rel="noopener noreferrer" className="flex-1 h-10 inline-flex items-center justify-center gap-2 bg-[var(--wab)] text-white text-[13.5px] font-medium"><WaIcon size={15}/>Reply</a>
+          <button onClick={() => setOpenId(x.id)} className="flex-1 h-10 inline-flex items-center justify-center border border-[var(--line)] text-[13.5px]">Details & notes</button>
+        </div>
+      </li>); })}
+      {!rows.length && <li className="py-14 text-center text-[#8A877F] bg-[var(--surface)] border border-[var(--line)]">No inquiries here yet.</li>}
+    </ul>
+    <div className="hidden md:block overflow-x-auto bg-[var(--surface)] border border-[var(--line)]">
+      <table className="w-full text-[14px] min-w-[820px]">
+        <thead><tr className="border-b border-[var(--line)] bg-[#FAF9F7] text-[12.5px] text-[#6A6862]">{['Customer', 'Type', 'Product', 'City', 'Date', 'Status', ''].map(h => <th key={h} className="text-left px-4 py-3 font-medium">{h}</th>)}</tr></thead>
+        <tbody>{rows.map(x => { const p = products.find(y => y.sku === x.sku); return (
+          <tr key={x.id} className="border-b border-[var(--line)] last:border-0 hover:bg-[#FAF9F7]">
+            <td className="px-4 py-3"><button onClick={() => setOpenId(x.id)} className="text-left"><div className="font-medium hover:text-[var(--accent)]">{x.name}</div><div className="text-[12.5px] text-[#8A877F]">{x.company || x.phone}</div></button></td>
+            <td className="px-4 py-3 text-[#55534E] whitespace-nowrap">{x.type}</td>
+            <td className="px-4 py-3">{p ? <><div className="truncate max-w-[220px]">{p.name}</div><div className="text-[12.5px] text-[#8A877F] tabular-nums">{x.qty > 1 ? `${x.qty} × ${fmt(p.price)}` : x.sku}</div></> : <span className="text-[#8A877F]">—</span>}</td>
+            <td className="px-4 py-3 text-[#55534E]">{x.city}</td>
+            <td className="px-4 py-3 text-[#55534E] tabular-nums whitespace-nowrap">{x.date}</td>
+            <td className="px-4 py-3"><select value={x.status} onChange={e => setStatus(x.id, e.target.value)} aria-label="Status" className={`h-8 px-2 text-[13px] outline-none cursor-pointer ${STATUS_TONE[x.status]}`}>{STATUS.map(s => <option key={s} className="bg-white text-[#141619]">{s}</option>)}</select></td>
+            <td className="px-4 py-3 text-right"><a href={waTo(x)} target="_blank" rel="noopener noreferrer" aria-label={`Reply to ${x.name} on WhatsApp`} className="w-9 h-9 inline-flex items-center justify-center bg-[var(--wab)] text-white hover:bg-[var(--wabh)]"><WaIcon size={16}/></a></td>
+          </tr>); })}
+          {!rows.length && <tr><td colSpan="7" className="px-4 py-14 text-center text-[#8A877F]">No inquiries here yet. Quote requests and showroom bookings from the site land in this list.</td></tr>}
+        </tbody>
+      </table>
+    </div>
+    <p className="text-[12.5px] text-[#8A877F] mt-3">Try it: request a bulk quote on any product page, or book a showroom visit — it appears here as New.</p>
+    <Drawer open={!!cur} onClose={() => setOpenId(null)} title={cur ? cur.name : ''} footer={cur && <><a href={waTo(cur)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 h-10 px-4 bg-[var(--wab)] text-white text-[14px] font-medium"><WaIcon size={16}/>Reply on WhatsApp</a><ABtn kind="line" onClick={() => setOpenId(null)}>Close</ABtn></>}>
+      {cur && <div className="space-y-6">
+        <dl className="grid grid-cols-[120px_minmax(0,1fr)] gap-y-3 text-[14px]">
+          {[['Type', cur.type], ['Company', cur.company || '—'], ['Phone', cur.phone], ['City', cur.city], ['Date', cur.date], ['Product', cur.sku ? `${products.find(y => y.sku === cur.sku)?.name || cur.sku} (${cur.sku})` : '—'], ['Quantity', cur.qty || '—']].map(([k, v]) => <React.Fragment key={k}><dt className="text-[#8A877F]">{k}</dt><dd className="tabular-nums">{v}</dd></React.Fragment>)}
+        </dl>
+        <div><div className="text-[12.5px] font-medium text-[#55534E] mb-2">Status</div><div className="flex flex-wrap gap-2">{STATUS.map(s => <button key={s} onClick={() => setStatus(cur.id, s)} className={`h-9 px-3 text-[13px] border transition-colors ${cur.status === s ? 'bg-[var(--ink)] text-white border-[var(--ink)]' : 'border-[var(--line)] hover:border-[var(--ink)]'}`}>{s}</button>)}</div></div>
+        <AField label="Notes"><textarea rows="4" value={cur.note} onChange={e => setInquiries(qs => qs.map(y => y.id === cur.id ? { ...y, note: e.target.value } : y))} className={`${aInput} h-auto py-2`}/></AField>
+      </div>}
+    </Drawer>
+  </>);
+}
+
+/* ---- Settings ---- */
+function ASettings({ site, setSite }) {
+  const [d, setD] = useState(site); const [saved, setSaved] = useState(false);
+  const f = (k, v) => { setD(s => ({ ...s, [k]: v })); setSaved(false); };
+  return (<form onSubmit={e => { e.preventDefault(); setSite(d); setSaved(true); }} className="grid xl:grid-cols-2 gap-6 items-start">
+    <Panel title="WhatsApp & contact">
+      <div className="p-5 grid sm:grid-cols-2 gap-4">
+        <AField label="WhatsApp Business number" hint="Country code, no + or spaces — every Inquire button uses this" className="sm:col-span-2"><input value={d.wa} onChange={e => f('wa', e.target.value.replace(/\D/g, ''))} inputMode="numeric" className={`${aInput} tabular-nums`}/></AField>
+        <AField label="Sales phone"><input value={d.phone} onChange={e => f('phone', e.target.value)} className={aInput}/></AField>
+        <AField label="Landline"><input value={d.landline} onChange={e => f('landline', e.target.value)} className={aInput}/></AField>
+        <AField label="Email" className="sm:col-span-2"><input value={d.email} onChange={e => f('email', e.target.value)} className={aInput}/></AField>
+      </div>
+    </Panel>
+    <Panel title="Showroom & delivery">
+      <div className="p-5 grid sm:grid-cols-2 gap-4">
+        <AField label="Showroom address" className="sm:col-span-2"><input value={d.address} onChange={e => f('address', e.target.value)} className={aInput}/></AField>
+        <AField label="Opening hours"><input value={d.hours} onChange={e => f('hours', e.target.value)} className={aInput}/></AField>
+        <AField label="Free delivery above (PKR)"><input value={d.freeDelivery} onChange={e => f('freeDelivery', +e.target.value.replace(/\D/g, '') || 0)} inputMode="numeric" className={`${aInput} tabular-nums`}/></AField>
+      </div>
+    </Panel>
+    <div className="xl:col-span-2 flex items-center gap-4"><ABtn type="submit">Save settings</ABtn>{saved && <span className="text-[14px] text-[var(--wa)] inline-flex items-center gap-1.5"><I.Check size={16}/>Saved — the header, footer and WhatsApp links now use these details.</span>}</div>
+  </form>);
+}
+
+/* ---- Shell ---- */
+function Admin({ products, setProducts, open, go, inquiries, setInquiries, cats, setCats, slides, setSlides, promos, setPromos, site, setSite }) {
+  const [tab, setTab] = useState('dashboard'); const [editing, setEditing] = useState(null);
+  const nNew = inquiries.filter(q => q.status === 'New').length;
+  const tabs = [['dashboard', 'Dashboard', I.LayoutDashboard], ['products', 'Products', I.Package], ['categories', 'Categories', I.FolderTree], ['homepage', 'Homepage', I.Home], ['inquiries', 'Inquiries', I.Inbox], ['settings', 'Settings', I.Settings]];
+  const titles = { dashboard: [(h => h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening')(new Date().getHours()), 'What needs doing in the showroom today.'], products: ['Products', 'Prices, stock, photos and specifications for every piece.'], categories: ['Categories', 'Names and order of the catalog sections.'], homepage: ['Homepage', 'Hero slides, the offer strip and featured products.'], inquiries: ['Inquiries', 'Quote requests, showroom bookings and WhatsApp leads.'], settings: ['Settings', 'Business details used across the site.'] };
+  return (
+    <div className="min-h-screen bg-[#F6F5F2] text-[#141619] font-sans lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
+      <aside className="bg-[var(--surface)] lg:border-r border-[var(--line)] sticky top-0 z-30 lg:h-screen flex flex-col">
+        <div className="h-14 lg:h-16 px-4 lg:px-5 flex items-center justify-between lg:justify-start gap-2 border-b border-[var(--line)] sticky top-0 lg:static z-30 bg-[var(--surface)]">
+          <div className="flex items-baseline gap-2"><span className="font-serif text-[26px] leading-none tracking-[-0.02em]">Comfura</span><span className="text-[12px] text-[#8A877F]">Admin</span></div>
+          <button onClick={() => go('home')} className="lg:hidden text-[13px] inline-flex items-center gap-1.5 text-[#55534E]"><I.ExternalLink size={14}/>View site</button>
+        </div>
+        <nav className="hidden lg:flex flex-col p-3 gap-0.5" aria-label="Admin">
+          {tabs.map(([id, l, Ic]) => <button key={id} onClick={() => { setTab(id); setEditing(null); }} className={`h-10 px-3 inline-flex items-center gap-3 text-[14px] whitespace-nowrap transition-colors ${tab === id ? 'bg-[#F1EEE8] text-[var(--ink)] font-medium' : 'text-[#55534E] hover:bg-[#FAF9F7]'}`}>
+            <Ic size={17} strokeWidth={1.6}/>{l}{id === 'inquiries' && nNew > 0 && <span className="ml-auto lg:ml-auto min-w-[20px] h-5 px-1.5 bg-[var(--accent)] text-white text-[11px] inline-flex items-center justify-center tabular-nums">{nNew}</span>}</button>)}
+        </nav>
+        <div className="hidden lg:block mt-auto p-4 border-t border-[var(--line)]">
+          <button onClick={() => go('home')} className="w-full h-10 inline-flex items-center justify-center gap-2 border border-[var(--line)] text-[14px] hover:border-[var(--ink)]"><I.ExternalLink size={15}/>View live site</button>
+          <div className="flex items-center gap-3 mt-4"><span className="w-9 h-9 bg-[#EFE9DF] text-[var(--accent)] inline-flex items-center justify-center text-[13px] font-semibold">SM</span><div className="text-[13px] leading-tight"><div className="font-medium">Showroom manager</div><div className="text-[#8A877F]">Sample account</div></div></div>
+        </div>
+      </aside>
+      <main className="min-w-0 px-4 sm:px-6 lg:px-10 pt-6 lg:pt-8 pb-32 lg:pb-28">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
+          <div><h1 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.01em]">{titles[tab][0]}</h1><p className="text-[14px] text-[#6A6862] mt-1">{titles[tab][1]}</p></div>
+          {tab === 'dashboard' && <div className="flex gap-2"><ABtn kind="line" onClick={() => setTab('inquiries')}><I.Inbox size={15}/>Inquiries</ABtn><ABtn onClick={() => { setTab('products'); setEditing('new'); }}><I.Plus size={16}/>Add product</ABtn></div>}
+        </div>
+        {tab === 'dashboard' && <ADashboard products={products} inquiries={inquiries} setTab={setTab} editProduct={id => { setTab('products'); setEditing(id); }}/>}
+        {tab === 'products' && <AProducts products={products} setProducts={setProducts} editing={editing} setEditing={setEditing} open={open}/>}
+        {tab === 'categories' && <ACategories cats={cats} setCats={setCats} products={products}/>}
+        {tab === 'homepage' && <AHomepage slides={slides} setSlides={setSlides} promos={promos} setPromos={setPromos} products={products} setProducts={setProducts}/>}
+        {tab === 'inquiries' && <AInquiries inquiries={inquiries} setInquiries={setInquiries} products={products}/>}
+        {tab === 'settings' && <ASettings site={site} setSite={setSite}/>}
+        <p className="text-[12px] text-[#8A877F] mt-10">Admin preview with sample data. Changes apply to this preview until the page reloads; the live build saves them to the database.</p>
+      </main>
+      <nav className="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-[var(--surface)] border-t border-[var(--line)] grid grid-cols-6 pb-[env(safe-area-inset-bottom)]" aria-label="Admin sections">
+        {tabs.map(([id, l, Ic]) => (
+          <button key={id} onClick={() => { setTab(id); setEditing(null); window.scrollTo({ top: 0 }); }} aria-current={tab === id ? 'page' : undefined} className={`relative h-[60px] flex flex-col items-center justify-center gap-1 text-[10.5px] transition-colors ${tab === id ? 'text-[var(--ink)] font-medium' : 'text-[#8A877F]'}`}>
+            <span className={`absolute top-0 inset-x-3 h-[2px] bg-[var(--accent)] transition-transform duration-300 ${tab === id ? 'scale-x-100' : 'scale-x-0'}`}/>
+            <span className="relative"><Ic size={20} strokeWidth={tab === id ? 1.9 : 1.5}/>{id === 'inquiries' && nNew > 0 && <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 bg-[var(--accent)] text-white text-[10px] leading-4 text-center tabular-nums">{nNew}</span>}</span>
+            {{ dashboard: 'Overview', categories: 'Categories', homepage: 'Homepage' }[id] || l}
+          </button>))}
+      </nav>
+    </div>);
+}
+
+const PROMOS = ['Corporate fit-outs: free space-planning consultation', 'Free installation in Lahore, Karachi and Islamabad', 'Bulk pricing from 10 units — ask on WhatsApp'];
+
+function FloatWA({ page }) {
+  const [tip, setTip] = useState(false); const [closed, setClosed] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setTip(true), 4000); return () => clearTimeout(t); }, []);
+  if (page === 'admin') return null;
+  return (
+    <div className={`fixed z-[56] right-4 sm:right-6 ${page === 'detail' ? 'hidden lg:block' : ''} bottom-4 sm:bottom-6`}>
+      <div className={`absolute right-0 bottom-[72px] w-[248px] bg-[var(--surface)] border border-[var(--line)] shadow-[0_12px_32px_rgba(20,22,25,.12)] p-4 pr-9 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${tip && !closed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'}`}>
+        <button onClick={() => setClosed(true)} aria-label="Dismiss" className="absolute right-1.5 top-1.5 w-7 h-7 inline-flex items-center justify-center text-[#8A877F] hover:text-[var(--ink)]"><I.X size={14}/></button>
+        <div className="text-[14px] font-medium leading-snug">Need help choosing?</div>
+        <div className="text-[13px] text-[#6A6862] mt-1 leading-snug">Ask our team on WhatsApp about prices, sizes, finishes and delivery.</div>
+        <span className="absolute -bottom-[7px] right-[22px] w-3 h-3 bg-[var(--surface)] border-r border-b border-[var(--line)] rotate-45"/>
+      </div>
+      <a href={waLink(null)} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" onClick={() => setClosed(true)}
+        className="group/wa relative w-14 h-14 rounded-full bg-[var(--wab)] text-white inline-flex items-center justify-center shadow-[0_10px_28px_rgba(29,170,97,.45)] hover:bg-[var(--wabh)] hover:scale-110 transition-all duration-300">
+        <span className="absolute inset-0 rounded-full bg-[var(--wab)] animate-[waPulse_2.4s_ease-out_infinite]"/>
+        <WaIcon size={28} className="relative group-hover/wa:animate-[wiggle_.7s_ease-in-out]"/>
+      </a>
+    </div>);
+}
+
+function BackToTop({ raised }) {
+  const [show, setShow] = useState(false);
+  useEffect(() => { const on = () => setShow(window.scrollY > 600); on(); window.addEventListener('scroll', on, { passive: true }); return () => window.removeEventListener('scroll', on); }, []);
+  const up = () => { const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); };
+  return (
+    <button onClick={up} aria-label="Back to top" tabIndex={show ? 0 : -1}
+      className={`fixed z-[55] right-[22px] sm:right-[30px] ${raised ? 'bottom-[84px] lg:bottom-[92px]' : 'bottom-[84px] sm:bottom-[92px]'} w-11 h-11 inline-flex items-center justify-center bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] shadow-[0_6px_20px_rgba(20,22,25,.08)] hover:bg-[var(--ink)] hover:text-white hover:border-[var(--ink)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'}`}>
+      <I.ArrowUp size={18} strokeWidth={1.6}/>
+    </button>);
+}
+
+function App() {
+  const [concept, setConcept] = useState('A');
+  const [page, setPage] = useState('home');
+  const [products, setProducts] = useState(SEED);
+  const [sel, setSel] = useState(1);
+  const [q, setQ] = useState(''); const [cat, setCat] = useState('all');
+  const [fade, setFade] = useState(false);
+  const [inquiries, setInquiries] = useState(SEED_INQ);
+  const [cats, setCatsS] = useState(CATEGORIES);
+  const [slides, setSlidesS] = useState(() => { const v = SLIDES.map(s => ({ ...s, active: true })); SLIDES.splice(0, SLIDES.length, ...v); return v; });
+  const [promos, setPromosS] = useState(PROMOS);
+  const [site, setSiteS] = useState({ ...SITE });
+  const setCats = n => { CATEGORIES.splice(0, CATEGORIES.length, ...n); setCatsS(n); };
+  const setSlides = n => { SLIDES.splice(0, SLIDES.length, ...n); setSlidesS(n); };
+  const setPromos = n => { PROMOS.splice(0, PROMOS.length, ...n); setPromosS(n); };
+  const setSite = d => { Object.assign(SITE, d); setSiteS({ ...d }); };
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const addInquiry = x => setInquiries(qs => [{ id: Date.now(), status: 'New', ...x, date: x.date || today() }, ...qs]);
+  const go = p => { setPage(p); window.scrollTo({ top: 0, behavior: 'instant' }); };
+  const open = id => { setSel(id); go('detail'); };
+  const pickCat = id => { setCat(id); go('catalog'); };
+  const switchConcept = k => { if (k === concept) return; setFade(true); setTimeout(() => { setConcept(k); setFade(false); }, 180); };
+  const p = products.find(x => x.id === sel) || products[0];
+  const props = { c: concept, go, open, products, addInquiry };
+  const admin = page === 'admin';
+  React.useLayoutEffect(() => { const r = document.documentElement; Object.entries(THEMES[concept].vars).forEach(([k, v]) => r.style.setProperty(k, v)); document.body.classList.add('font-sans', 'text-[var(--ink)]', 'bg-[var(--bg)]'); }, [concept]);
+  return (
+    <div style={THEMES[concept].vars} className="min-h-screen bg-[var(--bg)] text-[var(--ink)] font-sans">
+      <PreviewBar concept={concept} setConcept={switchConcept} page={page} go={go}/>
+      {admin ? <Admin {...props} setProducts={setProducts} inquiries={inquiries} setInquiries={setInquiries} cats={cats} setCats={setCats} slides={slides} setSlides={setSlides} promos={promos} setPromos={setPromos} site={site} setSite={setSite}/> : (<>
+      <div className={`sticky ${concept === 'A' ? 'top-0 md:top-[-73px]' : 'top-0'} z-40 transition-opacity duration-300 ${fade ? 'opacity-0' : 'opacity-100'}`}><Header c={concept} page={page} go={go} q={q} setQ={setQ} pickCat={pickCat} cat={cat} products={products} open={open}/></div>
+      <div className={`transition-opacity duration-300 ${fade ? 'opacity-0' : 'opacity-100'}`}>
+        <main>
+          {page === 'home' && <Home {...props} pickCat={pickCat}/>}
+          {page === 'catalog' && <Catalog {...props} q={q} setQ={setQ} cat={cat} setCat={setCat}/>}
+          {page === 'detail' && <Detail {...props} p={p}/>}
+          {page === 'about' && <About {...props}/>}
+          {page === 'contact' && <Contact {...props}/>}
+        </main>
+        <Footer c={concept} go={go} pickCat={pickCat}/>
+        <BackToTop raised={page === 'detail'}/>
+        <FloatWA page={page}/>
+      </div></>)}
+    </div>);
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+}
+</script>
+</body>
+</html>

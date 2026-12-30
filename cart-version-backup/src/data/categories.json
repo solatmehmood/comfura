@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ergonomic",
+    "name": "Ergonomic Mesh",
+    "title": "Ergonomic Mesh Chair Prices in Pakistan",
+    "intro": "Breathable mesh chairs with back support for long hours of work or study."
+  },
+  {
+    "id": "executive",
+    "name": "Executive",
+    "title": "Executive Chair Prices in Pakistan",
+    "intro": "High-back padded chairs for managers and home offices."
+  },
+  {
+    "id": "staff",
+    "name": "Staff",
+    "title": "Staff and Computer Chair Prices in Pakistan",
+    "intro": "Practical revolving chairs for teams, students and computer desks."
+  },
+  {
+    "id": "visitor",
+    "name": "Visitor",
+    "title": "Visitor Chair Prices in Pakistan",
+    "intro": "Fixed-base chairs for reception, meeting rooms and waiting areas."
+  }
+]

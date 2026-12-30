@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Colour tokens and motion copied from the approved prototype. */
+:root {
+  --bg: #f6f5f2; --surface: #ffffff; --line: #e3e0d8; --ink: #141619; --muted: #6a6862;
+  --accent: #9e6230; --wa: #1e563a; --wab: #1daa61; --wabh: #168f50; --art: #ece9e2;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-art: var(--art);
+  --color-wa: var(--wab);
+  --font-serif: var(--font-jakarta), system-ui, sans-serif; /* headings and logo */
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+  button, select { cursor: pointer; }
+  .font-serif { font-weight: 600; letter-spacing: -0.02em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+
+@layer components {
+  .wrap { max-width: 1320px; margin-inline: auto; padding-inline: 20px; }
+  @media (min-width: 1024px) { .wrap { padding-inline: 32px; } }
+  .btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border-radius: 2px; padding-inline: 20px; font-size: 14px; font-weight: 500; transition: all 0.5s var(--ease-arch); }
+  .btn-ink { background: var(--ink); color: var(--bg); }
+  .btn-ink:hover { background: var(--accent); }
+  .btn-line { border: 1px solid var(--line); background: var(--surface); }
+  .btn-line:hover { border-color: var(--ink); }
+  .btn-wa { background: var(--wab); color: #fff; }
+  .btn-wa:hover { background: var(--wabh); transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgb(29 170 97 / 0.6); }
+  .btn-wa:hover svg { animation: wiggle 0.7s ease-in-out; }
+  .field { width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); padding-inline: 12px; font-size: 16px; transition: border-color 0.3s; }
+  .field:focus { border-color: var(--ink); }
+  .lift { transition: transform 0.5s var(--ease-arch), box-shadow 0.5s var(--ease-arch); }
+  @media (min-width: 640px) { .group:hover .lift { transform: translateY(-6px); box-shadow: 0 22px 40px -20px rgb(20 22 25 / 0.45); } }
+  .noscroll { scrollbar-width: none; }
+  .noscroll > * { flex-shrink: 0; }
+}
+
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-16deg); } 45% { transform: rotate(12deg); } 70% { transform: rotate(-6deg); } }
+@keyframes waPulse { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@keyframes zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

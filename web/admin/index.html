@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comfura Admin</title>
+<style>
+  :root{--bg:#f6f5f2;--surface:#fff;--line:#e3e0d8;--ink:#141619;--muted:#6a6862;--accent:#9e6230}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+  header{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);z-index:2}
+  .wrap{max-width:900px;margin:auto;padding:14px 20px}
+  header .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  h1{font-size:20px;margin:0}
+  button{min-height:42px;padding:0 16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;border-radius:2px}
+  button:hover{border-color:var(--ink)} button.primary{background:var(--ink);border-color:var(--ink);color:#fff} button:disabled{opacity:.5;cursor:wait}
+  input,select{width:100%;height:42px;border:1px solid var(--line);border-radius:2px;padding:0 10px;font:inherit;font-size:16px;background:var(--surface)}
+  #msg{white-space:pre-wrap;margin:0;color:var(--accent)}
+  li{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);padding:10px;margin-bottom:8px}
+  ul{list-style:none;padding:0;margin:14px 0} li img{width:52px;height:65px;object-fit:cover} li div{flex:1;min-width:0} small{color:var(--muted)}
+  dialog{width:min(640px,100%);max-height:94dvh;border:1px solid var(--line);padding:20px} dialog::backdrop{background:#14161980}
+  form .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  label{display:block;font-size:13px;color:var(--muted)} label input,label select{margin-top:4px;color:var(--ink)}
+  .check{display:flex;gap:8px;align-items:center;margin-top:12px} .check input{width:auto;height:auto;margin:0}
+  #photos{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0} figure{margin:0;width:90px;font-size:12px;text-align:center} figure img{width:90px;height:112px;object-fit:cover}
+  figure button{min-height:30px;width:100%;padding:0;font-size:12px}
+  #colours input[type=color]{width:52px;flex:none;padding:2px}
+  .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Comfura · Admin</h1><div><button id="add">Add chair</button> <button id="publish" class="primary">Publish</button></div></div></header>
+<main class="wrap">
+  <p id="msg" role="status"></p>
+  <nav id="tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button data-tab="products">Products</button><button data-tab="cats">Categories</button><button data-tab="revs">Reviews</button></nav>
+  <section id="products">
+  <input id="find" type="search" placeholder="Search by name or code" aria-label="Search products">
+  <ul id="list"></ul>
+  </section>
+  <section id="cats" hidden>
+  <form id="cform" style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <input type="hidden" name="id">
+    <label>Category name<input name="name" required></label>
+    <label>Short description<input name="intro" required maxlength="120"></label>
+    <div><button class="primary">Save category</button> <button type="reset">Clear</button></div>
+  </form>
+  <ul id="categories"></ul>
+  </section>
+  <section id="revs" hidden>
+  <h2 style="font-size:18px">Waiting for approval</h2>
+  <ul id="pending"></ul>
+  <h2 style="font-size:18px">Add by hand</h2>
+  <p><small>Add only real reviews sent by your customers.</small></p>
+  <form id="rform" style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <label>Chair<select name="sku"></select></label>
+    <label>Rating<select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+    <label>Customer name<input name="name" required></label>
+    <label>City<input name="city"></label>
+    <label style="grid-column:1/-1">Review<input name="text" required maxlength="500"></label>
+    <button class="primary">Add review</button>
+  </form>
+  <ul id="reviews"></ul>
+  </section>
+</main>
+<dialog id="editor" aria-label="Chair details">
+  <form id="form">
+    <h2 id="title" style="margin-top:0;font-size:20px"></h2>
+    <div class="grid">
+      <label>Name<input name="name" required></label>
+      <label>Product code<input name="sku" required></label>
+      <label>Category<select name="category"></select></label>
+      <label>Price (Rs.)<input name="price" type="number" min="1" required></label>
+      <label>Material<input name="material" required list="materials"><datalist id="materials"><option>Mesh</option><option>Leatherette</option><option>Fabric</option></datalist></label>
+      <label>Size<input name="size" required placeholder="W 60 × D 60 × H 100 cm"></label>
+      <label>Weight limit (kg)<input name="maxWeightKg" type="number" min="1" required></label>
+      <label>Good for (hours a day)<input name="hours" type="number" min="1" max="24" required></label>
+      <label>Delivery time<input name="lead" required></label>
+      <label>Features (comma separated)<input name="features"></label>
+      <label style="grid-column:1/-1">Description<textarea name="description" rows="4" maxlength="1000" style="display:block;width:100%;margin-top:4px;border:1px solid var(--line);padding:10px;font:inherit;font-size:16px"></textarea></label>
+    </div>
+    <p style="margin:14px 0 4px;font-size:13px">Colours</p>
+    <div id="colours"></div><button type="button" id="addColour">Add colour</button>
+    <p style="margin:14px 0 4px;font-size:13px">Photos (first one is the main photo)</p>
+    <div id="photos"></div>
+    <input id="files" type="file" accept="image/*" multiple aria-label="Add photos">
+    <label class="check"><input name="sample" type="checkbox">Show the "Sample" label (untick for real chairs)</label>
+    <p id="error" role="alert" style="color:#b3261e"></p>
+    <div class="row"><button type="button" id="cancel">Cancel</button><button class="primary" id="save">Save</button></div>
+  </form>
+</dialog>
+<script>
+const $ = (s) => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+let products = [], categories = [], photos = [], original = null;
+
+async function api(url, body) {
+  const res = await fetch(url, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : undefined);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error);
+  return data;
+}
+const load = async () => {
+  categories = await api("/api/categories");
+  products = await api("/api/products"); render();
+  $("#form").elements.category.replaceChildren(...categories.map((c) => el("option", { value: c.id, textContent: c.name })));
+  $("#categories").replaceChildren(...categories.map((c) => el("li", {},
+    el("div", {}, el("strong", { textContent: c.name }), el("br"), el("small", { textContent: `${products.filter((p) => p.category === c.id).length} chairs · ${c.intro}` })),
+    el("button", { textContent: "Edit", onclick: () => { const f = $("#cform").elements; f.id.value = c.id; f.name.value = c.name; f.intro.value = c.intro; f.name.focus(); } }),
+    el("button", { textContent: "Delete", onclick: async () => { if (!confirm(`Delete category ${c.name}?`)) return; try { await api("/api/category-delete", { id: c.id }); await load(); $("#msg").textContent = "Category deleted. Press Publish to update the website."; } catch (err) { $("#msg").textContent = err.message; } scrollTo(0, 0); } }))));
+  $("#rform").elements.sku.replaceChildren(...products.map((p) => el("option", { value: p.sku, textContent: p.name })));
+  await loadInbox();
+  const list = await api("/api/reviews");
+  $("#reviews").replaceChildren(...list.map((r) => el("li", {},
+    el("div", {}, el("strong", { textContent: `${r.name} · ${r.rating}/5 · ${r.sku}` }), el("br"), el("small", { textContent: r.text })),
+    el("button", { textContent: "Delete", onclick: async () => { if (confirm("Delete this review?")) { await api("/api/review-delete", { id: r.id }); load(); } } }))));
+};
+function show(tab) {
+  for (const b of $("#tabs").children) b.className = b.dataset.tab === tab ? "primary" : "";
+  for (const id of ["products", "cats", "revs"]) $("#" + id).hidden = id !== tab;
+}
+$("#tabs").onclick = (e) => e.target.dataset.tab && show(e.target.dataset.tab);
+async function act(url, body, done) {
+  try { await api(url, body); await load(); $("#msg").textContent = done; }
+  catch (err) { $("#msg").textContent = err.message; }
+}
+async function loadInbox() {
+  const pending = await api("/api/pending-reviews");
+  $("#tabs").children[2].textContent = `Reviews (${pending.length} waiting)`;
+  $("#pending").replaceChildren(...(pending.length ? pending.map((r) => el("li", {},
+    el("div", {}, el("strong", { textContent: `${r.name} · ${r.rating}/5 · ${r.sku}` }), el("br"), el("small", { textContent: r.text }), el("br"), ...(r.photos ?? []).map((f) => el("a", { href: "/review-photo/" + f, target: "_blank" }, el("img", { src: "/review-photo/" + f, alt: "Customer photo" })))),
+    el("button", { textContent: "Approve", onclick: (e) => { e.target.disabled = true; $("#msg").textContent = "Publishing…"; act("/api/review-approve", { id: r.id }, "Review approved and published."); } }),
+    el("button", { textContent: "Reject", onclick: () => confirm("Reject this review?") && act("/api/review-reject", { id: r.id }, "Review rejected.") }))) : [el("li", { textContent: "Nothing waiting." })]));
+}
+show("products");
+setInterval(() => loadInbox().catch(() => {}), 20000);
+$("#cform").onreset = (e) => { e.target.elements.id.value = ""; };
+$("#cform").onsubmit = async (e) => {
+  e.preventDefault();
+  try { await api("/api/category-save", Object.fromEntries(new FormData(e.target))); e.target.reset(); await load(); $("#msg").textContent = "Category saved. Press Publish to update the website."; }
+  catch (err) { $("#msg").textContent = err.message; }
+  scrollTo(0, 0);
+};
+$("#rform").onsubmit = async (e) => {
+  e.preventDefault();
+  try { await api("/api/review-add", Object.fromEntries(new FormData(e.target))); e.target.reset(); await load(); $("#msg").textContent = "Review added. Press Publish to update the website."; }
+  catch (err) { $("#msg").textContent = err.message; }
+  scrollTo(0, 0);
+};
+
+function render() {
+  const q = $("#find").value.toLowerCase();
+  $("#list").replaceChildren(...products.filter((p) => (p.name + " " + p.sku).toLowerCase().includes(q)).map((p) =>
+    el("li", {},
+      el("img", { src: "/img/" + p.images[0], alt: "" }),
+      el("div", {}, el("strong", { textContent: p.name }), el("br"), el("small", { textContent: `${p.sku} · ${p.category} · Rs. ${p.price.toLocaleString("en-US")}` })),
+      el("button", { textContent: "Edit", onclick: () => open(p) }),
+      el("button", { textContent: "Delete", onclick: () => remove(p) }))));
+}
+
+const colour = (f) => {
+  const box = el("div", {},
+    el("input", { type: "color", value: f.hex, ariaLabel: "Colour" }),
+    el("input", { type: "text", value: f.name, placeholder: "Colour name", ariaLabel: "Colour name", maxLength: 30, required: true }));
+  box.append(el("button", { type: "button", textContent: "Remove", onclick: () => box.remove() }));
+  box.style.cssText = "display:flex;gap:8px;margin-bottom:8px";
+  return box;
+};
+function drawPhotos() {
+  $("#photos").replaceChildren(...photos.map((src, i) =>
+    el("figure", {},
+      el("img", { src: src.startsWith("data:") ? src : "/img/" + src, alt: "Photo " + (i + 1) }),
+      i ? el("button", { type: "button", textContent: "Make main", onclick: () => { photos.unshift(...photos.splice(i, 1)); drawPhotos(); } }) : "Main",
+      el("button", { type: "button", textContent: "Remove", onclick: () => { photos.splice(i, 1); drawPhotos(); } }))));
+}
+
+function open(p) {
+  const f = $("#form"); f.reset(); original = p?.sku ?? null; photos = [...(p?.images ?? [])];
+  $("#title").textContent = p ? "Edit chair" : "Add chair"; $("#error").textContent = "";
+  for (const k of ["name", "sku", "category", "price", "material", "size", "maxWeightKg", "hours", "lead"]) if (p) f.elements[k].value = p[k];
+  if (!p) f.elements.lead.value = "2–3 weeks, made to order";
+  f.elements.description.value = p?.description ?? "";
+  f.elements.features.value = p?.features.join(", ") ?? "";
+  f.elements.sample.checked = p?.sample ?? false;
+  $("#colours").replaceChildren(...(p?.finishes ?? [{ name: "Black", hex: "#202224" }]).map(colour));
+  drawPhotos(); $("#editor").showModal();
+}
+
+// Shrink photos in the browser. Falls back to JPEG where WebP cannot be written.
+async function shrink(file) {
+  const img = await createImageBitmap(file);
+  const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+  const c = el("canvas", { width: Math.round(img.width * scale), height: Math.round(img.height * scale) });
+  const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+  const webp = c.toDataURL("image/webp", 0.8);
+  return webp.startsWith("data:image/webp") ? webp : c.toDataURL("image/jpeg", 0.82);
+}
+
+$("#files").onchange = async (e) => {
+  $("#error").textContent = "";
+  for (const file of e.target.files) {
+    try { photos.push(await shrink(file)); } catch { $("#error").textContent = `${file.name} could not be read. Use JPG, PNG or WebP.`; }
+  }
+  e.target.value = ""; drawPhotos();
+};
+$("#form").onsubmit = async (e) => {
+  e.preventDefault(); $("#save").disabled = true;
+  const f = e.target, body = Object.fromEntries(new FormData(f));
+  Object.assign(body, { original, images: photos, sample: f.elements.sample.checked, finishes: [...$("#colours").children].map((c) => ({ hex: c.children[0].value, name: c.children[1].value })) });
+  try { await api("/api/save", body); $("#editor").close(); await load(); $("#msg").textContent = "Saved. Press Publish to update the website."; }
+  catch (err) { $("#error").textContent = err.message; }
+  $("#save").disabled = false;
+};
+async function remove(p) {
+  if (!confirm(`Delete ${p.name}?`)) return;
+  try { await api("/api/delete", { sku: p.sku }); await load(); $("#msg").textContent = "Deleted. Press Publish to update the website."; }
+  catch (err) { $("#msg").textContent = err.message; }
+}
+$("#publish").onclick = async () => {
+  $("#publish").disabled = true; $("#msg").textContent = "Publishing…";
+  try { await api("/api/publish", {}); $("#msg").textContent = "Published. Refresh the website."; }
+  catch (err) { $("#msg").textContent = err.message; }
+  $("#publish").disabled = false;
+};
+$("#add").onclick = () => open(null);
+$("#cancel").onclick = () => $("#editor").close();
+$("#addColour").onclick = () => $("#colours").children.length < 6 && $("#colours").append(colour({ name: "", hex: "#888888" }));
+$("#find").oninput = render;
+load();
+</script>
+</body>
+</html>
