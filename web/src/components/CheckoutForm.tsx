@@ -59,7 +59,7 @@ export function CheckoutForm() {
           <p className="text-xs text-muted">Bank details are shared after the order is confirmed.</p>
         </fieldset>
         {error && <p role="alert" className="text-sm text-[#b3261e]">{error}</p>}
-        <button disabled={busy} className="btn btn-ink h-12 disabled:opacity-50">{busy ? "Placing order…" : "Place order"}</button>
+        <button disabled={busy} className="btn btn-ink disabled:opacity-50">{busy ? "Placing order…" : "Place order"}</button>
       </form>
       <div className="h-fit border border-line bg-surface p-6 lg:sticky lg:top-16">
         <h2 className="font-serif text-xl">Order summary</h2>

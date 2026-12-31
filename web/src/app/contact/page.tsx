@@ -1,5 +1,6 @@
 import { BulkForm } from "@/components/BulkForm";
 import { WaButton } from "@/components/WaButton";
+import { PageHead } from "@/components/PageHead";
 import { SITE } from "@/lib/config";
 import { pageMeta } from "@/lib/seo";
 
@@ -7,10 +8,11 @@ export const metadata = pageMeta("Contact and Bulk Chair Quotes", "Message Comfu
 
 export default function Contact() {
   return (
-    <div className="wrap grid gap-10 pt-10 lg:grid-cols-2">
+    <>
+    <PageHead title="Contact us" intro="Message us on WhatsApp, or ask for a bulk quote below." image="/img/chair-3.webp" />
+    <div className="wrap grid gap-10 pt-12 lg:grid-cols-2">
       <div>
-        <h1 className="font-serif text-4xl">Contact us</h1>
-        <p className="mt-4 text-muted">Sample contact details for this preview.</p>
+        <p className="text-muted">Sample contact details for this preview.</p>
         <p className="mt-2">{SITE.phone}<br />{SITE.email}</p>
         <WaButton message="Assalam o Alaikum, I have a question about Comfura chairs." label="Chat on WhatsApp" className="mt-5" />
       </div>
@@ -19,5 +21,6 @@ export default function Contact() {
         <BulkForm />
       </section>
     </div>
+    </>
   );
 }

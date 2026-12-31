@@ -30,13 +30,20 @@
 @layer components {
   .wrap { max-width: 1320px; margin-inline: auto; padding-inline: 20px; }
   @media (min-width: 1024px) { .wrap { padding-inline: 32px; } }
-  .btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border-radius: 2px; padding-inline: 20px; font-size: 14px; font-weight: 500; transition: all 0.5s var(--ease-arch); }
+  /* One shape and one hover motion for every button. .press gives the same to icon buttons and chips. */
+  .btn, .press { border-radius: 9999px; transition: all 0.5s var(--ease-arch); }
+  .btn:hover, .press:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgb(20 22 25 / 0.4); }
+  .btn:active, .press:active { transform: none; }
+  .btn:disabled { transform: none; box-shadow: none; }
+  .btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px; padding-inline: 24px; font-size: 14px; font-weight: 500; }
   .btn-ink { background: var(--ink); color: var(--bg); }
   .btn-ink:hover { background: var(--accent); }
   .btn-line { border: 1px solid var(--line); background: var(--surface); }
-  .btn-line:hover { border-color: var(--ink); }
+  .btn-line:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .btn-outline { border: 1px solid var(--ink); }
+  .btn-outline:hover, .btn-outline[aria-pressed="true"] { background: var(--ink); color: #fff; }
   .btn-wa { background: var(--wab); color: #fff; }
-  .btn-wa:hover { background: var(--wabh); transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgb(29 170 97 / 0.6); }
+  .btn-wa:hover { background: var(--wabh); box-shadow: 0 10px 24px -8px rgb(29 170 97 / 0.6); }
   .btn-wa:hover svg { animation: wiggle 0.7s ease-in-out; }
   .field { width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); padding-inline: 12px; font-size: 16px; transition: border-color 0.3s; }
   .field:focus { border-color: var(--ink); }

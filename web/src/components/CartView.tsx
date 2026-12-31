@@ -27,9 +27,9 @@ export function CartView() {
               )}
               <div className="mt-3 flex flex-wrap items-center gap-4">
                 <div className="flex">
-                  <button onClick={() => setQty(sku, colour, qty - 1)} aria-label={`One less ${p.name}`} className="btn-line inline-flex h-11 w-10 items-center justify-center"><Minus size={14} /></button>
+                  <button onClick={() => setQty(sku, colour, qty - 1)} aria-label={`One less ${p.name}`} className="press btn-line inline-flex h-11 w-10 items-center justify-center"><Minus size={14} /></button>
                   <span className="inline-flex h-11 w-12 items-center justify-center border-y border-line bg-surface tabular-nums">{qty}</span>
-                  <button onClick={() => setQty(sku, colour, qty + 1)} aria-label={`One more ${p.name}`} className="btn-line inline-flex h-11 w-10 items-center justify-center"><Plus size={14} /></button>
+                  <button onClick={() => setQty(sku, colour, qty + 1)} aria-label={`One more ${p.name}`} className="press btn-line inline-flex h-11 w-10 items-center justify-center"><Plus size={14} /></button>
                 </div>
                 <button onClick={() => removeItem(sku, colour)} className="min-h-11 text-sm text-muted underline hover:text-ink">Remove</button>
                 <span className="ml-auto font-semibold tabular-nums">{rs(qty * p.price)}</span>

@@ -51,7 +51,7 @@ export function Header() {
           <Link href="/" className="font-serif text-[30px] leading-none sm:text-[36px]">{SITE.name}</Link>
           <div className="flex items-center justify-end gap-5 text-sm">
             <div className="hidden text-right leading-tight lg:block"><div className="text-xs text-muted">Sales (sample)</div><div className="font-medium tabular-nums">{SITE.phone}</div></div>
-            <a href={waLink("Assalam o Alaikum, I'd like to ask about Comfura chairs.")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us" className="btn btn-wa hidden sm:inline-flex sm:!px-4">
+            <a href={waLink("Assalam o Alaikum, I'd like to ask about Comfura chairs.")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us" className="btn btn-wa hidden sm:inline-flex">
               <WaIcon /><span>WhatsApp us</span>
             </a>
             <Link href="/cart/" aria-label={`Cart, ${count} items`} className="relative -mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center">

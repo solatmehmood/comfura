@@ -104,7 +104,7 @@ export function ReviewForm({ sku, chairs }: { sku?: string; chairs: { sku: strin
             </div>
             <p className="col-span-2 text-xs text-muted">We check each review before it appears on the website.</p>
             <p role="alert" className="text-sm text-[#b3261e] empty:hidden col-span-2">{status}</p>
-            <button disabled={busy} className="btn btn-ink col-span-2 h-12 disabled:opacity-50">{busy ? "Sending…" : "Submit review"}</button>
+            <button disabled={busy} className="btn btn-ink col-span-2 disabled:opacity-50">{busy ? "Sending…" : "Submit review"}</button>
           </form>
         )}
       </dialog>

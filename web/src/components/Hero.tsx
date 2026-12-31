@@ -36,15 +36,15 @@ export function Hero() {
             )}
           </Link>
         ))}
-        <button onClick={() => go(-1)} aria-label="Previous slide" className="absolute left-3 top-1/2 z-[3] hidden h-11 w-11 -translate-y-1/2 bg-surface/80 text-2xl opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100 sm:block">‹</button>
-        <button onClick={() => go(1)} aria-label="Next slide" className="absolute right-3 top-1/2 z-[3] hidden h-11 w-11 -translate-y-1/2 bg-surface/80 text-2xl opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100 sm:block">›</button>
+        <button onClick={() => go(-1)} aria-label="Previous slide" className="absolute left-3 top-1/2 z-[3] hidden h-11 w-11 -translate-y-1/2 rounded-full bg-surface/80 text-2xl opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100 sm:block">‹</button>
+        <button onClick={() => go(1)} aria-label="Next slide" className="absolute right-3 top-1/2 z-[3] hidden h-11 w-11 -translate-y-1/2 rounded-full bg-surface/80 text-2xl opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100 sm:block">›</button>
       </div>
       <div className="px-5 pt-5 text-center sm:pointer-events-none sm:absolute sm:inset-0 sm:z-[2] sm:flex sm:items-center sm:px-16 sm:pt-0 sm:text-left">
         <div className="mx-auto w-full max-w-[1320px]">
           <div key={s.id} className={`${seen.length > 1 ? "animate-[rise_.9s_var(--ease-arch)]" : ""} sm:pointer-events-auto sm:max-w-[360px] sm:bg-bg/92 sm:p-6 lg:max-w-[440px] lg:p-8`}>
             <p className="text-sm text-muted">{s.label}</p>
             {i === 0 ? <h1 className={TITLE}>{s.title}</h1> : <p className={TITLE}>{s.title}</p>}
-            <Link href={CATEGORIES.some((c) => c.id === s.id) ? `/shop/${s.id}/` : "/shop/"} className="btn mt-5 bg-ink text-white hover:bg-accent">Shop now</Link>
+            <Link href={CATEGORIES.some((c) => c.id === s.id) ? `/shop/${s.id}/` : "/shop/"} className="btn btn-ink mt-5">Shop now</Link>
           </div>
         </div>
       </div>

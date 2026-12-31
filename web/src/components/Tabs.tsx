@@ -17,7 +17,7 @@ export function Tabs() {
         </div>
       </div>
       <div key={t} className="animate-[rise_.6s_var(--ease-arch)]"><ProductGrid products={TABS[t].items} /></div>
-      <div className="mt-12 text-center"><Link href="/shop/" className="btn border border-ink px-8 hover:bg-ink hover:text-white">View all chairs</Link></div>
+      <div className="mt-12 text-center"><Link href="/shop/" className="btn btn-outline">View all chairs</Link></div>
     </section>
   );
 }
