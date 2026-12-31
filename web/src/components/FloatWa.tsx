@@ -8,7 +8,7 @@ import { WaIcon } from "./WaButton";
 export function FloatWa() {
   const path = usePathname();
   const onProduct = path.startsWith("/product/"); // the sticky order bar replaces it on small screens
-  const noTip = path.startsWith("/bulk-orders"); // the tip would cover the quote form there
+  const noTip = onProduct || path.startsWith("/bulk-orders"); // the tip would cover the order details or the quote form
   const [tip, setTip] = useState(false);
   const [top, setTop] = useState(false);
   useEffect(() => {

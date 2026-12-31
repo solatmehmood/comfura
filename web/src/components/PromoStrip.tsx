@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-const LINES = ["Every chair made to order", "Order on WhatsApp", "Bulk quotes for offices"];
+const LINES = ["Cash on delivery", "Order on WhatsApp", "Bulk quotes for offices"];
 
 export function PromoStrip() {
   const [k, setK] = useState(0);

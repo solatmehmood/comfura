@@ -2,6 +2,7 @@ import { Reviews } from "@/components/Reviews";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProductBuy } from "@/components/ProductBuy";
+import { TrustStrip } from "@/components/TrustStrip";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/Gallery";
 import { JsonLd } from "@/components/JsonLd";
@@ -36,12 +37,13 @@ export default async function ProductPage({ params }: Props) {
       <div className="grid gap-6 pt-6 lg:grid-cols-12 lg:gap-14">
         <div className="min-w-0 lg:col-span-7"><Gallery name={p.name} images={p.images.map((_, i) => imageOf(p, i))} /></div>
         <div className="lg:col-span-5">
-          <div className="flex justify-between gap-3 text-xs tracking-[0.12em] text-muted"><span>{p.sku}</span><span className="tracking-normal">◦ Made to order{p.sample && " · sample"}</span></div>
+          <div className="flex justify-between gap-3 text-xs tracking-[0.12em] text-muted"><span>{p.sku}</span>{p.sample && <span className="tracking-normal">Sample</span>}</div>
           <h1 className="mt-3 font-serif text-[clamp(30px,3.8vw,46px)] leading-[1.08] [text-wrap:balance]">{p.name}</h1>
           <p className="mt-2 text-[15px] text-muted">{p.material}</p>
           <p className="mt-6 text-[28px] font-semibold tracking-tight tabular-nums">{rs(p.price)}</p>
           {p.description && <p className="mt-5 whitespace-pre-line text-[15px] text-muted">{p.description}</p>}
           <ProductBuy key={p.sku} p={p} />
+          <TrustStrip className="mt-6 sm:!grid-cols-1 sm:!gap-4" />
           <div className="mt-6 border-t border-line">
             <h2 className="pb-3 pt-6 font-serif text-[22px]">Specification</h2>
             <dl>{specs.map(([k, v]) => <div key={k} className="grid gap-x-6 gap-y-0.5 border-b border-line py-3.5 sm:grid-cols-[150px_minmax(0,1fr)]"><dt className="text-[13px] text-muted">{k}</dt><dd className="text-[15px] tabular-nums">{v}</dd></div>)}</dl>
