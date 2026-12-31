@@ -738,7 +738,7 @@ function open(p) {
   $("#title").textContent = p ? "Edit chair" : "Add chair"; $("#error").textContent = "";
   f.elements.category.replaceChildren(...categories.map((c) => el("option", { value: c.id, textContent: c.name })));
   for (const k of ["name", "sku", "category", "price", "material", "size", "maxWeightKg", "hours", "lead"]) if (p) f.elements[k].value = p[k];
-  if (!p) f.elements.lead.value = "2–3 weeks, made to order";
+  if (!p) f.elements.lead.value = "3–5 days";
   f.elements.description.value = p?.description ?? "";
   f.elements.features.value = p?.features.join(", ") ?? "";
   f.elements.sample.checked = p?.sample ?? false;

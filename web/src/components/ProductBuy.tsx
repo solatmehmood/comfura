@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { AddToCart } from "./AddToCart";
 import { QuoteModal } from "./QuoteModal";
 import { WaButton } from "./WaButton";
 import { orderMessage, rs } from "@/lib/format";
@@ -24,13 +23,12 @@ export function ProductBuy({ p }: { p: Product }) {
         </fieldset>
       )}
       <div className="mt-7 grid gap-3">
-        <AddToCart sku={p.sku} colour={colour} name={p.name} className="btn btn-ink w-full" />
         <WaButton message={message} label="Order on WhatsApp" className="w-full" />
         <QuoteModal product={`${p.name} (${p.sku})`} />
       </div>
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-surface px-4 py-3 lg:hidden">
         <p className="min-w-0 flex-1 text-sm"><span className="block truncate">{p.name}</span><span className="font-semibold tabular-nums">{rs(p.price)}</span></p>
-        <AddToCart sku={p.sku} colour={colour} name={p.name} className="btn btn-ink" />
+        <WaButton message={message} label="Order" />
       </div>
     </>
   );

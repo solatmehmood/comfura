@@ -18,7 +18,7 @@ export const generateStaticParams = () => PRODUCTS.map((p) => ({ slug: p.slug })
 
 export async function generateMetadata({ params }: Props) {
   const p = getProduct((await params).slug);
-  return p ? pageMeta(`${p.name} Price in Pakistan`, `${p.name}: ${rs(p.price)}. ${short(p.summary)} Order online or on WhatsApp.`, `/product/${p.slug}/`) : {};
+  return p ? pageMeta(`${p.name} Price in Pakistan`, `${p.name}: ${rs(p.price)}. ${short(p.summary)} Order on WhatsApp.`, `/product/${p.slug}/`) : {};
 }
 
 export default async function ProductPage({ params }: Props) {

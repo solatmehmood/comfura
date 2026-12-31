@@ -2,7 +2,6 @@ import Link from "next/link";
 import { imageOf, type Product } from "@/lib/products";
 import { orderMessage, rs, waLink } from "@/lib/format";
 import { WaIcon } from "./WaButton";
-import { AddToCart } from "./AddToCart";
 
 export function ProductCard({ p, eager = false }: { p: Product; eager?: boolean }) {
   const href = `/product/${p.slug}/`;
@@ -20,7 +19,6 @@ export function ProductCard({ p, eager = false }: { p: Product; eager?: boolean 
         </div>
         <div className="absolute inset-x-3 bottom-3 hidden gap-2 transition-all duration-500 ease-arch group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 sm:flex sm:translate-y-2 sm:opacity-0">
           <Link href={href} className="press flex h-10 flex-1 items-center justify-center bg-surface text-[13px] font-medium hover:bg-ink hover:text-white">Quick view</Link>
-          <AddToCart sku={p.sku} colour={p.finishes[0]?.name ?? ""} name={p.name} icon className="press inline-flex h-10 w-10 items-center justify-center bg-ink text-white hover:bg-accent" />
           <a href={waLink(orderMessage(p))} target="_blank" rel="noopener noreferrer" aria-label={`Order ${p.name} on WhatsApp`} className="press btn-wa inline-flex h-10 w-10 items-center justify-center"><WaIcon /></a>
         </div>
       </div>
@@ -36,8 +34,7 @@ export function ProductCard({ p, eager = false }: { p: Product; eager?: boolean 
         <p className="mt-0.5 text-[12.5px] text-muted">{p.material}, made to order</p>
         <div className="mt-auto pt-3">
           <div className="flex gap-2 sm:hidden">
-            <AddToCart sku={p.sku} colour={p.finishes[0]?.name ?? ""} name={p.name} className="btn btn-ink flex-1 whitespace-nowrap !gap-1.5 !px-2 !text-[13px] [&>svg]:hidden" />
-            <a href={waLink(orderMessage(p))} target="_blank" rel="noopener noreferrer" aria-label={`Order ${p.name} on WhatsApp`} className="press btn-wa flex h-12 w-12 shrink-0 items-center justify-center"><WaIcon /></a>
+            <a href={waLink(orderMessage(p))} target="_blank" rel="noopener noreferrer" aria-label={`Order ${p.name} on WhatsApp`} className="btn btn-wa flex-1 whitespace-nowrap !gap-1.5 !px-2 !text-[13px]"><WaIcon />Order</a>
           </div>
         </div>
       </div>

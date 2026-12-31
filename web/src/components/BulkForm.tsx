@@ -12,13 +12,13 @@ export function BulkForm({ product }: { product?: string }) {
     <label className="block text-sm">{label}<input name={name} className="field mt-1" {...props} /></label>
   );
   return (
-    <form onSubmit={send} className="grid gap-4">
+    <form onSubmit={send} className="grid gap-4 sm:grid-cols-2">
       {input("Your name", "name", { required: true, autoComplete: "name" })}
       {input("Company (optional)", "company", { autoComplete: "organization" })}
       {input("Number of chairs", "qty", { type: "number", min: 1, defaultValue: 10, required: true })}
       {input("Delivery city", "city", { required: true })}
-      <label className="block text-sm">Notes (optional)<textarea name="notes" rows={3} className="field mt-1 h-auto py-2" /></label>
-      <button className="btn btn-wa">Send on WhatsApp</button>
+      <label className="block text-sm sm:col-span-2">Notes (optional)<textarea name="notes" rows={3} className="field mt-1 h-auto py-2" /></label>
+      <button className="btn btn-ink sm:col-span-2">Send on WhatsApp</button>
     </form>
   );
 }
