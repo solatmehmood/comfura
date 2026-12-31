@@ -8,7 +8,7 @@ import { rs, waLink } from "@/lib/format";
 import { SITE } from "@/lib/config";
 import { WaIcon } from "./WaButton";
 
-const NAV = [["/", "Home"], ...CATEGORIES.map((c) => [`/shop/${c.id}/`, c.name]), ["/shop/", "Shop all"], ["/bulk-orders/", "Bulk orders"], ["/about/", "About"], ["/contact/", "Contact"]];
+const NAV = [["/shop/", "Shop all"], ...CATEGORIES.map((c) => [`/shop/${c.id}/`, c.name]), ["/bulk-orders/", "Bulk orders"], ["/about/", "About"], ["/contact/", "Contact"]];
 const BIG = [["/", "Home"], ["/shop/", "Shop all"], ["/bulk-orders/", "Bulk orders"], ["/about/", "About"], ["/contact/", "Contact"]];
 const POPULAR = ["Mesh", "Executive", "Study", "Visitor", "Leatherette"];
 
@@ -35,41 +35,33 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line bg-surface md:-top-[73px]">
-        <div className="wrap grid h-[72px] grid-cols-[1fr_auto_1fr] items-center gap-4">
-          <div className="flex items-center">
-            <button onClick={() => setSearch(true)} className="hidden h-10 w-[240px] items-center gap-2 border-b border-line text-left transition-colors duration-500 hover:border-accent md:flex">
-              <Search size={16} strokeWidth={1.6} className="text-muted" /><span className="text-[15px] text-muted">Search chairs</span>
-            </button>
-            <div className="-ml-2 flex md:hidden">
-              <button onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu} className="icon-btn inline-flex h-11 w-11 items-center justify-center"><Menu size={22} strokeWidth={1.5} /></button>
-              <button onClick={() => setSearch(true)} aria-label="Search" className="icon-btn inline-flex h-11 w-11 items-center justify-center"><Search size={20} strokeWidth={1.5} /></button>
-            </div>
-          </div>
-          <Link href="/" className="font-serif text-[30px] leading-none sm:text-[36px]">{SITE.name}</Link>
-          <div className="flex items-center justify-end gap-5 text-sm">
-            {SITE.phone && <div className="hidden text-right leading-tight lg:block"><div className="text-xs text-muted">Sales</div><div className="font-medium tabular-nums">{SITE.phone}</div></div>}
+      <header className="sticky top-0 z-40 border-b border-line bg-surface">
+        <div className="wrap flex h-[72px] items-center gap-3 lg:gap-6">
+          <button onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu} className="icon-btn -ml-2 inline-flex h-11 w-11 shrink-0 items-center justify-center lg:hidden"><Menu size={22} strokeWidth={1.5} /></button>
+          <Link href="/" className="font-serif text-[28px] leading-none xl:text-[32px]">{SITE.name}</Link>
+          <nav aria-label="Main" className="hidden min-w-0 flex-1 justify-center lg:flex">
+            <ul className="flex gap-4 text-[13px] xl:gap-7 xl:text-sm">
+              {NAV.map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} aria-current={path === href ? "page" : undefined} className={`group/nav relative flex h-[72px] items-center whitespace-nowrap transition-colors duration-300 ${path === href ? "font-medium text-accent" : "text-[#4a4945] hover:text-ink"}`}>
+                    {label}
+                    <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-center bg-accent transition-transform duration-500 ease-arch ${path === href ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100"}`} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-0 lg:gap-2">
+            <button onClick={() => setSearch(true)} aria-label="Search" className="icon-btn inline-flex h-11 w-11 items-center justify-center"><Search size={20} strokeWidth={1.5} /></button>
             <a href={waLink("Assalam o Alaikum, I'd like to ask about Comfura chairs.")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us" className="btn btn-wa !px-4">
-              <WaIcon /><span className="hidden sm:inline">WhatsApp us</span>
+              <WaIcon /><span className="hidden sm:inline lg:hidden xl:inline">WhatsApp us</span>
             </a>
           </div>
         </div>
-        <nav aria-label="Main" className="hidden border-t border-line md:block">
-          <ul className="wrap flex flex-wrap justify-center gap-x-5 text-sm lg:gap-8">
-            {NAV.map(([href, label]) => (
-              <li key={href}>
-                <Link href={href} aria-current={path === href ? "page" : undefined} className={`group/nav relative flex h-11 items-center whitespace-nowrap transition-colors duration-300 ${path === href ? "font-medium text-accent" : "text-[#4a4945] hover:text-ink"}`}>
-                  {label}
-                  <span className={`absolute inset-x-0 bottom-[7px] h-[1.5px] origin-center bg-accent transition-transform duration-500 ease-arch ${path === href ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100"}`} />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </header>
 
       {/* Mobile menu */}
-      <div className={`fixed inset-0 z-50 md:hidden ${menu ? "" : "pointer-events-none"}`} inert={!menu}>
+      <div className={`fixed inset-0 z-50 lg:hidden ${menu ? "" : "pointer-events-none"}`} inert={!menu}>
         <div onClick={close} className={`absolute inset-0 bg-ink/40 transition-opacity duration-500 ${menu ? "opacity-100" : "opacity-0"}`} />
         <div role="dialog" aria-modal="true" aria-label="Menu" className={`absolute inset-y-0 left-0 flex w-[88%] max-w-[380px] flex-col bg-bg transition-transform duration-700 ease-arch ${menu ? "translate-x-0" : "-translate-x-full"}`}>
           <div className="flex h-[72px] shrink-0 items-center justify-between px-6">

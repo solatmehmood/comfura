@@ -38,7 +38,7 @@ export function Catalog({ products }: { products: Product[] }) {
 
   return (
     <>
-      <div className="sticky mt-8 top-[72px] z-30 border-b border-line bg-bg md:top-[44px]">
+      <div className="sticky mt-8 top-[72px] z-30 border-b border-line bg-bg">
         <div className="wrap flex h-14 items-center gap-4">
           {!few && <button onClick={() => setDrawer(true)} className="inline-flex h-11 shrink-0 items-center gap-2 text-sm font-medium transition-colors hover:text-accent">
             <SlidersHorizontal size={16} strokeWidth={1.6} />Filter{pills.length > 0 && <span className="inline-flex h-5 min-w-5 items-center justify-center bg-ink px-1.5 text-[11px] text-white">{pills.length}</span>}

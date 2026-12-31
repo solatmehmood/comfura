@@ -78,14 +78,14 @@ export function OfficeQuote() {
         </section>
       )}
 
-      <div id="order" className="mt-16 grid scroll-mt-16 grid-cols-[minmax(0,1fr)] gap-10 lg:mt-24 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div id="order" className="mt-16 grid scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-10 lg:mt-24 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div>
           <div className="flex items-end justify-between gap-4">
             <h2 className="font-serif text-[30px] font-medium leading-none sm:text-[40px]">Build your order</h2>
             {count > 0 && <button type="button" onClick={() => setQty({})} className="min-h-11 text-sm text-muted underline underline-offset-4 hover:text-ink">Clear all</button>}
           </div>
           {/* One category at a time, so the page stays short however many there are. */}
-          <div role="group" aria-label="Chair category" className="noscroll sticky top-[72px] z-20 mt-6 mb-3 flex gap-7 overflow-x-auto border-b border-line bg-bg md:top-[44px]">
+          <div role="group" aria-label="Chair category" className="noscroll sticky top-[72px] z-20 mt-6 mb-3 flex gap-7 overflow-x-auto border-b border-line bg-bg">
             {groups.map((c) => {
               const on = c.id === current?.id;
               const n = chosen.filter((p) => p.category === c.id).reduce((sum, p) => sum + qty[p.sku], 0);
@@ -129,7 +129,7 @@ export function OfficeQuote() {
           ))}
         </div>
 
-        <form ref={quote} onSubmit={send} id="quote" aria-labelledby="quote-title" className="h-fit scroll-mt-20 overflow-hidden rounded-xl border border-line bg-surface shadow-[0_24px_48px_-32px_rgb(20_22_25/0.35)] lg:sticky lg:top-16 lg:max-h-[calc(100dvh-80px)] lg:overflow-y-auto">
+        <form ref={quote} onSubmit={send} id="quote" aria-labelledby="quote-title" className="h-fit scroll-mt-24 overflow-hidden rounded-xl border border-line bg-surface shadow-[0_24px_48px_-32px_rgb(20_22_25/0.35)] lg:sticky lg:top-[88px] lg:max-h-[calc(100dvh-104px)] lg:overflow-y-auto">
           <div aria-live="polite" className="bg-ink px-6 py-5 text-white">
             <h2 id="quote-title" className="text-sm text-white/70">Your quote</h2>
             <p className="mt-1 font-serif text-[34px] leading-tight tabular-nums">{rs(total)}</p>

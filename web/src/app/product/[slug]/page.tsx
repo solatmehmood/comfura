@@ -48,7 +48,7 @@ export default async function ProductPage({ params }: Props) {
       <div className="grid gap-6 pt-5 lg:grid-cols-12 lg:items-start lg:gap-10">
         <div className="min-w-0 lg:col-span-7"><Gallery name={p.name} images={p.images.map((_, i) => imageOf(p, i))} /></div>
         {/* The buying card stays in view while the photos scroll past. */}
-        <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:sticky lg:top-[60px] lg:col-span-5">
+        <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:sticky lg:top-[88px] lg:col-span-5">
           {p.badge && <span className={`mb-3 inline-block rounded-full px-3 py-1 text-xs font-medium text-white ${p.badge === "Sale" ? "bg-accent" : "bg-ink"}`}>{p.badge}</span>}
           <h1 className="font-serif text-[clamp(28px,3vw,38px)] leading-[1.12] [text-wrap:balance]">{p.name}</h1>
           <p className="mt-3 flex flex-wrap items-baseline gap-x-3 text-[28px] font-semibold tracking-tight tabular-nums">{rs(p.price)}
