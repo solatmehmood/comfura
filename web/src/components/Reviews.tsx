@@ -13,7 +13,7 @@ export function Reviews({ sku }: { sku?: string }) {
       {list.length ? (
         <ul className="mt-7 grid gap-3 md:grid-cols-3">
           {list.map((r) => (
-            <li key={r.id} className="border border-line bg-surface p-5">
+            <li key={r.id} className="rounded-2xl border border-line bg-surface p-5">
               <p className="text-accent" aria-label={`${r.rating} out of 5`}>{"★".repeat(r.rating)}<span className="text-line">{"★".repeat(5 - r.rating)}</span></p>
               <p className="mt-2 text-[15px]">{r.text}</p>
               {r.photos && (
