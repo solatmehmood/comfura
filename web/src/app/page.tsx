@@ -26,7 +26,7 @@ export default function Home() {
             <li key={c.id}><Link href={`/shop/${c.id}/`} className="group block">
               <div className="lift relative aspect-square overflow-hidden bg-art">
                 <img src={imageOf(byCategory(c.id)[0])} alt={`${c.name} chairs`} width={720} height={900} loading="lazy" className="h-full w-full object-cover transition-all duration-700 ease-arch group-hover:scale-[1.08]" />
-                <span className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/[.06]" />
+                <span className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-accent/[.06]" />
               </div>
               <div className="mt-3 flex items-center gap-1.5 text-[15px] transition-colors duration-300 group-hover:text-accent">{c.name}
                 <ArrowRight size={14} className="-translate-x-2 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100" />

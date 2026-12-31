@@ -32,7 +32,7 @@ export function Catalog({ products }: { products: Product[] }) {
   }, [drawer]);
 
   const chip = (on: boolean, label: string, click: () => void) => (
-    <button key={label} onClick={click} aria-pressed={on} className={`press h-11 border px-5 text-sm ${on ? "border-ink bg-ink text-white" : "border-line bg-surface hover:border-ink"}`}>{label}</button>
+    <button key={label} onClick={click} aria-pressed={on} className="press btn-line h-11 px-5 text-sm">{label}</button>
   );
 
   return (
@@ -43,7 +43,7 @@ export function Catalog({ products }: { products: Product[] }) {
             <SlidersHorizontal size={16} strokeWidth={1.6} />Filter{pills.length > 0 && <span className="inline-flex h-5 min-w-5 items-center justify-center bg-ink px-1.5 text-[11px] text-white">{pills.length}</span>}
           </button>}
           <div className="noscroll hidden min-w-0 items-center gap-2 overflow-x-auto md:flex">
-            {pills.map(([l, remove]) => <button key={l} onClick={remove} className="press inline-flex h-8 items-center gap-1.5 whitespace-nowrap border border-line bg-surface pl-3 pr-2 text-[13px] hover:border-ink">{l}<X size={13} /></button>)}
+            {pills.map(([l, remove]) => <button key={l} onClick={remove} className="press btn-line inline-flex h-8 items-center gap-1.5 whitespace-nowrap pl-3 pr-2 text-[13px]">{l}<X size={13} /></button>)}
           </div>
           <div className="ml-auto flex shrink-0 items-center gap-5">
             <span role="status" className="text-[13px] text-muted">{list.length} {list.length === 1 ? "chair" : "chairs"}</span>
@@ -73,7 +73,7 @@ export function Catalog({ products }: { products: Product[] }) {
         <aside role="dialog" aria-modal="true" aria-label="Filters" className={`absolute left-0 top-0 flex h-full w-full max-w-[420px] flex-col bg-bg transition-transform duration-500 ease-arch ${drawer ? "translate-x-0" : "-translate-x-full"}`}>
           <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-6">
             <p className="font-serif text-[26px]">Filter</p>
-            <button onClick={() => setDrawer(false)} aria-label="Close filters" className="inline-flex h-11 w-11 items-center justify-center"><X size={18} /></button>
+            <button onClick={() => setDrawer(false)} aria-label="Close filters" className="icon-btn inline-flex h-11 w-11 items-center justify-center"><X size={18} /></button>
           </div>
           <div className="flex-1 space-y-9 overflow-y-auto px-6 py-7">
             <div><p className="mb-4 text-sm font-medium">Price</p><div className="flex flex-wrap gap-2">{BANDS.map(([l], i) => chip(band === i, l, () => setBand(band === i ? null : i)))}</div></div>

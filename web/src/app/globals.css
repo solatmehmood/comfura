@@ -30,21 +30,32 @@
 @layer components {
   .wrap { max-width: 1320px; margin-inline: auto; padding-inline: 20px; }
   @media (min-width: 1024px) { .wrap { padding-inline: 32px; } }
-  /* One shape and one hover motion for every button. .press gives the same to icon buttons and chips. */
-  .btn, .press { border-radius: 9999px; transition: all 0.5s var(--ease-arch); }
-  .btn:hover, .press:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgb(20 22 25 / 0.4); }
-  .btn:active, .press:active { transform: none; }
+  /* Recline buttons: one large corner like a chair back; hover tips them back, pressing sits them upright.
+     .press does the same for chips. */
+  .btn, .press { border-radius: 24px 8px 8px 8px; transition: all 0.5s ease-in-out; }
+  .btn:hover, .press:hover { transform: translateY(-2px) rotate(-1.5deg); box-shadow: 0 12px 22px -14px rgb(20 22 25 / 0.55); }
+  .btn:active, .press:active { transform: scale(0.98); box-shadow: none; transition-duration: 0.1s; }
   .btn:disabled { transform: none; box-shadow: none; }
   .btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px; padding-inline: 24px; font-size: 14px; font-weight: 500; }
+  /* Signature hover: a curve shaped like a chair back rises and fills the button. Accent everywhere, deeper green on WhatsApp. */
   .btn-ink { background: var(--ink); color: var(--bg); }
-  .btn-ink:hover { background: var(--accent); }
   .btn-line { border: 1px solid var(--line); background: var(--surface); }
-  .btn-line:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
   .btn-outline { border: 1px solid var(--ink); }
-  .btn-outline:hover, .btn-outline[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .btn-white { background: #fff; color: var(--ink); }
   .btn-wa { background: var(--wab); color: #fff; }
-  .btn-wa:hover { background: var(--wabh); box-shadow: 0 10px 24px -8px rgb(29 170 97 / 0.6); }
-  .btn-wa:hover svg { animation: wiggle 0.7s ease-in-out; }
+  .btn-ink, .btn-line, .btn-outline, .btn-white, .btn-wa { --fill: var(--accent); position: relative; overflow: hidden; isolation: isolate; }
+  .btn-wa { --fill: var(--wabh); }
+  :is(.btn-ink, .btn-line, .btn-outline, .btn-white, .btn-wa)::before { content: ""; position: absolute; z-index: -1; left: -15%; right: -15%; top: 105%; height: 230%; border-radius: 50% 50% 0 0 / 40% 40% 0 0; background: var(--fill); transition: top 0.75s ease-in-out; }
+  :is(.btn-ink, .btn-line, .btn-outline, .btn-white, .btn-wa):hover::before, :is(.btn-line, .btn-outline)[aria-pressed="true"]::before { top: -105%; }
+  .btn-ink:hover, .btn-white:hover { color: #fff; }
+  .btn-line:hover, .btn-outline:hover, .btn-line[aria-pressed="true"], .btn-outline[aria-pressed="true"] { border-color: var(--accent); color: #fff; }
+  /* Every few seconds the WhatsApp icon hops and settles, like someone sitting down. */
+  .btn-wa svg { animation: waSit 4s var(--ease-arch) 1.5s infinite; }
+  .btn-wa:disabled::before { display: none; }
+  .btn-wa:disabled svg { animation: none; }
+  /* Icon-only buttons: round, same fill on hover. */
+  .icon-btn { border-radius: 9999px; transition: background-color 0.3s, color 0.3s, opacity 0.3s; }
+  .icon-btn:hover { background: var(--accent); color: #fff; }
   .field { width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); padding-inline: 12px; font-size: 16px; transition: border-color 0.3s; }
   .field:focus { border-color: var(--ink); }
   .lift { transition: transform 0.5s var(--ease-arch), box-shadow 0.5s var(--ease-arch); }
@@ -54,6 +65,8 @@
 }
 
 @keyframes wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-16deg); } 45% { transform: rotate(12deg); } 70% { transform: rotate(-6deg); } }
+@keyframes waSit { 0%, 30%, 100% { transform: none; } 8% { transform: translateY(-6px) scale(0.94, 1.08); } 15% { transform: translateY(1px) scale(1.14, 0.86); } 22% { transform: translateY(-2px) scale(0.97, 1.03); } }
+@keyframes waPop { 0% { opacity: 0; transform: scale(0); } 70% { opacity: 1; transform: scale(1.15); } 100% { transform: scale(1); } }
 @keyframes waPulse { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(1.6); opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 

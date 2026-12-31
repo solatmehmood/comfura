@@ -19,7 +19,7 @@ export function Guide() {
     <fieldset className="mb-6">
       <legend className="mb-2 font-medium">{legend}</legend>
       <div className="flex flex-wrap gap-2">{options.map(([label, n]) => (
-        <button key={label} aria-pressed={value === n} onClick={() => set(n)} className="btn border border-line bg-surface aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">{label}</button>
+        <button key={label} aria-pressed={value === n} onClick={() => set(n)} className="btn btn-line">{label}</button>
       ))}</div>
     </fieldset>
   );

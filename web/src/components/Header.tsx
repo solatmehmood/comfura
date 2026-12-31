@@ -38,12 +38,12 @@ export function Header() {
       <header className="sticky top-0 z-40 border-b border-line bg-surface md:-top-[73px]">
         <div className="wrap grid h-[72px] grid-cols-[1fr_auto_1fr] items-center gap-4">
           <div className="flex items-center">
-            <button onClick={() => setSearch(true)} className="hidden h-10 w-[240px] items-center gap-2 border-b border-line text-left transition-colors duration-500 hover:border-ink md:flex">
+            <button onClick={() => setSearch(true)} className="hidden h-10 w-[240px] items-center gap-2 border-b border-line text-left transition-colors duration-500 hover:border-accent md:flex">
               <Search size={16} strokeWidth={1.6} className="text-muted" /><span className="text-[15px] text-muted">Search chairs</span>
             </button>
             <div className="-ml-2 flex md:hidden">
-              <button onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu} className="inline-flex h-11 w-11 items-center justify-center"><Menu size={22} strokeWidth={1.5} /></button>
-              <button onClick={() => setSearch(true)} aria-label="Search" className="inline-flex h-11 w-11 items-center justify-center"><Search size={20} strokeWidth={1.5} /></button>
+              <button onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu} className="icon-btn inline-flex h-11 w-11 items-center justify-center"><Menu size={22} strokeWidth={1.5} /></button>
+              <button onClick={() => setSearch(true)} aria-label="Search" className="icon-btn inline-flex h-11 w-11 items-center justify-center"><Search size={20} strokeWidth={1.5} /></button>
             </div>
           </div>
           <Link href="/" className="font-serif text-[30px] leading-none sm:text-[36px]">{SITE.name}</Link>
@@ -74,7 +74,7 @@ export function Header() {
         <div role="dialog" aria-modal="true" aria-label="Menu" className={`absolute inset-y-0 left-0 flex w-[88%] max-w-[380px] flex-col bg-bg transition-transform duration-700 ease-arch ${menu ? "translate-x-0" : "-translate-x-full"}`}>
           <div className="flex h-[72px] shrink-0 items-center justify-between px-6">
             <span className="font-serif text-[28px] leading-none">{SITE.name}</span>
-            <button onClick={close} aria-label="Close menu" className="-mr-2 inline-flex h-11 w-11 items-center justify-center"><X size={22} strokeWidth={1.3} /></button>
+            <button onClick={close} aria-label="Close menu" className="icon-btn -mr-2 inline-flex h-11 w-11 items-center justify-center"><X size={22} strokeWidth={1.3} /></button>
           </div>
           <div className="flex-1 overflow-y-auto px-6 pb-8">
             <ul className="pt-4">
@@ -109,7 +109,7 @@ export function Header() {
             <div className="wrap flex h-[72px] items-center gap-3 md:h-24">
               <Search size={22} strokeWidth={1.4} className="shrink-0 text-muted" />
               <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search chairs" aria-label="Search chairs" className="min-w-0 flex-1 bg-transparent font-serif text-2xl outline-none md:text-[34px]" />
-              <button onClick={close} aria-label="Close search" className="-mr-2 inline-flex h-11 w-11 items-center justify-center"><X size={22} strokeWidth={1.5} /></button>
+              <button onClick={close} aria-label="Close search" className="icon-btn -mr-2 inline-flex h-11 w-11 items-center justify-center"><X size={22} strokeWidth={1.5} /></button>
             </div>
           </div>
           <div className="flex-1 overflow-y-auto">

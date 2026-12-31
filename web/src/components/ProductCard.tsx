@@ -18,7 +18,7 @@ export function ProductCard({ p, eager = false }: { p: Product; eager?: boolean 
           {p.sample && <span className="bg-surface px-2.5 py-1">Sample</span>}
         </div>
         <div className="absolute inset-x-3 bottom-3 hidden gap-2 transition-all duration-500 ease-arch group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 sm:flex sm:translate-y-2 sm:opacity-0">
-          <Link href={href} className="press flex h-10 flex-1 items-center justify-center bg-surface text-[13px] font-medium hover:bg-ink hover:text-white">Quick view</Link>
+          <Link href={href} className="press btn-line flex h-10 flex-1 items-center justify-center text-[13px] font-medium">Quick view</Link>
           <a href={waLink(orderMessage(p))} target="_blank" rel="noopener noreferrer" aria-label={`Order ${p.name} on WhatsApp`} className="press btn-wa inline-flex h-10 w-10 items-center justify-center"><WaIcon /></a>
         </div>
       </div>

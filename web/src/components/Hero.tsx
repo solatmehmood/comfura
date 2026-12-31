@@ -36,8 +36,8 @@ export function Hero() {
             )}
           </Link>
         ))}
-        <button onClick={() => go(-1)} aria-label="Previous slide" className="absolute left-3 top-1/2 z-[3] hidden h-11 w-11 -translate-y-1/2 rounded-full bg-surface/80 text-2xl opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100 sm:block">‹</button>
-        <button onClick={() => go(1)} aria-label="Next slide" className="absolute right-3 top-1/2 z-[3] hidden h-11 w-11 -translate-y-1/2 rounded-full bg-surface/80 text-2xl opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100 sm:block">›</button>
+        <button onClick={() => go(-1)} aria-label="Previous slide" className="icon-btn absolute left-3 top-1/2 z-[3] hidden h-11 w-11 -translate-y-1/2 rounded-full bg-surface/80 text-2xl hover:bg-accent opacity-0 focus-visible:opacity-100 group-hover:opacity-100 sm:block">‹</button>
+        <button onClick={() => go(1)} aria-label="Next slide" className="icon-btn absolute right-3 top-1/2 z-[3] hidden h-11 w-11 -translate-y-1/2 rounded-full bg-surface/80 text-2xl hover:bg-accent opacity-0 focus-visible:opacity-100 group-hover:opacity-100 sm:block">›</button>
       </div>
       <div className="px-5 pt-5 text-center sm:pointer-events-none sm:absolute sm:inset-0 sm:z-[2] sm:flex sm:items-center sm:px-16 sm:pt-0 sm:text-left">
         <div className="mx-auto w-full max-w-[1320px]">

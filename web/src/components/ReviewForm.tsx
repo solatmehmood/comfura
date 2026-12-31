@@ -57,7 +57,7 @@ export function ReviewForm({ sku, chairs }: { sku?: string; chairs: { sku: strin
         className="m-auto max-h-[90dvh] w-[min(460px,calc(100%-24px))] overflow-y-auto border border-line bg-surface p-0 text-ink open:animate-[rise_.35s_var(--ease-arch)] backdrop:bg-ink/50">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surface px-5 py-2">
           <h3 id="review-title" className="font-serif text-xl">Write a review</h3>
-          <button type="button" onClick={() => dialog.current!.close()} aria-label="Close" className="-mr-2 flex h-11 w-11 items-center justify-center hover:text-accent"><X size={20} /></button>
+          <button type="button" onClick={() => dialog.current!.close()} aria-label="Close" className="icon-btn -mr-2 flex h-11 w-11 items-center justify-center"><X size={20} /></button>
         </div>
         {status === "sent" ? (
           <div role="status" className="flex flex-col items-start p-6">
@@ -89,12 +89,12 @@ export function ReviewForm({ sku, chairs }: { sku?: string; chairs: { sku: strin
                 {photos.map((src, i) => (
                   <li key={i} className="relative h-16 w-16">
                     <img src={src} alt={`Your photo ${i + 1}`} className="h-full w-full bg-art object-cover" />
-                    <button type="button" onClick={() => setPhotos(photos.filter((_, k) => k !== i))} aria-label={`Remove photo ${i + 1}`} className="absolute right-0 top-0 flex h-7 w-7 items-center justify-center bg-surface/90 hover:bg-ink hover:text-white"><X size={15} /></button>
+                    <button type="button" onClick={() => setPhotos(photos.filter((_, k) => k !== i))} aria-label={`Remove photo ${i + 1}`} className="absolute right-0 top-0 flex h-7 w-7 items-center justify-center icon-btn bg-surface/90 hover:bg-accent"><X size={15} /></button>
                   </li>
                 ))}
                 {photos.length < 3 && (
                   <li>
-                    <label className="flex h-16 w-16 cursor-pointer flex-col items-center justify-center gap-1.5 border border-dashed border-[#bdb8ad] text-xs text-muted transition-colors hover:border-ink hover:text-ink has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent">
+                    <label className="flex h-16 w-16 cursor-pointer flex-col items-center justify-center gap-1.5 border border-dashed border-[#bdb8ad] text-xs text-muted transition-colors hover:border-accent hover:text-accent has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent">
                       <ImagePlus size={20} strokeWidth={1.4} />Add
                       <input type="file" accept="image/*" multiple onChange={pick} className="sr-only" />
                     </label>

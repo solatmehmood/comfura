@@ -15,7 +15,7 @@ export default function BulkOrders() {
         <div className="wrap flex w-full flex-col items-center pb-20 pt-14 text-white">
           <h1 className="max-w-[18ch] text-balance font-serif text-[clamp(36px,5vw,64px)] font-medium leading-[1.08]">Chairs for offices, schools and more.</h1>
           <p className="mt-5 max-w-[50ch] text-balance text-[17px] leading-relaxed text-white/85">{intro}</p>
-          <a href="#order" className="btn mt-8 bg-white text-ink hover:bg-bg">Build your order</a>
+          <a href="#order" className="btn btn-white mt-8">Build your order</a>
         </div>
       </section>
       <section aria-label="How it works" className="wrap relative -mt-12">

@@ -43,7 +43,7 @@ export default function Contact() {
               {DIRECT.map(({ Icon, label, value, href }) => (
                 <li key={label}>
                   <a href={href} className="group flex items-center gap-4 py-5">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-white"><Icon size={18} strokeWidth={1.6} aria-hidden="true" /></span>
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-white"><Icon size={18} strokeWidth={1.6} aria-hidden="true" /></span>
                     <span className="min-w-0"><span className="block text-sm text-muted">{label}</span><span className="block break-words font-medium">{value}</span></span>
                   </a>
                 </li>

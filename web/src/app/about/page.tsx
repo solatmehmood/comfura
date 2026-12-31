@@ -121,7 +121,7 @@ export default function About() {
             <p className="mt-2 text-white/75">See every model with its price, or ask us on WhatsApp.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/shop/" className="btn bg-white text-ink hover:bg-bg">See the chairs</Link>
+            <Link href="/shop/" className="btn btn-white">See the chairs</Link>
             <WaButton message="Assalam o Alaikum, I have a question about Comfura chairs." label="WhatsApp us" />
           </div>
         </div>

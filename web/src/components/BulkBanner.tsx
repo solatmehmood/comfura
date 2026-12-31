@@ -38,7 +38,7 @@ export function BulkBanner() {
           <p className="text-[13px] text-accent">Bulk orders</p>
           <div role="group" aria-label="Who are you ordering for?" className="mt-3 flex flex-wrap gap-2">
             {BUYERS.map((x, k) => (
-              <button key={x.id} onClick={() => setI(k)} aria-pressed={k === i} className={`press relative min-h-11 overflow-hidden border px-5 text-sm ${k === i ? "border-ink bg-ink text-white" : "border-line hover:border-ink"}`}>
+              <button key={x.id} onClick={() => setI(k)} aria-pressed={k === i} className="press btn-line relative min-h-11 overflow-hidden px-5 text-sm">
                 {x.name}
                 {k === i && visible && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] origin-left animate-[grow_5s_linear_both] bg-accent motion-reduce:hidden" />}
               </button>

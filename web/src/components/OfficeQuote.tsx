@@ -47,7 +47,7 @@ export function OfficeQuote() {
       const active = rows.length === chosen.length && rows.every((r) => qty[r.p.sku] === r.n);
       return { ...pack, rows, active, total: rows.reduce((s, r) => s + r.n * r.p.price, 0) };
     });
-  const step = "inline-flex h-11 w-11 shrink-0 items-center justify-center transition-colors hover:bg-ink hover:text-white";
+  const step = "icon-btn inline-flex h-11 w-11 shrink-0 items-center justify-center";
   const input = "field mt-1 !rounded-lg !bg-bg text-ink focus:!bg-surface";
   return (
     <>
@@ -57,7 +57,7 @@ export function OfficeQuote() {
           <p className="mx-auto mt-4 max-w-[48ch] text-balance text-center text-muted">Each set is a ready list of chairs and quantities. Choose one, then change any number below.</p>
           <ul className="mt-8 grid gap-5 md:grid-cols-3">
             {sets.map((pack) => (
-              <li key={pack.name} className={`group flex flex-col overflow-hidden rounded-xl border bg-surface transition-all duration-500 ease-arch hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgb(20_22_25/0.35)] ${pack.active ? "border-ink" : "border-line hover:border-ink/40"}`}>
+              <li key={pack.name} className={`group flex flex-col overflow-hidden rounded-xl border bg-surface transition-all duration-500 ease-arch hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgb(20_22_25/0.35)] ${pack.active ? "border-accent" : "border-line hover:border-accent"}`}>
                 <div aria-hidden="true" className="flex h-52 gap-px overflow-hidden bg-line">
                   {pack.rows.map(({ p }) => <img key={p.sku} src={imageOf(p)} alt="" width={360} height={450} loading="lazy" className="h-full min-w-0 flex-1 bg-art object-cover transition-transform duration-700 ease-arch group-hover:scale-105" />)}
                 </div>
