@@ -426,6 +426,9 @@ label:has(>[required])::first-line{color:var(--ink)}
           <label>Weight limit<span class="affix"><input name="maxWeightKg" type="number" min="1" required placeholder="120"><b>kg</b></span></label>
           <label>Good for<span class="affix"><input name="hours" type="number" min="1" max="24" required placeholder="8"><b>hours a day</b></span></label>
           <label class="full">Features, separated by commas<input name="features" placeholder="Lumbar support, Adjustable arms"></label>
+          <label>Old price, for a special offer<span class="affix"><input name="oldPrice" type="number" min="1" placeholder="Leave empty if no offer"><b>Rs.</b></span></label>
+          <label>Label on the photo<select name="badge"><option value="">None</option><option>Sale</option><option>New</option><option>Best seller</option></select></label>
+          <label class="full">How it is made, one part per line<textarea name="details" rows="6" placeholder="Back: breathable mesh&#10;Seat: moulded foam&#10;Frame: steel&#10;Base: nylon, 5 wheels&#10;Warranty: 1 year"></textarea></label>
         </div>
       </div>
       <div class="card section">
@@ -434,7 +437,6 @@ label:has(>[required])::first-line{color:var(--ink)}
         <div id="colours"></div>
         <button type="button" class="btn small" id="addColour">+ Custom colour</button>
       </div>
-      <label class="card switch"><span>"Sample" label<small>Turn off for real chairs</small></span><input name="sample" type="checkbox" role="switch"></label>
     </div>
     <div class="dfoot"><p id="error" role="alert"></p><button type="button" class="btn" id="cancel2">Cancel</button><button class="btn primary" id="save">Save chair</button></div>
   </form>
@@ -598,7 +600,7 @@ function render() {
   $("#none").hidden = rows.length > 0;
   $("#list").replaceChildren(...rows.map((p) => el("tr", {},
     el("td", { className: "wide" }, el("div", { className: "product" }, el("img", { className: "thumb", src: "/img/" + p.images[0], alt: "" }),
-      el("div", {}, el("strong", { textContent: p.name }), el("div", { className: "muted", textContent: p.sku + (p.sample ? " · Sample" : "") })))),
+      el("div", {}, el("strong", { textContent: p.name }), el("div", { className: "muted", textContent: p.sku })))),
     el("td", {}, el("span", { className: "tag", textContent: catName(p.category) })),
     el("td", {}, el("strong", { textContent: money(p.price) })),
     el("td", { className: "wide" }, el("div", { className: "end" }, iconButton("edit", "Edit " + p.name, () => open(p)), iconButton("trash", "Delete " + p.name, () => ask({ title: "Delete this chair?", text: `${p.name} (${p.sku}) and its uploaded photos will be removed. This cannot be undone.`, yes: "Delete chair" }).then((ok) => ok && act("/api/delete", { sku: p.sku }, "Chair deleted.")), "danger"))))));
@@ -741,7 +743,9 @@ function open(p) {
   if (!p) f.elements.lead.value = "3–5 days";
   f.elements.description.value = p?.description ?? "";
   f.elements.features.value = p?.features.join(", ") ?? "";
-  f.elements.sample.checked = p?.sample ?? false;
+  f.elements.details.value = p?.details?.join("\n") ?? "";
+  f.elements.badge.value = p?.badge ?? "";
+  f.elements.oldPrice.value = p?.oldPrice || "";
   $("#colours").replaceChildren(...(p?.finishes ?? [{ name: "Black", hex: "#202224" }]).map(colour));
   $("#editor").showModal(); drawPhotos(); dirtyForm = false; $("#editor .dbody").scrollTop = 0;
 }
@@ -771,7 +775,6 @@ $("#drop").ondrop = (e) => { e.preventDefault(); $("#drop").classList.remove("ov
 $("#form").onsubmit = async (e) => {
   e.preventDefault(); $("#save").disabled = true; $("#error").textContent = "";
   const f = e.target, body = Object.fromEntries(new FormData(f));
-  Object.assign(body, { original, images: photos, sample: f.elements.sample.checked, finishes: [...$("#colours").children].map((c) => ({ hex: c.children[0].value, name: c.children[1].value })) });
   try { await api("/api/save", body); $("#editor").close(); dirty(true); await load(); toast("Saved. Press Publish to update the website."); }
   catch (err) { $("#error").textContent = err.message; }
   $("#save").disabled = false;

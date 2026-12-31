@@ -5,6 +5,7 @@
     "name": "Aero Ergonomic Mesh Chair",
     "category": "ergonomic",
     "price": 24500,
+    "oldPrice": 28500,
     "material": "Mesh",
     "size": "W 62 × D 60 × H 108–118 cm",
     "maxWeightKg": 120,
@@ -30,7 +31,18 @@
       "chair-11.webp"
     ],
     "sample": true,
-    "description": ""
+    "description": "",
+    "details": [
+      "Back: Breathable mesh that lets air through",
+      "Seat: Moulded foam covered in mesh fabric",
+      "Frame: Reinforced plastic and steel",
+      "Base: Five-point base",
+      "Height: Gas lift, adjusted with a lever",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Arms: Fixed armrests",
+      "Wheels: Rolling caster wheels",
+      "Ideal for: Office work and study"
+    ]
   },
   {
     "sku": "CF-EG-02",
@@ -61,7 +73,18 @@
       "chair-16.webp",
       "chair-11.webp"
     ],
-    "sample": true
+    "sample": true,
+    "details": [
+      "Back: Breathable mesh that lets air through",
+      "Seat: Moulded foam covered in mesh fabric",
+      "Frame: Reinforced plastic and steel",
+      "Base: Five-point base",
+      "Height: Gas lift, adjusted with a lever",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Arms: Fixed armrests",
+      "Wheels: Rolling caster wheels",
+      "Ideal for: Office work and study"
+    ]
   },
   {
     "sku": "CF-EG-03",
@@ -94,7 +117,18 @@
       "chair-11.webp",
       "chair-20.webp"
     ],
-    "sample": true
+    "sample": true,
+    "details": [
+      "Back: Breathable mesh that lets air through",
+      "Seat: Moulded foam covered in mesh fabric",
+      "Frame: Reinforced plastic and steel",
+      "Base: Five-point base",
+      "Height: Gas lift, adjusted with a lever",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Arms: Padded armrests",
+      "Wheels: Rolling caster wheels",
+      "Ideal for: Office work and study"
+    ]
   },
   {
     "sku": "CF-EG-04",
@@ -125,7 +159,18 @@
       "chair-20.webp",
       "chair-16.webp"
     ],
-    "sample": true
+    "sample": true,
+    "details": [
+      "Back: Breathable mesh that lets air through",
+      "Seat: Moulded foam covered in mesh fabric",
+      "Frame: Reinforced plastic and steel",
+      "Base: Five-point base",
+      "Height: Gas lift, adjusted with a lever",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Arms: Fixed armrests",
+      "Wheels: Rolling caster wheels",
+      "Ideal for: Office work and study"
+    ]
   },
   {
     "sku": "CF-EX-01",
@@ -157,7 +202,18 @@
       "chair-14.webp",
       "chair-12.webp"
     ],
-    "sample": true
+    "sample": true,
+    "details": [
+      "Back: Padded leatherette, easy to wipe clean",
+      "Seat: Thick foam covered in leatherette",
+      "Frame: Reinforced plastic and steel",
+      "Base: Five-point base",
+      "Height: Gas lift, adjusted with a lever",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Arms: Padded armrests",
+      "Wheels: Rolling caster wheels",
+      "Ideal for: Managers and home offices"
+    ]
   },
   {
     "sku": "CF-EX-02",
@@ -188,7 +244,18 @@
       "chair-19.webp",
       "chair-12.webp"
     ],
-    "sample": true
+    "sample": true,
+    "details": [
+      "Back: Padded leatherette, easy to wipe clean",
+      "Seat: Thick foam covered in leatherette",
+      "Frame: Reinforced plastic and steel",
+      "Base: Five-point base",
+      "Height: Gas lift, adjusted with a lever",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Arms: Padded armrests",
+      "Wheels: Rolling caster wheels",
+      "Ideal for: Managers and home offices"
+    ]
   },
   {
     "sku": "CF-EX-03",
@@ -219,7 +286,18 @@
       "chair-12.webp",
       "chair-14.webp"
     ],
-    "sample": true
+    "sample": true,
+    "details": [
+      "Back: Padded leatherette, easy to wipe clean",
+      "Seat: Thick foam covered in leatherette",
+      "Frame: Reinforced plastic and steel",
+      "Base: Five-point base",
+      "Height: Gas lift, adjusted with a lever",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Arms: Fixed armrests",
+      "Wheels: Rolling caster wheels",
+      "Ideal for: Managers and home offices"
+    ]
   },
   {
     "sku": "CF-ST-01",
@@ -250,7 +328,18 @@
       "chair-8.webp",
       "chair-4.webp"
     ],
-    "sample": true
+    "sample": true,
+    "details": [
+      "Back: Padded woven fabric",
+      "Seat: Foam covered in woven fabric",
+      "Frame: Reinforced plastic and steel",
+      "Base: Five-point base",
+      "Height: Gas lift, adjusted with a lever",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Arms: Fixed armrests",
+      "Wheels: Rolling caster wheels",
+      "Ideal for: Staff desks and computer work"
+    ]
   },
   {
     "sku": "CF-ST-02",
@@ -281,7 +370,18 @@
       "chair-3.webp",
       "chair-16.webp"
     ],
-    "sample": true
+    "sample": true,
+    "details": [
+      "Back: Breathable mesh that lets air through",
+      "Seat: Moulded foam covered in mesh fabric",
+      "Frame: Reinforced plastic and steel",
+      "Base: Five-point base",
+      "Height: Gas lift, adjusted with a lever",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Arms: Padded armrests",
+      "Wheels: Rolling caster wheels",
+      "Ideal for: Staff desks and computer work"
+    ]
   },
   {
     "sku": "CF-ST-03",
@@ -312,7 +412,18 @@
       "chair-1.webp",
       "chair-8.webp"
     ],
-    "sample": true
+    "sample": true,
+    "details": [
+      "Back: Padded woven fabric",
+      "Seat: Foam covered in woven fabric",
+      "Frame: Reinforced plastic and steel",
+      "Base: Five-point base",
+      "Height: Gas lift, adjusted with a lever",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Arms: Padded armrests",
+      "Wheels: Rolling caster wheels",
+      "Ideal for: Staff desks and computer work"
+    ]
   },
   {
     "sku": "CF-VS-01",
@@ -343,7 +454,18 @@
       "chair-13.webp",
       "chair-10.webp"
     ],
-    "sample": true
+    "sample": true,
+    "details": [
+      "Back: Padded woven fabric",
+      "Seat: Foam covered in woven fabric",
+      "Frame: Powder-coated steel",
+      "Base: Fixed legs",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Arms: Fixed armrests",
+      "Wheels: None, stays in place",
+      "Height: Fixed height",
+      "Ideal for: Reception and meeting rooms"
+    ]
   },
   {
     "sku": "CF-VS-02",
@@ -374,6 +496,17 @@
       "chair-7.webp",
       "chair-1.webp"
     ],
-    "sample": true
+    "sample": true,
+    "details": [
+      "Back: Padded leatherette, easy to wipe clean",
+      "Seat: Thick foam covered in leatherette",
+      "Frame: Powder-coated steel",
+      "Base: Fixed legs",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Arms: Padded armrests",
+      "Wheels: None, stays in place",
+      "Height: Fixed height",
+      "Ideal for: Reception and meeting rooms"
+    ]
   }
 ]

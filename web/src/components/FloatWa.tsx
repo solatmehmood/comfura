@@ -26,7 +26,7 @@ export function FloatWa() {
       </button>
       <div className={`fixed bottom-4 right-4 z-30 ${onProduct ? "hidden lg:block" : ""}`}>
         {!noTip && <div inert={!tip} className={`absolute bottom-[132px] right-0 w-[248px] border border-line bg-surface p-4 pr-9 shadow-xl transition-all duration-500 ease-arch ${tip ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}>
-          <button onClick={() => setTip(false)} aria-label="Dismiss" className="icon-btn absolute right-1 top-1 inline-flex h-8 w-8 items-center justify-center text-muted"><X size={14} /></button>
+          <button onClick={() => setTip(false)} aria-label="Dismiss" className="icon-btn absolute right-1 top-1 inline-flex h-8 w-8 items-center justify-center text-muted hover:text-white"><X size={14} /></button>
           <p className="text-sm font-medium">Need help choosing?</p>
           <p className="mt-1 text-[13px] leading-snug text-muted">Ask us on WhatsApp about prices, sizes and delivery.</p>
         </div>}

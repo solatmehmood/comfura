@@ -48,7 +48,7 @@ export function Header() {
           </div>
           <Link href="/" className="font-serif text-[30px] leading-none sm:text-[36px]">{SITE.name}</Link>
           <div className="flex items-center justify-end gap-5 text-sm">
-            <div className="hidden text-right leading-tight lg:block"><div className="text-xs text-muted">Sales (sample)</div><div className="font-medium tabular-nums">{SITE.phone}</div></div>
+            {SITE.phone && <div className="hidden text-right leading-tight lg:block"><div className="text-xs text-muted">Sales</div><div className="font-medium tabular-nums">{SITE.phone}</div></div>}
             <a href={waLink("Assalam o Alaikum, I'd like to ask about Comfura chairs.")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us" className="btn btn-wa !px-4">
               <WaIcon /><span className="hidden sm:inline">WhatsApp us</span>
             </a>
@@ -91,8 +91,8 @@ export function Header() {
               </ul>
             </div>
             <div className="mt-8 space-y-3 border-t border-line pt-6 text-sm text-muted">
-              <p className="flex gap-3"><Phone size={16} className="text-accent" />{SITE.phone}</p>
-              <p className="flex gap-3"><Mail size={16} className="text-accent" />{SITE.email}</p>
+              {SITE.phone && <p className="flex gap-3"><Phone size={16} className="text-accent" />{SITE.phone}</p>}
+              {SITE.email && <p className="flex gap-3"><Mail size={16} className="text-accent" />{SITE.email}</p>}
             </div>
           </div>
           <div className="shrink-0 border-t border-line px-6 pb-6 pt-4">

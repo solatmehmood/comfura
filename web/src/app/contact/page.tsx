@@ -11,7 +11,7 @@ export const metadata = pageMeta("Contact and Bulk Chair Quotes", "Message Comfu
 const DIRECT = [
   { Icon: Phone, label: "Call us", value: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, "")}` },
   { Icon: Mail, label: "Email us", value: SITE.email, href: `mailto:${SITE.email}` },
-];
+].filter((d) => d.value);
 
 // Delivery time comes from the product data, so it stays right when chairs change.
 const leads = [...new Set(PRODUCTS.map((p) => p.lead.split(",")[0]))];
@@ -39,7 +39,7 @@ export default function Contact() {
             <h2 className={HEADING}>Prefer to chat?</h2>
             <p className="mt-2 leading-relaxed text-muted">WhatsApp is the quickest way. Send us the chair you like, or tell us what you need.</p>
             <WaButton message="Assalam o Alaikum, I have a question about Comfura chairs." label="Chat on WhatsApp" className="mt-7 w-full" />
-            <ul className="mt-8 divide-y divide-line border-y border-line">
+            {DIRECT.length > 0 && <ul className="mt-8 divide-y divide-line border-y border-line">
               {DIRECT.map(({ Icon, label, value, href }) => (
                 <li key={label}>
                   <a href={href} className="group flex items-center gap-4 py-5">
@@ -48,8 +48,7 @@ export default function Contact() {
                   </a>
                 </li>
               ))}
-            </ul>
-            <p className="mt-auto pt-8 text-[13px] text-muted">Sample contact details for this preview.</p>
+            </ul>}
           </div>
         </div>
 

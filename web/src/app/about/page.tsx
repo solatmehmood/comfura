@@ -57,7 +57,7 @@ export default function About() {
           <Link href="/guide/" className="btn btn-outline mt-7">Which chair suits me?</Link>
         </div>
         <div className="relative aspect-[4/3] bg-art lg:aspect-auto lg:min-h-[620px]">
-          <img src="/img/chair-16.webp" alt="Desk with an office chair, sample photo" width={720} height={900} className="absolute inset-0 h-full w-full object-cover" />
+          <img src="/img/chair-16.webp" alt="Desk with an office chair" width={720} height={900} className="absolute inset-0 h-full w-full object-cover" />
         </div>
         </section>
       </div>
@@ -65,7 +65,7 @@ export default function About() {
       <div className="wrap pt-16 lg:pt-24">
         <section aria-labelledby="why-title" className="mx-auto grid max-w-[1120px] overflow-hidden rounded-2xl bg-surface lg:grid-cols-2">
         <div className="relative aspect-[4/3] bg-art lg:aspect-auto lg:min-h-[620px]">
-          <img src="/img/chair-7.webp" alt="Meeting room with chairs, sample photo" width={720} height={900} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          <img src="/img/chair-7.webp" alt="Meeting room with chairs" width={720} height={900} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         </div>
         <div className="self-center p-6 sm:p-10 lg:p-12">
           <h2 id="why-title" className={HEADING}>Why Comfura</h2>

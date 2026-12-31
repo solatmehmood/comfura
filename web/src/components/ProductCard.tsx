@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { imageOf, type Product } from "@/lib/products";
+import { imageOf, percentOff, type Product } from "@/lib/products";
 import { orderMessage, rs, waLink } from "@/lib/format";
 import { WaIcon } from "./WaButton";
 
@@ -9,13 +9,14 @@ export function ProductCard({ p, eager = false }: { p: Product; eager?: boolean 
     <article className="group flex h-full flex-col">
       <div className="relative">
         <Link href={href} aria-label={p.name} className="lift relative isolate block aspect-[4/5] overflow-hidden rounded-[28px_10px_10px_10px] bg-art">
-          <img src={imageOf(p)} alt={`${p.name}${p.sample ? ", sample photo" : ""}`} width={720} height={900} loading={eager ? "eager" : "lazy"}
+          <img src={imageOf(p)} alt={p.name} width={720} height={900} loading={eager ? "eager" : "lazy"}
             className="absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-arch group-hover:scale-[1.06]" />
           {p.images[1] && <img src={imageOf(p, 1)} alt="" width={720} height={900} loading="lazy"
             className="absolute inset-0 hidden h-full w-full object-cover opacity-0 transition-all duration-700 ease-arch group-hover:scale-[1.03] group-hover:opacity-100 sm:block" />}
         </Link>
         <div className="pointer-events-none absolute left-3 bottom-3 flex max-sm:bottom-3 sm:bottom-auto sm:left-auto sm:right-3 sm:top-3 flex-col items-start gap-1 text-xs">
-          {p.sample && <span className="rounded-full bg-surface px-2.5 py-1">Sample</span>}
+          {percentOff(p) > 0 && <span className="rounded-full bg-accent px-3 py-1 font-medium text-white">{percentOff(p)}% off</span>}
+          {p.badge && <span className={`rounded-full px-3 py-1 font-medium text-white ${p.badge === "Sale" ? "bg-accent" : "bg-ink"}`}>{p.badge}</span>}
         </div>
       </div>
       <div className="flex flex-1 flex-col pt-3">
@@ -25,7 +26,7 @@ export function ProductCard({ p, eager = false }: { p: Product; eager?: boolean 
         </div>
         )}
         <h3 className="text-[15px] leading-snug"><Link href={href} className="transition-colors duration-300 group-hover:text-accent">{p.name}</Link></h3>
-        <p className="mt-1.5 text-[15px] font-semibold tabular-nums">{rs(p.price)}</p>
+        <p className="mt-1.5 text-[15px] font-semibold tabular-nums">{rs(p.price)}{percentOff(p) > 0 && <s className="ml-2 font-normal text-muted">{rs(p.oldPrice!)}</s>}</p>
         <p className="mt-0.5 text-[12.5px] text-muted">{p.material}, good for {p.hours} hours a day</p>
         <div className="mt-auto pt-3">
           <a href={waLink(orderMessage(p))} target="_blank" rel="noopener noreferrer" aria-label={`Order ${p.name} on WhatsApp`} className="btn btn-wa w-full !gap-1.5 !px-2 !text-[13px]"><WaIcon /><span>Order<span className="hidden sm:inline"> on WhatsApp</span></span></a>

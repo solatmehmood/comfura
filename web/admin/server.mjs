@@ -77,11 +77,17 @@ async function saveProduct(body) {
     material: text(body.material, "Material"), size: text(body.size, "Size"),
     maxWeightKg: number(body.maxWeightKg, "Weight limit", 1000), hours: number(body.hours, "Sitting hours", 24),
     lead: text(body.lead, "Delivery time"),
+    // Shown crossed out, with the percentage off. Must be higher than the price.
+    oldPrice: Number(body.oldPrice) > Number(body.price) ? number(body.oldPrice, "Old price", 10_000_000) : 0,
+    badge: ["Sale", "New", "Best seller"].includes(body.badge) ? body.badge : "",
+    // One "Part: description" per line, shown on the chair's page.
+    details: String(body.details ?? "").split("\n").map((s) => s.trim().slice(0, 200)).filter((s) => s.includes(":")).slice(0, 12),
     features: String(body.features ?? "").split(",").map((s) => s.trim()).filter(Boolean).slice(0, 12),
     finishes: finishes(body.finishes),
     images, sample: Boolean(body.sample),
     description: String(body.description ?? "").trim().slice(0, 1000),
   };
+  if (body.oldPrice && !product.oldPrice) throw fail("The old price must be higher than the price, or leave it empty.");
   for (const [file, bytes] of fresh) await store.addImage(file, bytes);
   const next = old ? list.map((p) => (p === old ? product : p)) : [...list, product];
   await store.save(next);

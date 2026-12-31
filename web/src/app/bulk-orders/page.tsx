@@ -10,7 +10,7 @@ export default function BulkOrders() {
   return (
     <>
       <section className="relative isolate flex min-h-[460px] items-center overflow-hidden bg-ink text-center sm:min-h-[540px]">
-        <img srcSet="/img/hero-visitor-m.webp 720w, /img/hero-visitor.webp 1600w" sizes="100vw" src="/img/hero-visitor.webp" alt="Office meeting room chairs, sample photo" width={1600} height={700} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full animate-[zoom_1.6s_var(--ease-arch)] object-cover" />
+        <img srcSet="/img/hero-visitor-m.webp 720w, /img/hero-visitor.webp 1600w" sizes="100vw" src="/img/hero-visitor.webp" alt="Office meeting room chairs" width={1600} height={700} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full animate-[zoom_1.6s_var(--ease-arch)] object-cover" />
         <div className="absolute inset-0 -z-10 bg-ink/60" />
         <div className="wrap flex w-full flex-col items-center pb-20 pt-14 text-white">
           <h1 className="max-w-[18ch] text-balance font-serif text-[clamp(36px,5vw,64px)] font-medium leading-[1.08]">Chairs for offices, schools and more.</h1>

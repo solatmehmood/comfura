@@ -64,6 +64,15 @@
   .noscroll > * { flex-shrink: 0; }
 }
 
+/* "Recline": each card arrives tipped back and settles like a chair, then its lines follow one by one.
+   Tied to scrolling; browsers without scroll timelines simply show the cards. */
+@supports (animation-timeline: view()) {
+  .sit { view-timeline: --sit block; transform-origin: bottom left; animation: recline linear both; animation-timeline: view(); animation-range: entry calc(var(--i) * 14%) cover calc(26% + var(--i) * 5%); }
+  .sit dl > div { animation: lineIn linear both; animation-timeline: --sit; animation-range: cover calc(10% + var(--r) * 3% + var(--i) * 3%) cover calc(22% + var(--r) * 3% + var(--i) * 3%); }
+}
+@keyframes recline { 0% { opacity: 0; transform: translateY(70px) rotate(-7deg); } 70% { opacity: 1; transform: translateY(-6px) rotate(1.2deg); } 100% { opacity: 1; transform: none; } }
+@keyframes lineIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+
 @keyframes wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-16deg); } 45% { transform: rotate(12deg); } 70% { transform: rotate(-6deg); } }
 @keyframes waSit { 0%, 30%, 100% { transform: none; } 8% { transform: translateY(-6px) scale(0.94, 1.08); } 15% { transform: translateY(1px) scale(1.14, 0.86); } 22% { transform: translateY(-2px) scale(0.97, 1.03); } }
 @keyframes waPop { 0% { opacity: 0; transform: scale(0); } 70% { opacity: 1; transform: scale(1.15); } 100% { transform: scale(1); } }
