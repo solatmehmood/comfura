@@ -4,6 +4,7 @@ import { HERO_CARD, HeroBand } from "@/components/HeroBand";
 import { WaButton } from "@/components/WaButton";
 import { PRODUCTS } from "@/lib/products";
 import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/config";
 
 export const metadata = pageMeta("About Comfura", "Comfura is a Pakistani chair brand. Order on WhatsApp.", "/about/");
 
@@ -11,7 +12,7 @@ export const metadata = pageMeta("About Comfura", "Comfura is a Pakistani chair 
 const leads = [...new Set(PRODUCTS.map((p) => p.lead.split(",")[0]))];
 const lead = leads.length === 1 ? leads[0] : "shown on each chair";
 const PROMISES = [
-  { Icon: BadgeCheck, title: "Quality you can count on", text: "We offer chairs chosen for comfort and everyday use." },
+  { Icon: BadgeCheck, title: SITE.tagline, text: "Premium quality chairs, chosen for comfort, at prices that fit your budget." },
   { Icon: MessageCircle, title: "A person to talk to", text: "We care about our customers. Ask us anything, before or after you order." },
   { Icon: ShieldCheck, title: "Trust comes first", text: "Clear prices, honest details and no surprises when we confirm your order." },
   { Icon: Building2, title: "Ready for bulk orders", text: "Chairs for offices, schools and clinics, with a quote on WhatsApp." },
@@ -39,7 +40,7 @@ const HEADING = "font-serif text-[28px] font-medium leading-tight sm:text-[36px]
 export default function About() {
   return (
     <>
-      <HeroBand image="ergonomic" title="Comfort inspires performance." intro="Better seating for the places where you work, study and welcome people." />
+      <HeroBand image="ergonomic" title="About Comfura" intro="Better seating for the places where you work, study and welcome people." />
 
       <div className="wrap">
         <section className={`${HERO_CARD} grid lg:grid-cols-2`}>

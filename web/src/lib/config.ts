@@ -6,6 +6,6 @@ export const SITE = {
   whatsapp: "923069731762",
   phone: "0306 973 1762",
   email: "info@comfura.pk",
-  tagline: "Comfort inspires performance",
+  tagline: "Comfort Within Reach",
   description: "Office and study chairs in Pakistan. See prices and sizes, and order on WhatsApp.",
 };

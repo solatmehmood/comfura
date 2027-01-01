@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={jakarta.variable}>
       <body>
-        <JsonLd data={{ "@context": "https://schema.org", "@type": "Organization", name: SITE.name, url: SITE.url, logo: `${SITE.url}/icon.svg`, slogan: SITE.tagline }} />
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "Organization", name: SITE.name, url: SITE.url, logo: `${SITE.url}/img/logo.webp`, slogan: SITE.tagline }} />
         <a href="#main" className="sr-only focus:not-sr-only">Skip to content</a>
         <Header />
         <main id="main">{children}</main>

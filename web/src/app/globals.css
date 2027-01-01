@@ -2,8 +2,8 @@
 
 /* Colour tokens and motion copied from the approved prototype. */
 :root {
-  --bg: #f6f5f2; --surface: #ffffff; --line: #e3e0d8; --ink: #141619; --muted: #6a6862;
-  --accent: #9e6230; --wa: #1e563a; --wab: #1daa61; --wabh: #168f50; --art: #ece9e2;
+  --bg: #f7f3ec; --surface: #ffffff; --line: #e3e0d8; --ink: #1c1c1d; --muted: #6a6862;
+  --accent: #975626; --wa: #1e563a; --wab: #1daa61; --wabh: #168f50; --art: #ece9e2;
 }
 
 @theme inline {

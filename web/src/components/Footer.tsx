@@ -18,7 +18,7 @@ export function Footer() {
       {/* Four blocks spread evenly, from one edge of the page to the other. */}
       <div className="wrap grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:flex lg:justify-between">
         <div className="col-span-2">
-          <p className="font-serif text-[44px] leading-none text-ink">{SITE.name}</p>
+          <img src="/img/logo.webp" alt={SITE.name} width={600} height={139} className="h-auto w-[220px]" />
           <p className="mt-3 text-[15px]">{SITE.tagline}.</p>
         </div>
         {column("Shop", CATEGORIES.map((c) => [`/shop/${c.id}/`, `${c.name} chairs`]))}

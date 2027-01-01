@@ -37,7 +37,7 @@ export function Header() {
       <header className="sticky top-0 z-40 border-b border-line bg-surface">
         <div className="wrap flex h-[72px] items-center gap-3 lg:gap-6">
           <button onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu} className="icon-btn -ml-2 inline-flex h-11 w-11 shrink-0 items-center justify-center lg:hidden"><Menu size={22} strokeWidth={1.5} /></button>
-          <Link href="/" className="font-serif text-[28px] leading-none xl:text-[32px]">{SITE.name}</Link>
+          <Link href="/" className="shrink-0"><img src="/img/logo.webp" alt={SITE.name} width={600} height={139} className="h-auto w-[132px] xl:w-[160px]" /></Link>
           <nav aria-label="Main" className="hidden min-w-0 flex-1 justify-center lg:flex">
             <ul className="flex gap-4 text-[13px] xl:gap-7 xl:text-sm">
               {NAV.map(([href, label]) => (
@@ -64,7 +64,7 @@ export function Header() {
         <div onClick={close} className={`absolute inset-0 bg-ink/40 transition-opacity duration-500 ${menu ? "opacity-100" : "opacity-0"}`} />
         <div role="dialog" aria-modal="true" aria-label="Menu" className={`absolute inset-y-0 left-0 flex w-[88%] max-w-[380px] flex-col overflow-hidden rounded-r-[32px] bg-surface shadow-2xl transition-transform duration-700 ease-arch ${menu ? "translate-x-0" : "-translate-x-full"}`}>
           <div className="flex shrink-0 items-start justify-between px-8 pb-2 pt-7">
-            <span><span className="block font-serif text-[30px] leading-none">{SITE.name}</span><span className="mt-2 block text-[13px] text-muted">{SITE.tagline}</span></span>
+            <span><img src="/img/logo.webp" alt={SITE.name} width={600} height={139} className="h-auto w-[160px]" /><span className="mt-2 block text-[13px] text-muted">{SITE.tagline}</span></span>
             <button onClick={close} aria-label="Close menu" className="icon-btn -mr-2 -mt-1.5 inline-flex h-11 w-11 items-center justify-center border border-line"><X size={18} strokeWidth={1.4} /></button>
           </div>
           <nav aria-label="Menu" className="flex-1 overflow-y-auto px-8 py-5">
