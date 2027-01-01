@@ -8,11 +8,11 @@ export const PACKS: { name: string; note: string; items: Record<string, number> 
 
 // Who the order is for. Shown as tabs on the home page and sent with the WhatsApp quote.
 export const BUYERS = [
-  { id: "office", name: "Office", title: "Buying chairs for your whole office?", image: "hero-visitor", points: ["Staff and manager chairs", "Meeting room seating", "Visitor chairs for reception"] },
-  { id: "school", name: "School", title: "Chairs for your school", image: "chair-3", points: ["Computer lab chairs", "Staff room seating", "Chairs for the admin office"] },
-  { id: "college", name: "College", title: "Chairs for your college or university", image: "chair-11", points: ["Computer lab and library chairs", "Faculty room seating", "Seminar room chairs"] },
-  { id: "hospital", name: "Hospital", title: "Chairs for your hospital or clinic", image: "chair-1", points: ["Reception and waiting area seating", "Doctor and consultation room chairs", "Admin staff chairs"] },
-  { id: "cafe", name: "Cafe", title: "Chairs for your cafe or restaurant", image: "chair-13", points: ["Guest seating", "Counter and office chairs", "Waiting area chairs"] },
-  { id: "home", name: "Home", title: "Chairs for home and study", image: "chair-16", points: ["Work from home chairs", "Study chairs for students", "Computer desk seating"] },
-  { id: "other", name: "Other", title: "Something else in mind?", image: "chair-12", points: ["Tell us the place and quantity", "Mix different models", "Ask about other colours"] },
+  { id: "office", name: "Office", title: "Buying chairs for your whole office?", image: "pack-office", points: ["Staff and manager chairs", "Meeting room seating", "Visitor chairs for reception"] },
+  { id: "school", name: "School", title: "Chairs for your school", image: "pack-school", points: ["Computer lab chairs", "Staff room seating", "Chairs for the admin office"] },
+  { id: "college", name: "College", title: "Chairs for your college or university", image: "pack-college", points: ["Computer lab and library chairs", "Faculty room seating", "Seminar room chairs"] },
+  { id: "hospital", name: "Hospital", title: "Chairs for your hospital or clinic", image: "pack-hospital", points: ["Reception and waiting area seating", "Doctor and consultation room chairs", "Admin staff chairs"] },
+  { id: "cafe", name: "Cafe", title: "Chairs for your cafe or restaurant", image: "pack-cafe", points: ["Guest seating", "Counter and office chairs", "Waiting area chairs"] },
+  { id: "home", name: "Home", title: "Chairs for home and study", image: "pack-home", points: ["Work from home chairs", "Study chairs for students", "Computer desk seating"] },
+  { id: "other", name: "Other", title: "Something else in mind?", image: "pack-other", points: ["Tell us the place and quantity", "Mix different models", "Ask about other colours"] },
 ];

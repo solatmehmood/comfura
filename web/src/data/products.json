@@ -18,17 +18,13 @@
     ],
     "finishes": [
       {
-        "name": "Charcoal",
-        "hex": "#2b2e31"
-      },
-      {
-        "name": "Black",
-        "hex": "#202224"
+        "name": "Beige",
+        "hex": "#b5ab9b"
       }
     ],
     "images": [
-      "chair-20.webp",
-      "chair-11.webp"
+      "chair-33.webp",
+      "chair-34.webp"
     ],
     "sample": true,
     "description": "",
@@ -61,17 +57,13 @@
     ],
     "finishes": [
       {
-        "name": "Slate grey",
-        "hex": "#56616b"
-      },
-      {
         "name": "Black",
         "hex": "#202224"
       }
     ],
     "images": [
-      "chair-16.webp",
-      "chair-11.webp"
+      "chair-35.webp",
+      "chair-36.webp"
     ],
     "sample": true,
     "details": [
@@ -105,17 +97,13 @@
     ],
     "finishes": [
       {
-        "name": "Dark green",
-        "hex": "#1f3a2e"
-      },
-      {
-        "name": "Black",
-        "hex": "#202224"
+        "name": "Rose",
+        "hex": "#b5747a"
       }
     ],
     "images": [
-      "chair-11.webp",
-      "chair-20.webp"
+      "chair-37.webp",
+      "chair-38.webp"
     ],
     "sample": true,
     "details": [
@@ -147,17 +135,13 @@
     ],
     "finishes": [
       {
-        "name": "Graphite",
-        "hex": "#3d3f44"
-      },
-      {
-        "name": "Black",
-        "hex": "#202224"
+        "name": "Blue",
+        "hex": "#0f7fc4"
       }
     ],
     "images": [
-      "chair-20.webp",
-      "chair-16.webp"
+      "chair-39.webp",
+      "chair-40.webp"
     ],
     "sample": true,
     "details": [
@@ -190,17 +174,13 @@
     ],
     "finishes": [
       {
-        "name": "Brown",
-        "hex": "#5b3a22"
-      },
-      {
-        "name": "Black",
-        "hex": "#202224"
+        "name": "Tan",
+        "hex": "#a9673b"
       }
     ],
     "images": [
-      "chair-14.webp",
-      "chair-12.webp"
+      "chair-41.webp",
+      "chair-42.webp"
     ],
     "sample": true,
     "details": [
@@ -232,17 +212,13 @@
     ],
     "finishes": [
       {
-        "name": "Black",
-        "hex": "#202224"
-      },
-      {
         "name": "Brown",
-        "hex": "#5b3a22"
+        "hex": "#8a4a2c"
       }
     ],
     "images": [
-      "chair-19.webp",
-      "chair-12.webp"
+      "chair-43.webp",
+      "chair-44.webp"
     ],
     "sample": true,
     "details": [
@@ -274,17 +250,13 @@
     ],
     "finishes": [
       {
-        "name": "Tan",
-        "hex": "#7a4a2b"
-      },
-      {
-        "name": "Black",
-        "hex": "#202224"
+        "name": "Olive",
+        "hex": "#4a3f1c"
       }
     ],
     "images": [
-      "chair-12.webp",
-      "chair-14.webp"
+      "chair-45.webp",
+      "chair-46.webp"
     ],
     "sample": true,
     "details": [
@@ -316,17 +288,13 @@
     ],
     "finishes": [
       {
-        "name": "Navy",
-        "hex": "#34495e"
-      },
-      {
-        "name": "Black",
-        "hex": "#202224"
+        "name": "Pink",
+        "hex": "#eeb6b6"
       }
     ],
     "images": [
-      "chair-8.webp",
-      "chair-4.webp"
+      "chair-47.webp",
+      "chair-48.webp"
     ],
     "sample": true,
     "details": [
@@ -358,17 +326,13 @@
     ],
     "finishes": [
       {
-        "name": "Maroon",
-        "hex": "#8a3b32"
-      },
-      {
-        "name": "Black",
-        "hex": "#202224"
+        "name": "Lime",
+        "hex": "#b3ad3a"
       }
     ],
     "images": [
-      "chair-3.webp",
-      "chair-16.webp"
+      "chair-49.webp",
+      "chair-50.webp"
     ],
     "sample": true,
     "details": [
@@ -400,17 +364,13 @@
     ],
     "finishes": [
       {
-        "name": "Grey",
-        "hex": "#4a4f55"
-      },
-      {
-        "name": "Black",
-        "hex": "#202224"
+        "name": "Cream",
+        "hex": "#ece7da"
       }
     ],
     "images": [
-      "chair-1.webp",
-      "chair-8.webp"
+      "chair-51.webp",
+      "chair-52.webp"
     ],
     "sample": true,
     "details": [
@@ -442,17 +402,13 @@
     ],
     "finishes": [
       {
-        "name": "Green",
-        "hex": "#2f4b3f"
-      },
-      {
-        "name": "Black",
-        "hex": "#202224"
+        "name": "White",
+        "hex": "#f1f1ee"
       }
     ],
     "images": [
-      "chair-13.webp",
-      "chair-10.webp"
+      "chair-53.webp",
+      "chair-54.webp"
     ],
     "sample": true,
     "details": [
@@ -484,17 +440,13 @@
     ],
     "finishes": [
       {
-        "name": "Dark brown",
-        "hex": "#3a2d28"
-      },
-      {
         "name": "Black",
         "hex": "#202224"
       }
     ],
     "images": [
-      "chair-7.webp",
-      "chair-1.webp"
+      "chair-55.webp",
+      "chair-56.webp"
     ],
     "sample": true,
     "details": [
@@ -507,6 +459,350 @@
       "Wheels: None, stays in place",
       "Height: Fixed height",
       "Ideal for: Reception and meeting rooms"
+    ]
+  },
+  {
+    "sku": "CF-GM-01",
+    "slug": "racer-gaming-chair",
+    "name": "Racer Gaming Chair",
+    "category": "gaming",
+    "price": 32500,
+    "material": "Leatherette",
+    "size": "W 68 × D 70 × H 122–132 cm",
+    "maxWeightKg": 120,
+    "hours": 8,
+    "lead": "3–5 days",
+    "features": [
+      "Head cushion",
+      "Lumbar cushion",
+      "Reclining back"
+    ],
+    "finishes": [
+      {
+        "name": "Black and White",
+        "hex": "#2a2a2c"
+      }
+    ],
+    "images": [
+      "chair-57.webp",
+      "chair-58.webp"
+    ],
+    "sample": true,
+    "description": "",
+    "details": [
+      "Seat: Padded leatherette",
+      "Frame: Steel",
+      "Base: Five-point base with wheels",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Ideal for: Gaming and desk work"
+    ]
+  },
+  {
+    "sku": "CF-GM-02",
+    "slug": "arena-gaming-chair",
+    "name": "Arena Gaming Chair",
+    "category": "gaming",
+    "price": 36500,
+    "material": "Fabric",
+    "size": "W 68 × D 70 × H 124–134 cm",
+    "maxWeightKg": 130,
+    "hours": 8,
+    "lead": "3–5 days",
+    "features": [
+      "High back",
+      "Adjustable armrests",
+      "Height adjustment"
+    ],
+    "finishes": [
+      {
+        "name": "Black",
+        "hex": "#202224"
+      }
+    ],
+    "images": [
+      "chair-59.webp",
+      "chair-60.webp"
+    ],
+    "sample": true,
+    "description": "",
+    "details": [
+      "Seat: Padded fabric",
+      "Frame: Steel",
+      "Base: Five-point base with wheels",
+      "Care: Vacuum and spot clean",
+      "Ideal for: Gaming rooms and long sessions"
+    ]
+  },
+  {
+    "sku": "CF-SD-01",
+    "slug": "focus-study-chair",
+    "name": "Focus Study Chair",
+    "category": "study",
+    "price": 7500,
+    "material": "Plastic",
+    "size": "W 48 × D 52 × H 82 cm",
+    "maxWeightKg": 100,
+    "hours": 4,
+    "lead": "3–5 days",
+    "features": [
+      "Curved back",
+      "Four-leg frame",
+      "Easy to move"
+    ],
+    "finishes": [
+      {
+        "name": "Blue",
+        "hex": "#6f93ad"
+      },
+      {
+        "name": "Black",
+        "hex": "#202224"
+      }
+    ],
+    "images": [
+      "chair-61.webp",
+      "chair-62.webp"
+    ],
+    "sample": true,
+    "description": "",
+    "details": [
+      "Seat: Moulded seat",
+      "Frame: Wood legs",
+      "Base: Four legs",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Ideal for: Students and home study"
+    ]
+  },
+  {
+    "sku": "CF-SD-02",
+    "slug": "campus-study-chair",
+    "name": "Campus Study Chair",
+    "category": "study",
+    "price": 6500,
+    "material": "Plastic",
+    "size": "W 46 × D 50 × H 81 cm",
+    "maxWeightKg": 100,
+    "hours": 3,
+    "lead": "3–5 days",
+    "features": [
+      "Moulded shell",
+      "Wood legs",
+      "Light weight"
+    ],
+    "finishes": [
+      {
+        "name": "White",
+        "hex": "#f1f1ee"
+      },
+      {
+        "name": "Black",
+        "hex": "#202224"
+      }
+    ],
+    "images": [
+      "chair-63.webp",
+      "chair-64.webp"
+    ],
+    "sample": true,
+    "description": "",
+    "details": [
+      "Seat: Moulded plastic shell",
+      "Frame: Wood legs with metal bracing",
+      "Base: Four legs",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Ideal for: Study tables and libraries"
+    ]
+  },
+  {
+    "sku": "CF-DN-01",
+    "slug": "bistro-cafe-chair",
+    "name": "Bistro Cafe Chair",
+    "category": "dining",
+    "price": 8500,
+    "material": "Plastic",
+    "size": "W 50 × D 53 × H 80 cm",
+    "maxWeightKg": 110,
+    "hours": 3,
+    "lead": "3–5 days",
+    "features": [
+      "Stackable look",
+      "Metal sled legs",
+      "Easy to clean"
+    ],
+    "finishes": [
+      {
+        "name": "Mustard",
+        "hex": "#c8931c"
+      },
+      {
+        "name": "Sage",
+        "hex": "#8c9184"
+      }
+    ],
+    "images": [
+      "chair-65.webp",
+      "chair-66.webp"
+    ],
+    "sample": true,
+    "description": "",
+    "details": [
+      "Seat: Moulded plastic",
+      "Frame: Metal",
+      "Base: Sled base",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Ideal for: Cafes and restaurants"
+    ]
+  },
+  {
+    "sku": "CF-DN-02",
+    "slug": "olive-dining-chair",
+    "name": "Olive Dining Chair",
+    "category": "dining",
+    "price": 14500,
+    "material": "Fabric",
+    "size": "W 56 × D 60 × H 94 cm",
+    "maxWeightKg": 110,
+    "hours": 3,
+    "lead": "3–5 days",
+    "features": [
+      "Padded seat",
+      "Curved back",
+      "Solid legs"
+    ],
+    "finishes": [
+      {
+        "name": "Grey",
+        "hex": "#9b9a96"
+      }
+    ],
+    "images": [
+      "chair-67.webp",
+      "chair-68.webp"
+    ],
+    "sample": true,
+    "description": "",
+    "details": [
+      "Seat: Padded fabric",
+      "Frame: Wood",
+      "Base: Four legs",
+      "Care: Vacuum and spot clean",
+      "Ideal for: Dining rooms"
+    ]
+  },
+  {
+    "sku": "CF-DN-03",
+    "slug": "nordic-dining-chair",
+    "name": "Nordic Dining Chair",
+    "category": "dining",
+    "price": 7000,
+    "material": "Plastic",
+    "size": "W 48 × D 54 × H 83 cm",
+    "maxWeightKg": 100,
+    "hours": 3,
+    "lead": "3–5 days",
+    "features": [
+      "Cushioned seat",
+      "Wood legs",
+      "Easy to clean"
+    ],
+    "finishes": [
+      {
+        "name": "Black",
+        "hex": "#202224"
+      },
+      {
+        "name": "White",
+        "hex": "#f1f1ee"
+      }
+    ],
+    "images": [
+      "chair-69.webp",
+      "chair-70.webp"
+    ],
+    "sample": true,
+    "description": "",
+    "details": [
+      "Seat: Moulded shell with cushion",
+      "Frame: Wood legs",
+      "Base: Four legs",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Ideal for: Homes and cafes"
+    ]
+  },
+  {
+    "sku": "CF-WT-01",
+    "slug": "lounge-three-seater",
+    "name": "Lounge Three Seater",
+    "category": "waiting",
+    "price": 58000,
+    "material": "Leatherette",
+    "size": "W 190 × D 85 × H 80 cm",
+    "maxWeightKg": 300,
+    "hours": 3,
+    "lead": "3–5 days",
+    "features": [
+      "Seats three",
+      "Padded cushions",
+      "Low legs"
+    ],
+    "finishes": [
+      {
+        "name": "Tan",
+        "hex": "#b9844f"
+      }
+    ],
+    "images": [
+      "chair-71.webp",
+      "chair-72.webp"
+    ],
+    "sample": true,
+    "description": "",
+    "details": [
+      "Seat: Foam cushions in leatherette",
+      "Frame: Wood",
+      "Base: Fixed legs",
+      "Care: Wipe with a soft, slightly damp cloth",
+      "Ideal for: Reception and waiting rooms"
+    ]
+  },
+  {
+    "sku": "CF-WT-02",
+    "slug": "haven-lounge-chair",
+    "name": "Haven Lounge Chair",
+    "category": "waiting",
+    "price": 19500,
+    "material": "Fabric",
+    "size": "W 70 × D 72 × H 78 cm",
+    "maxWeightKg": 120,
+    "hours": 3,
+    "lead": "3–5 days",
+    "features": [
+      "Wrap-around back",
+      "Padded seat",
+      "Wood legs"
+    ],
+    "finishes": [
+      {
+        "name": "Light Grey",
+        "hex": "#d3d4d2"
+      },
+      {
+        "name": "Deep Green",
+        "hex": "#1f3b36"
+      }
+    ],
+    "images": [
+      "chair-73.webp",
+      "chair-74.webp"
+    ],
+    "sample": true,
+    "description": "",
+    "details": [
+      "Seat: Padded fabric",
+      "Frame: Wood legs",
+      "Base: Four legs",
+      "Care: Vacuum and spot clean",
+      "Ideal for: Lobbies and offices"
     ]
   }
 ]

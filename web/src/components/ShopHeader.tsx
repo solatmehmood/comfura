@@ -1,3 +1,4 @@
+import { ScrollRow } from "./ScrollRow";
 import Link from "next/link";
 import { CATEGORIES, byCategory, imageOf } from "@/lib/products";
 import { HERO_CARD, HeroBand } from "./HeroBand";
@@ -12,7 +13,8 @@ export function ShopHeader({ title, intro, active }: { title: string; intro: str
       <HeroBand image={WIDE.find((w) => w === active) ?? "ergonomic"} title={title} intro={intro} compact />
       <div className="wrap">
         <nav aria-label="Categories" className={HERO_CARD}>
-          <ul className="noscroll flex gap-2 overflow-x-auto p-3 sm:gap-3 sm:p-4">
+          <ScrollRow round="rounded-[inherit]" className="p-3 sm:p-4">
+          <ul className="flex w-max min-w-full gap-2 sm:gap-3">
             {tiles.map((c) => {
               const on = (active ?? "") === c.id;
               return (
@@ -27,6 +29,7 @@ export function ShopHeader({ title, intro, active }: { title: string; intro: str
               );
             })}
           </ul>
+          </ScrollRow>
         </nav>
       </div>
     </>

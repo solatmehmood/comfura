@@ -22,5 +22,29 @@
     "name": "Visitor",
     "title": "Visitor Chair Prices in Pakistan",
     "intro": "Fixed-base chairs for reception, meeting rooms and waiting areas."
+  },
+  {
+    "id": "gaming",
+    "name": "Gaming",
+    "title": "Gaming Chair Prices in Pakistan",
+    "intro": "High-back chairs with extra padding for long gaming sessions."
+  },
+  {
+    "id": "study",
+    "name": "Study",
+    "title": "Study Chair Prices in Pakistan",
+    "intro": "Simple, comfortable chairs for students and home desks."
+  },
+  {
+    "id": "dining",
+    "name": "Dining & Cafe",
+    "title": "Dining and Cafe Chair Prices in Pakistan",
+    "intro": "Easy-clean chairs for dining rooms, cafes and restaurants."
+  },
+  {
+    "id": "waiting",
+    "name": "Waiting Area",
+    "title": "Waiting Area Seating Prices in Pakistan",
+    "intro": "Lounge chairs and sofas for clinics, offices and reception areas."
   }
 ]

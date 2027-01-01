@@ -3,7 +3,7 @@ import { ShopHeader } from "@/components/ShopHeader";
 import { PRODUCTS } from "@/lib/products";
 import { pageMeta } from "@/lib/seo";
 
-const intro = "Office, study and visitor chairs with prices in PKR.";
+const intro = "Office, gaming, study, dining and waiting area seating with prices in PKR.";
 export const metadata = pageMeta("All Chairs and Prices", intro, "/shop/");
 
 export default function Shop() {

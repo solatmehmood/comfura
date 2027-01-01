@@ -12,7 +12,7 @@ export function Guide() {
   const [budget, setBudget] = useState<number>();
   const ready = hours !== undefined && budget !== undefined;
   // Desk chairs only; prefer ones rated for the chosen hours, cheapest first.
-  const desk = PRODUCTS.filter((p) => p.category !== "visitor" && p.price <= (budget ?? 0)).sort((a, b) => a.price - b.price);
+  const desk = PRODUCTS.filter((p) => !["visitor", "dining", "waiting"].includes(p.category) && p.price <= (budget ?? 0)).sort((a, b) => a.price - b.price);
   const fit = desk.filter((p) => p.hours >= (hours ?? 0));
   const picks = (fit.length ? fit : [...desk].sort((a, b) => b.hours - a.hours)).slice(0, 3);
 

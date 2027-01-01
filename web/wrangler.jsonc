@@ -1,0 +1,7 @@
+// Cloudflare Pages: serves the static files that `npm run build` writes to out/.
+// Publish with: npm run build && npx wrangler pages deploy --branch main
+{
+  "name": "comfura",
+  "compatibility_date": "2026-12-17",
+  "pages_build_output_dir": "./out"
+}
