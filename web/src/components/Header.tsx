@@ -37,7 +37,7 @@ export function Header() {
       <header className="sticky top-0 z-40 border-b border-line bg-surface">
         <div className="wrap flex h-[72px] items-center gap-3 lg:gap-6">
           <button onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu} className="icon-btn -ml-2 inline-flex h-11 w-11 shrink-0 items-center justify-center lg:hidden"><Menu size={22} strokeWidth={1.5} /></button>
-          <Link href="/" className="shrink-0"><img src="/img/logo.webp" alt={SITE.name} width={600} height={139} className="h-auto w-[132px] xl:w-[160px]" /></Link>
+          <Link href="/" className="shrink-0 py-2"><img src="/img/logo.webp" alt={SITE.name} width={600} height={139} className="h-auto w-[132px] xl:w-[160px]" /></Link>
           <nav aria-label="Main" className="hidden min-w-0 flex-1 justify-center lg:flex">
             <ul className="flex gap-4 text-[13px] xl:gap-7 xl:text-sm">
               {NAV.map(([href, label]) => (
@@ -63,24 +63,24 @@ export function Header() {
       <div className={`fixed inset-0 z-50 lg:hidden ${menu ? "" : "pointer-events-none"}`} inert={!menu}>
         <div onClick={close} className={`absolute inset-0 bg-ink/40 transition-opacity duration-500 ${menu ? "opacity-100" : "opacity-0"}`} />
         <div role="dialog" aria-modal="true" aria-label="Menu" className={`absolute inset-y-0 left-0 flex w-[88%] max-w-[380px] flex-col overflow-hidden rounded-r-[32px] bg-surface shadow-2xl transition-transform duration-700 ease-arch ${menu ? "translate-x-0" : "-translate-x-full"}`}>
-          <div className="flex shrink-0 items-start justify-between px-8 pb-2 pt-7">
-            <span><img src="/img/logo.webp" alt={SITE.name} width={600} height={139} className="h-auto w-[160px]" /><span className="mt-2 block text-[13px] text-muted">{SITE.tagline}</span></span>
+          <div className="flex shrink-0 items-start justify-between px-8 pb-2 pt-7 [@media(max-height:500px)]:pt-3">
+            <span><img src="/img/logo.webp" alt={SITE.name} width={600} height={139} className="h-auto w-[160px]" /><span className="mt-2 block text-[13px] text-muted [@media(max-height:500px)]:hidden">{SITE.tagline}</span></span>
             <button onClick={close} aria-label="Close menu" className="icon-btn -mr-2 -mt-1.5 inline-flex h-11 w-11 items-center justify-center border border-line"><X size={18} strokeWidth={1.4} /></button>
           </div>
-          <nav aria-label="Menu" className="flex-1 overflow-y-auto px-8 py-5">
+          <nav aria-label="Menu" className="flex-1 overflow-y-auto px-8 py-5 [@media(max-height:500px)]:py-1">
             <ul className="divide-y divide-line/70">
               {NAV.map(([href, label], i) => (
                 <li key={href} style={{ transitionDelay: menu ? `${180 + i * 45}ms` : "0ms" }} className={`transition-all duration-700 ease-arch ${menu ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"}`}>
-                  <Link href={href} onClick={close} aria-current={path === href ? "page" : undefined} className={`group flex items-center justify-between py-3.5 font-serif text-[21px] font-light tracking-[-0.01em] transition-colors hover:text-accent ${path === href ? "text-accent" : ""}`}>
+                  <Link href={href} onClick={close} aria-current={path === href ? "page" : undefined} className={`group flex items-center justify-between py-3.5 [@media(max-height:500px)]:py-2 [@media(max-height:500px)]:text-[17px] font-serif text-[21px] font-light tracking-[-0.01em] transition-colors hover:text-accent ${path === href ? "text-accent" : ""}`}>
                     {label}<span aria-hidden="true" className={`h-px bg-accent transition-all duration-500 ease-arch group-hover:w-8 ${path === href ? "w-8" : "w-0"}`} />
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
-          <div className="shrink-0 px-8 pb-6 pt-3">
+          <div className="shrink-0 px-8 pb-6 pt-3 [@media(max-height:500px)]:pb-3 [@media(max-height:500px)]:pt-1">
             <a href={waLink("Assalam o Alaikum, I'd like to ask about Comfura chairs.")} target="_blank" rel="noopener noreferrer" className="btn btn-wa w-full"><WaIcon />Chat on WhatsApp</a>
-            {SITE.phone && <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="mt-3 flex items-center justify-center gap-2 text-sm text-muted"><Phone size={15} className="text-accent" />{SITE.phone}</a>}
+            {SITE.phone && <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="mt-3 flex items-center justify-center gap-2 text-sm text-muted [@media(max-height:500px)]:hidden"><Phone size={15} className="text-accent" />{SITE.phone}</a>}
           </div>
         </div>
       </div>
@@ -126,7 +126,7 @@ export function Header() {
                     {hits.slice(0, 8).map((p) => (
                       <li key={p.slug}><Link href={`/product/${p.slug}/`} onClick={close} className="group flex items-center gap-4 border-b border-line py-3">
                         <img src={imageOf(p)} alt="" width={56} height={70} className="h-[70px] w-14 bg-art object-cover" />
-                        <span className="min-w-0 flex-1"><span className="block truncate text-[15px] group-hover:text-accent">{p.name}</span><span className="block text-[12.5px] text-muted">{p.sku} · {categoryName(p.category)}</span></span>
+                        <span className="min-w-0 flex-1"><span className="line-clamp-2 text-[15px] leading-snug group-hover:text-accent">{p.name}</span><span className="block text-[12.5px] text-muted">{p.sku} · {categoryName(p.category)}</span></span>
                         <span className="text-sm font-medium tabular-nums">{rs(p.price)}</span>
                       </Link></li>
                     ))}

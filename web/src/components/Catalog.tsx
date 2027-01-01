@@ -45,7 +45,7 @@ export function Catalog({ products }: { products: Product[] }) {
           </button>}
           <div className="ml-auto flex shrink-0 items-center gap-5">
             <span role="status" className="text-[13px] text-muted">{list.length} {list.length === 1 ? "chair" : "chairs"}</span>
-            <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value)} className="h-11 bg-transparent text-sm font-medium">
+            <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value)} className="h-11 bg-transparent text-base font-medium md:text-sm">
               <option value="featured">Featured</option><option value="asc">Price, low to high</option><option value="desc">Price, high to low</option>
             </select>
           </div>

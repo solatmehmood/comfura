@@ -81,7 +81,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </section>
 
-      <div className="-mx-5 mt-10 sm:-mx-8"><Reviews sku={p.sku} /></div>
+      <div className="-mx-5 mt-10 lg:-mx-8"><Reviews sku={p.sku} /></div>
       <div className="mb-7 mt-16 flex items-end justify-between gap-4">
         <h2 className={HEADING}>You may also like</h2>
         <Link href="/shop/" className="inline-flex items-center gap-1.5 whitespace-nowrap py-2 text-sm hover:text-accent">Shop all<ArrowRight size={14} /></Link>

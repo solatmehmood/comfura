@@ -39,7 +39,7 @@ export function Hero() {
         <button onClick={() => go(-1)} aria-label="Previous slide" className="icon-btn absolute left-3 top-1/2 z-[3] hidden h-11 w-11 -translate-y-1/2 rounded-full bg-surface/80 text-2xl hover:bg-accent opacity-0 focus-visible:opacity-100 group-hover:opacity-100 sm:block">‹</button>
         <button onClick={() => go(1)} aria-label="Next slide" className="icon-btn absolute right-3 top-1/2 z-[3] hidden h-11 w-11 -translate-y-1/2 rounded-full bg-surface/80 text-2xl hover:bg-accent opacity-0 focus-visible:opacity-100 group-hover:opacity-100 sm:block">›</button>
       </div>
-      <div className="px-5 pt-5 text-center sm:pointer-events-none sm:absolute sm:inset-0 sm:z-[2] sm:flex sm:items-center sm:px-16 sm:pt-0 sm:text-left">
+      <div className="px-5 pt-5 text-center sm:pointer-events-none sm:absolute sm:inset-0 sm:z-[2] sm:flex sm:items-center sm:px-16 sm:pb-12 sm:pt-0 sm:text-left lg:pb-0">
         <div className="mx-auto w-full max-w-[1320px]">
           <div key={s.id} className={`${seen.length > 1 ? "animate-[rise_.9s_var(--ease-arch)]" : ""} sm:pointer-events-auto sm:max-w-[360px] sm:bg-bg/92 sm:p-6 lg:max-w-[440px] lg:p-8`}>
             <p className="text-sm text-muted">{s.label}</p>
@@ -48,7 +48,7 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-center py-1 sm:absolute sm:bottom-2 sm:left-1/2 sm:z-[3] sm:-translate-x-1/2 sm:bg-bg/92">
+      <div className="flex items-center justify-center py-1 sm:absolute sm:bottom-1 sm:py-0 sm:left-1/2 sm:z-[3] sm:-translate-x-1/2 sm:bg-bg/92">
         {SLIDES.map((x, k) => (
           <button key={x.id} onClick={() => setI(k)} aria-label={`Show ${x.label}`} aria-current={k === i} className="flex h-11 w-11 items-center justify-center">
             <span className={`h-2 w-2 rounded-full ${k === i ? "bg-ink" : "bg-ink/30"}`} />

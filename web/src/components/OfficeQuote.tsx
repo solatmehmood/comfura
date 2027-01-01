@@ -99,7 +99,7 @@ export function OfficeQuote() {
           </div>
           {current && [current].map((c) => (
             <section key={c.id} aria-label={c.name} className="mt-3">
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 xl:grid-cols-4">
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
                 {PRODUCTS.filter((p) => p.category === c.id).map((p) => {
                   const n = qty[p.sku] || 0;
                   return (
@@ -160,7 +160,7 @@ export function OfficeQuote() {
       </div>
       {count > 0 && !quoteSeen && (
         <a href="#quote" className="fixed bottom-4 left-3 right-[92px] z-30 flex h-14 items-center justify-between gap-3 rounded-full bg-ink px-6 text-sm text-white shadow-lg lg:hidden">
-          <span className="tabular-nums">{count} {count === 1 ? "chair" : "chairs"}, {rs(total)}</span>
+          <span className="tabular-nums">{count} {count === 1 ? "chair" : "chairs"}, <span className="whitespace-nowrap">{rs(total)}</span></span>
           <span className="whitespace-nowrap font-semibold">See quote</span>
         </a>
       )}

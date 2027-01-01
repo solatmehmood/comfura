@@ -69,7 +69,7 @@ export function ReviewForm({ sku, chairs }: { sku?: string; chairs: { sku: strin
           <form onSubmit={send} className="grid min-w-0 grid-cols-2 gap-x-3 gap-y-3.5 p-5">
             <fieldset className="col-span-2">
               <legend className={label}>Your rating</legend>
-              <div className="mt-1 flex items-center">
+              <div className="mt-1 flex flex-wrap items-center">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <label key={n} className="flex h-11 w-11 cursor-pointer items-center justify-center has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent">
                     <input type="radio" name="rating" value={n} checked={rating === n} onChange={() => setRating(n)} className="sr-only" aria-label={`${n} out of 5`} />

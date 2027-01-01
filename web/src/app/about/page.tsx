@@ -10,7 +10,8 @@ export const metadata = pageMeta("About Comfura", "Comfura is a Pakistani chair 
 
 // Delivery time comes from the product data, so it stays right when chairs change.
 const leads = [...new Set(PRODUCTS.map((p) => p.lead.split(",")[0]))];
-const lead = leads.length === 1 ? leads[0] : "shown on each chair";
+// Word joiners keep "3–5" on one line.
+const lead = leads.length === 1 ? leads[0].replace("–", "\u2060–\u2060") : "shown on each chair";
 const PROMISES = [
   { Icon: BadgeCheck, title: SITE.tagline, text: "Premium quality chairs, chosen for comfort, at prices that fit your budget." },
   { Icon: MessageCircle, title: "A person to talk to", text: "We care about our customers. Ask us anything, before or after you order." },
@@ -64,7 +65,7 @@ export default function About() {
       </div>
 
       <div className="wrap pt-16 lg:pt-24">
-        <section aria-labelledby="why-title" className="mx-auto grid max-w-[1120px] overflow-hidden rounded-2xl bg-surface lg:grid-cols-2">
+        <section aria-labelledby="why-title" className="mx-auto grid max-w-[1120px] overflow-hidden rounded-2xl bg-surface lg:grid-cols-[2fr_3fr] xl:grid-cols-2">
         <div className="relative aspect-[4/3] bg-art lg:aspect-auto lg:min-h-[620px]">
           <img src="/img/chair-7.webp" alt="Meeting room with chairs" width={720} height={900} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         </div>
@@ -121,7 +122,7 @@ export default function About() {
             <h2 className={HEADING}>Make your workspace comfortable</h2>
             <p className="mt-2 text-white/75">See every model with its price, or ask us on WhatsApp.</p>
           </div>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex shrink-0 flex-wrap justify-center gap-3">
             <Link href="/shop/" className="btn btn-white">See the chairs</Link>
             <WaButton message="Assalam o Alaikum, I have a question about Comfura chairs." label="WhatsApp us" />
           </div>
