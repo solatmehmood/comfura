@@ -28,7 +28,7 @@ const DEMO: Review[] = [
   ["Jhelum", 3, "good chair, delivery took one extra day."],
   ["Hyderabad", 5, "we bought a set for our clinic."],
   ["Okara", 4, "simple to use and easy to clean."],
-].map(([city, rating, text], i) => ({ id: `d${i}`, name: "Customer name", city: String(city), sku: "", photos: i % 2 ? undefined : [`chair-${[7, 16, 8, 14, 19][(i / 2) % 5]}.webp`], rating: Number(rating), text: `Example text: ${text}` }));
+].map(([city, rating, text], i) => ({ id: `d${i}`, name: "Customer name", city: String(city), sku: "", photos: i % 2 ? undefined : [["pack-office", "pack-home", "pack-cafe", "pack-other", "pack-hospital"][(i / 2) % 5] + ".webp"], rating: Number(rating), text: `Example text: ${text}` }));
 
 // Newest first, with the average. Pass a sku for one chair's reviews.
 export function reviewsFor(sku?: string) {

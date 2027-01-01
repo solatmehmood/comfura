@@ -50,7 +50,7 @@ export function Reviews({ sku }: { sku?: string }) {
       )}
       <div className="flex flex-wrap items-start gap-x-3">
         <ReviewForm sku={sku} chairs={PRODUCTS.map((p) => ({ sku: p.sku, name: p.name }))} />
-        {list.length > 2 && <AllReviews>{list.map((r) => card(r))}</AllReviews>}
+        {list.length > 2 && <AllReviews items={list.map((r) => ({ rating: r.rating, photos: !!r.photos?.length, card: card(r) }))} />}
       </div>
     </section>
   );
