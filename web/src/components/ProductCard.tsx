@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { imageOf, percentOff, type Product } from "@/lib/products";
 import { orderMessage, rs, waLink } from "@/lib/format";
+import { reviewsFor } from "@/lib/reviews";
 import { WaIcon } from "./WaButton";
 
 export function ProductCard({ p, eager = false }: { p: Product; eager?: boolean }) {
   const href = `/product/${p.slug}/`;
+  const { list, average } = reviewsFor(p.sku);
   return (
     <article className="group flex h-full flex-col">
       <div className="relative">
@@ -26,6 +28,9 @@ export function ProductCard({ p, eager = false }: { p: Product; eager?: boolean 
         </div>
         )}
         <h3 className="text-[15px] leading-snug"><Link href={href} className="transition-colors duration-300 group-hover:text-accent">{p.name}</Link></h3>
+        {list.length > 0 && (
+          <p className="mt-1 text-[12.5px] tabular-nums text-muted" aria-label={`Rated ${average.toFixed(1)} out of 5, ${list.length} reviews`}><span aria-hidden="true"><span className="text-accent">★</span> {average.toFixed(1)} ({list.length})</span></p>
+        )}
         <p className="mt-1.5 flex flex-wrap gap-x-2 text-[15px] font-semibold tabular-nums"><span className="whitespace-nowrap">{rs(p.price)}</span>{percentOff(p) > 0 && <s className="whitespace-nowrap font-normal text-muted">{rs(p.oldPrice!)}</s>}</p>
         <p className="mt-0.5 text-[12.5px] text-muted">{p.material}, good for {p.hours} hours a day</p>
         <div className="mt-auto pt-3">
