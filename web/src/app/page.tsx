@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Hero } from "@/components/Hero";
-import { PromoStrip } from "@/components/PromoStrip";
 import { Tabs } from "@/components/Tabs";
 import { CATEGORIES, byCategory, imageOf } from "@/lib/products";
 import { SITE } from "@/lib/config";
-import { Reviews } from "@/components/Reviews";
+import { TrustStrip } from "@/components/TrustStrip";
 import { BulkBanner } from "@/components/BulkBanner";
 import { pageMeta } from "@/lib/seo";
 
@@ -15,7 +14,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <PromoStrip />
       <section aria-labelledby="cat-title" className="wrap pt-16">
         <h2 id="cat-title" className="text-center font-serif text-[30px] font-medium leading-none sm:text-[40px]">Shop by category</h2>
         <p className="mx-auto mt-3 max-w-[44ch] text-balance text-center text-muted">Pick the kind of seat you need.</p>
@@ -36,7 +34,7 @@ export default function Home() {
       </section>
       <Tabs />
       <BulkBanner />
-      <Reviews />
+      <div className="wrap pt-14"><TrustStrip /></div>
     </>
   );
 }

@@ -8,7 +8,7 @@ import { rs, waLink } from "@/lib/format";
 import { SITE } from "@/lib/config";
 import { WaIcon } from "./WaButton";
 
-const NAV = [["/shop/", "Shop all"], ...CATEGORIES.map((c) => [`/shop/${c.id}/`, c.name]), ["/bulk-orders/", "Bulk orders"], ["/about/", "About"], ["/contact/", "Contact"]];
+const NAV = [["/", "Home"], ["/shop/", "Shop"], ["/bulk-orders/", "Bulk orders"], ["/about/", "About"], ["/contact/", "Contact"]];
 const POPULAR = ["Mesh", "Executive", "Study", "Visitor", "Leatherette"];
 
 export function Header() {
