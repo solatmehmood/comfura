@@ -1,6 +1,7 @@
 import reviews from "@/data/reviews.json";
 import { PRODUCTS } from "@/lib/products";
 import { SITE } from "@/lib/config";
+import { AllReviews } from "./AllReviews";
 import { ReviewRow } from "./ReviewRow";
 import { ReviewForm } from "./ReviewForm";
 
@@ -33,12 +34,12 @@ const DEMO: Review[] = [
 ].map(([city, rating, text], i) => ({ id: `d${i}`, name: "Customer name", city: String(city), sku: "", photos: i % 2 ? undefined : [`chair-${[7, 16, 8, 14, 19][(i / 2) % 5]}.webp`], rating: Number(rating), text: `Example text: ${text}` }));
 
 export function Reviews({ sku }: { sku?: string }) {
-  const real = (reviews as Review[]).filter((r) => (sku ? r.sku === sku : true)).reverse().slice(0, 20); // the newest 20 keep the rows light
+  const real = (reviews as Review[]).filter((r) => (sku ? r.sku === sku : true)).reverse(); // newest first
   const list = !real.length && !SITE.indexable && PRODUCTS.some((p) => p.sku === sku && p.sample) ? DEMO : real;
   const average = list.reduce((sum, r) => sum + r.rating, 0) / (list.length || 1);
   const stars = "★★★★★";
-  const card = (r: Review) => (
-    <li key={r.id} className="flex w-[85%] shrink-0 snap-start flex-col rounded-2xl border border-line bg-surface p-6 sm:w-[calc(50%-0.5rem)]">
+  const card = (r: Review, size = "") => (
+    <li key={r.id} className={`flex flex-col rounded-2xl border border-line bg-surface p-6 ${size}`}>
       <p className="text-accent" aria-label={`${r.rating} out of 5`}>{stars.slice(0, r.rating)}<span className="text-line">{stars.slice(r.rating)}</span></p>
       <div className="mt-3 flex flex-1 items-start gap-4">
         <p className="min-w-0 flex-1 text-[16px] leading-relaxed">{r.text}</p>
@@ -75,10 +76,13 @@ export function Reviews({ sku }: { sku?: string }) {
               })}
             </ul>
           </div>
-          <ReviewRow>{list.map(card)}</ReviewRow>
+          <ReviewRow>{list.slice(0, 20).map((r) => card(r, "w-[85%] shrink-0 snap-start sm:w-[calc(50%-0.5rem)]"))}</ReviewRow>
         </div>
       )}
-      <div><ReviewForm sku={sku} chairs={PRODUCTS.map((p) => ({ sku: p.sku, name: p.name }))} /></div>
+      <div className="flex flex-wrap items-start gap-x-3">
+        <ReviewForm sku={sku} chairs={PRODUCTS.map((p) => ({ sku: p.sku, name: p.name }))} />
+        {list.length > 2 && <AllReviews>{list.map((r) => card(r))}</AllReviews>}
+      </div>
     </section>
   );
 }
